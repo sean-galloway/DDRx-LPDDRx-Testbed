@@ -1,2 +1,6 @@
 build/
 __pycache__/
+.venv/
+# Example doc builds (real books commit their PDF/DOCX beside the generate script)
+docs/templates/*.pdf
+docs/templates/*.docx

@@ -1,0 +1,3 @@
+[submodule "references/rdimm-ddr5-tester"]
+	path = references/rdimm-ddr5-tester
+	url = https://github.com/antmicro/rdimm-ddr5-tester.git

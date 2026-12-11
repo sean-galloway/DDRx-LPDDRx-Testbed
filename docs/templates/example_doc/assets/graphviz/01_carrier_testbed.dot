@@ -1,0 +1,23 @@
+// Example block diagram in the house style (vault/handbook/authoring/block-diagrams.md).
+// Interface = rounded green, logic = white, storage = lavender cylinder.
+digraph carrier_testbed {
+    rankdir=TB;
+    graph [splines=ortho, nodesep=1.0, ranksep=0.9, fontname="Helvetica"];
+    node  [fontname="Helvetica", fontsize=11, style=filled, fillcolor="white", penwidth=1.2];
+    edge  [fontname="Helvetica", fontsize=10, color="#333333", arrowsize=0.8];
+
+    host  [label="Host PC\nUSB-JTAG + USB-UART", shape=box, style="rounded,filled", fillcolor="#E2EFDA"];
+    fpga  [label="FPGA\ncontroller + PHY", shape=box];
+    pmic  [label="VCCO regulator\n+ interlock", shape=box];
+    bar   [label="Testbed connector", shape=box, style="rounded,filled", fillcolor="#E2EFDA",
+           penwidth=2.2, width=6.0, height=0.5, fontsize=12];
+    eeprom [label="ID EEPROM", shape=cylinder, fillcolor="#E8DFF5"];
+    dram  [label="DRAM device", shape=cylinder, fillcolor="#E8DFF5"];
+
+    host -> fpga [xlabel="JTAG, UART"];
+    fpga -> pmic [xlabel="enable after\nID match"];
+    fpga -> bar  [xlabel="DQ, DQS,\nCA, CK"];
+    pmic -> bar  [xlabel="VCCO"];
+    bar -> eeprom [xlabel="I2C"];
+    bar -> dram   [xlabel="memory bus"];
+}

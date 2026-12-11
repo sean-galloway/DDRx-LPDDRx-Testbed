@@ -1,0 +1,16 @@
+# Python packages for this repo's tools. Pins match RTLDesignSherpa's
+# requirements.txt (2026-12-09), where the doc pipeline is maintained.
+#
+#   python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+#
+# Non-Python tools are listed in vault/handbook/authoring/doc-generation.md
+# ("Toolchain and gotchas") and in README.md: pandoc, LibreOffice (soffice),
+# graphviz (dot), wavedrom-cli, rsvg-convert, ImageMagick, mermaid-cli (mmdc).
+
+# Doc pipeline: bin/md_to_docx.py, bin/render_block_diagram.py
+python-docx==1.2.0
+PyYAML==6.0.3
+pillow==13.0.0
+
+# Vendor packages: scripts/build_vendor_packages.py (XLSX BOMs)
+openpyxl==3.1.5
