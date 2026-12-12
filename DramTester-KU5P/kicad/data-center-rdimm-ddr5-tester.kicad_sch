@@ -1,7 +1,7 @@
 (kicad_sch
-	(version 20250114)
+	(version 20260306)
 	(generator "eeschema")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(uuid "1faa6543-e26a-4449-8bac-ee14b9f19e5f")
 	(paper "A3")
 	(title_block
@@ -19,8 +19,12 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "H"
 				(at 17.78 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -31,6 +35,8 @@
 			)
 			(property "Value" "Heatsink_ATS-61500R-C2-R0"
 				(at 17.78 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -41,95 +47,113 @@
 			)
 			(property "Footprint" "antmicro-footprints:Heatsink_ATS-61500R-C2-R0"
 				(at 17.78 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(thickness 0.15)
 					)
 					(justify left bottom)
-					(hide yes)
 				)
 			)
 			(property "Datasheet" "https://www.qats.com/DataSheet/ATS-61500-Series-C2-R0"
 				(at 17.78 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(thickness 0.15)
 					)
 					(justify left bottom)
-					(hide yes)
 				)
 			)
 			(property "Description" "Heat Sinks fanSINK Assembly with Mounting Hardware"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "MPN" "ATS-61500R-C2-R0"
 				(at 17.78 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(thickness 0.15)
 					)
 					(justify left bottom)
-					(hide yes)
 				)
 			)
 			(property "Manufacturer" "Advanced Thermal Solutions"
 				(at 17.78 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(thickness 0.15)
 					)
 					(justify left bottom)
-					(hide yes)
 				)
 			)
 			(property "Author" "Antmicro"
 				(at 17.78 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(thickness 0.15)
 					)
 					(justify left bottom)
-					(hide yes)
 				)
 			)
 			(property "License" "Apache-2.0"
 				(at 17.78 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(thickness 0.15)
 					)
 					(justify left bottom)
-					(hide yes)
 				)
 			)
 			(property "ki_keywords" "HEATSINK"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_fp_filters" "Heatsink_*"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(symbol "Heatsink_ATS-61500R-C2-R0_0_1"
@@ -154,8 +178,12 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "H"
 				(at 20.32 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -166,6 +194,8 @@
 			)
 			(property "Value" "Lightpipe_Mentor_1296.2013"
 				(at 20.32 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -176,86 +206,102 @@
 			)
 			(property "Footprint" "antmicro-footprints:Mech_Lightpipe_Mentor_1296.2013"
 				(at 20.32 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(thickness 0.15)
 					)
 					(justify left bottom)
-					(hide yes)
 				)
 			)
 			(property "Datasheet" "https://docs.rs-online.com/e47b/0900766b813f6efb.pdf"
 				(at 20.32 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(thickness 0.15)
 					)
 					(justify left bottom)
-					(hide yes)
 				)
 			)
 			(property "Description" "Light Pipe, Miniature Triple Line, 14.45 mm, 3 Pipes, Circular, PC Board, Transparent"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Manufacturer" "Mentor Worldwide"
 				(at 20.32 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(thickness 0.15)
 					)
 					(justify left bottom)
-					(hide yes)
 				)
 			)
 			(property "MPN" "1296.2013"
 				(at 20.32 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(thickness 0.15)
 					)
 					(justify left bottom)
-					(hide yes)
 				)
 			)
 			(property "Author" "Antmicro"
 				(at 20.32 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(thickness 0.15)
 					)
 					(justify left bottom)
-					(hide yes)
 				)
 			)
 			(property "License" "Apache-2.0"
 				(at 20.32 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(thickness 0.15)
 					)
 					(justify left bottom)
-					(hide yes)
 				)
 			)
 			(property "ki_keywords" "HORIZONTAL, THT, MECHANICAL, MODULE"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(symbol "Lightpipe_Mentor_1296.2013_1_1"
@@ -303,51 +349,6 @@
 			)
 			(embedded_fonts no)
 		)
-	)
-	(bus_alias "DDR5_RDIMM"
-		(members "DQ[0..31]" "CA[0..6]" "CB[0..7]" "CK_P" "CK_N" "PAR" "DLBDQ"
-			"DLBDQS" "~{ALERT}" "~{RESET}" "DQS0_P" "DQS0_N" "DQS1_P" "DQS1_N" "DQS2_P"
-			"DQS2_N" "DQS3_P" "DQS3_N" "DQS4_P" "DQS4_N" "DQS5_P" "DQS5_N" "DQS6_P"
-			"DQS6_N" "DQS7_P" "DQS7_N" "DQS8_P" "DQS8_N" "DQS9_P" "DQS9_N" "CS0_c"
-			"CS1_c" "PWR_GOOD"
-		)
-	)
-	(bus_alias "HyperBus"
-		(members "~{CS}" "CK_P" "CK_N" "RWDS" "DQ[0..7]" "~{RESET}")
-	)
-	(bus_alias "I^{2}C"
-		(members "SDA" "SCL")
-	)
-	(bus_alias "JTAG"
-		(members "TDO" "TMS" "TCK" "RST" "TDI")
-	)
-	(bus_alias "PCIe_x8"
-		(members "TXD0_P" "TXD0_N" "TXD1_P" "TXD1_N" "TXD2_P" "TXD2_N" "TXD3_P"
-			"TXD3_N" "RXD0_P" "RXD0_N" "RXD1_P" "RXD1_N" "RXD2_P" "RXD2_N" "RXD3_P"
-			"RXD3_N" "CLK_P" "CLK_N" "TXD4_P" "TXD4_N" "TXD5_P" "TXD5_N" "TXD6_P"
-			"TXD6_N" "TXD7_P" "TXD7_N" "RXD4_P" "RXD4_N" "RXD5_P" "RXD5_N" "RXD6_P"
-			"RXD6_N" "RXD7_P" "RXD7_N"
-		)
-	)
-	(bus_alias "QSPI"
-		(members "IO[0..3]" "~{CS}" "SCK")
-	)
-	(bus_alias "RGMII"
-		(members "~{RESET}" "~{INT}" "MDC" "MDIO" "TX_CTL" "TXD[0..3]" "TXC" "RX_CTL"
-			"RXD[0..3]" "RXC" "REF_CLK"
-		)
-	)
-	(bus_alias "SDIO"
-		(members "DAT[0..3]" "CMD" "CLK" "CD")
-	)
-	(bus_alias "TMDS"
-		(members "D0_P" "D0_N" "D1_P" "D1_N" "D2_P" "D2_N" "CLK_P" "CLK_N")
-	)
-	(bus_alias "UART"
-		(members "TX" "RX")
-	)
-	(bus_alias "USB"
-		(members "D+")
 	)
 	(text "FPGA\nArtix US+\nXCAU25P"
 		(exclude_from_sim no)
@@ -3465,14 +3466,18 @@
 		(lib_id "antmicroMechanicalParts:Heatsink_ATS-61500R-C2-R0")
 		(at 255.27 262.89 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "89d45d1b-4e31-4fd1-a402-fc02a2709030")
 		(property "Reference" "A1"
 			(at 261.62 263.8425 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3483,6 +3488,8 @@
 		)
 		(property "Value" "Heatsink_ATS-61500R-C2-R0"
 			(at 261.62 266.3825 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3493,77 +3500,91 @@
 		)
 		(property "Footprint" "antmicro-footprints:Heatsink_ATS-61500R-C2-R0"
 			(at 273.05 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(property "Datasheet" "https://www.qats.com/DataSheet/ATS-61500-Series-C2-R0"
 			(at 273.05 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(property "Description" ""
 			(at 255.27 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "MPN" "ATS-61500R-C2-R0"
 			(at 273.05 275.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(property "Manufacturer" "Advanced Thermal Solutions"
 			(at 273.05 278.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(property "Author" "Antmicro"
 			(at 273.05 280.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(property "License" "Apache-2.0"
 			(at 273.05 283.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(instances
@@ -3579,14 +3600,18 @@
 		(lib_id "antmicroMechanicalParts:Lightpipe_Mentor_1296.2013")
 		(at 260.35 276.86 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "97d1ceef-4a28-489b-b00b-ecd0a0f80d05")
 		(property "Reference" "H2"
 			(at 266.192 275.3944 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3597,6 +3622,8 @@
 		)
 		(property "Value" "Lightpipe_Mentor_1296.2013"
 			(at 266.192 277.9181 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3607,77 +3634,91 @@
 		)
 		(property "Footprint" "antmicro-footprints:Mech_Lightpipe_Mentor_1296.2013"
 			(at 280.67 284.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(property "Datasheet" "https://docs.rs-online.com/e47b/0900766b813f6efb.pdf"
 			(at 280.67 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(property "Description" ""
 			(at 260.35 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Manufacturer" "Mentor Worldwide"
 			(at 280.67 289.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(property "MPN" "1296.2013"
 			(at 280.67 292.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(property "Author" "Antmicro"
 			(at 280.67 294.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(property "License" "Apache-2.0"
 			(at 280.67 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(instances
@@ -3702,11 +3743,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "00000000-0000-0000-0000-00005f982999")
 		(property "Sheetname" "Ethernet"
 			(at 71.12 81.8384 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3716,6 +3759,8 @@
 		)
 		(property "Sheetfile" "ethernet.kicad_sch"
 			(at 71.12 102.1846 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3754,11 +3799,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "00000000-0000-0000-0000-00005fd53c7d")
 		(property "Sheetname" "FPGA Config"
 			(at 146.05 119.9384 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3768,6 +3815,8 @@
 		)
 		(property "Sheetfile" "fpga-config.kicad_sch"
 			(at 146.05 197.4346 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3826,11 +3875,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "00000000-0000-0000-0000-00005fea2994")
 		(property "Sheetname" "HyperRAM + QSPI Flash"
 			(at 71.12 113.5884 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3840,6 +3891,8 @@
 		)
 		(property "Sheetfile" "hyperram-flash.kicad_sch"
 			(at 71.12 133.9346 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3888,11 +3941,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "00000000-0000-0000-0000-0000600295c1")
 		(property "Sheetname" "FPGA power"
 			(at 234.95 113.5884 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3902,6 +3957,8 @@
 		)
 		(property "Sheetfile" "fpga-power.kicad_sch"
 			(at 234.95 133.9346 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3930,11 +3987,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "00000000-0000-0000-0000-0000600e76d8")
 		(property "Sheetname" "Debug FTDI + VNA"
 			(at 71.12 145.3384 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3944,6 +4003,8 @@
 		)
 		(property "Sheetfile" "debug-ftdi.kicad_sch"
 			(at 71.12 165.6846 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4022,11 +4083,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "00000000-0000-0000-0000-000060225b0c")
 		(property "Sheetname" "Supply"
 			(at 295.91 50.0884 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4036,6 +4099,8 @@
 		)
 		(property "Sheetfile" "supply.kicad_sch"
 			(at 295.91 229.1846 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4074,11 +4139,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "00000000-0000-0000-0000-000061827943")
 		(property "Sheetname" "DDR5 RDIMM"
 			(at 144.78 50.0884 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4088,6 +4155,8 @@
 		)
 		(property "Sheetfile" "ddr5-rdimm.kicad_sch"
 			(at 144.78 70.4346 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4156,11 +4225,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "00000000-0000-0000-0000-000061b4860c")
 		(property "Sheetname" "FPGA banks HP"
 			(at 210.82 81.8384 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4170,6 +4241,8 @@
 		)
 		(property "Sheetfile" "fpga-hp-banks.kicad_sch"
 			(at 210.82 102.1846 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4258,11 +4331,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "38c9b230-412f-4879-8fc8-e1b4a3d643e0")
 		(property "Sheetname" "FPGA banks HD"
 			(at 146.05 81.8384 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4272,6 +4347,8 @@
 		)
 		(property "Sheetfile" "fpga-hd-banks.kicad_sch"
 			(at 146.05 113.6146 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4390,11 +4467,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "3f0d6799-172b-44a7-b59e-98d6f5f3049b")
 		(property "Sheetname" "I^{2}C + I3C"
 			(at 71.12 177.0884 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4404,6 +4483,8 @@
 		)
 		(property "Sheetfile" "i2c.kicad_sch"
 			(at 71.12 197.4346 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4492,11 +4573,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "59a8849d-b77a-4f79-b7ae-cd57b3cb4d28")
 		(property "Sheetname" "HDMI + SD Card"
 			(at 71.12 208.8384 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4506,6 +4589,8 @@
 		)
 		(property "Sheetfile" "hdmi-sd-card.kicad_sch"
 			(at 71.12 230.4546 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4594,11 +4679,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "e98c799f-d02e-47b6-ad5c-871bd722b830")
 		(property "Sheetname" "FPGA MGT Interface"
 			(at 234.95 145.3384 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4608,6 +4695,8 @@
 		)
 		(property "Sheetfile" "fpga-mgt.kicad_sch"
 			(at 234.95 197.4346 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4676,11 +4765,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "fea793c3-bc28-42ef-95e7-45c2f3eee090")
 		(property "Sheetname" "PCIe connector"
 			(at 147.32 205.0284 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4690,6 +4781,8 @@
 		)
 		(property "Sheetfile" "pcie-connector.kicad_sch"
 			(at 147.32 225.3746 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4720,5 +4813,4 @@
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )

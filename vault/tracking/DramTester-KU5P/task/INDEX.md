@@ -12,19 +12,18 @@ by construction rather than by discipline.
 
 | State | Count | What |
 |---|---|---|
-| [open/](open/) | 6 | accepted, not started |
+| [open/](open/) | 5 | accepted, not started |
 | [active/](active/) | 1 | in progress right now |
-| [closed/](closed/) | 0 | done (kept for history) |
+| [closed/](closed/) | 1 | done (kept for history) |
 | [dropped/](dropped/) | 1 | ended without completing |
 | [deferred/](deferred/) | 3 | parked pending a named condition |
 
 ## Open
 
 DDR platform first (Micro Architect, 2026-12-12): it is manufactured and
-brought up before any LPDDR work. Order: TASK-002, TASK-001, TASK-003 with
+brought up before any LPDDR work. Order: TASK-002, TASK-003 with
 TASK-009, then TASK-004, TASK-005, TASK-006.
 
-- **TASK-001** ([page](open/TASK-001.md)) — import the Antmicro reference designs (ddr5-tester rev 2.x, LPDDR4 Test Board, testbeds) with hashes and the Apache 2.0 attribution.
 - **TASK-003** ([page](open/TASK-003.md)) — DDR platform specification: DDR5 RDIMM + DDR4/DDR3/DDR2 sockets on shared pins, SPD-driven rail and VCCO selection, ECC modules, JTAG/UART, clocks.
 - **TASK-004** ([page](open/TASK-004.md)) — KiCad schematic for the DDR platform; ERC clean and a Vivado I/O-planning DRC pass.
 - **TASK-005** ([page](open/TASK-005.md)) — DDR platform layout from Antmicro's rev 2.x; UG583 routing rules; DRC clean.
@@ -47,4 +46,4 @@ TASK-009, then TASK-004, TASK-005, TASK-006.
 
 ## Closed
 
-(none)
+- **TASK-001** ([page](closed/TASK-001.md)) — Antmicro RDIMM tester imported as the DDR platform working copy `DramTester-KU5P/kicad/`, KiCad 10.0.7, connectivity identical to the reference; closed 2026-12-12.

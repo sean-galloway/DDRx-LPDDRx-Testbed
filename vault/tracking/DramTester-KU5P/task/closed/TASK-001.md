@@ -1,7 +1,7 @@
 # TASK-001: import the Antmicro reference designs with their provenance
 
 **Priority:** P1
-**Status:** open
+**Status:** closed
 **Owner:** TBD
 
 Filed 2026-12-06 at the Micro Architect's request (area created the same day; see the area INDEX for the decisions settled at creation).
@@ -28,3 +28,21 @@ The rdimm tester's `.kicad_pcb` reports KiCad 9.0 (`version 20241229`); the othe
 - Record the KiCad version the sources need and pin it for the area.
 
 Done when: the reference sources are in the repo at recorded hashes, they open cleanly in the pinned KiCad version, and the working copy exists as an unmodified starting point (first commit = the reference, so later diffs show only our changes).
+
+## Progress
+
+**2026-12-12, closed for the DDR platform.**
+
+- Working copy: `DramTester-KU5P/kicad/`, first commit `9bcddc4` = the
+  reference at `6bd4857` unmodified (no `.git`, no CI file).
+- KiCad pinned at 10.0.7 (installed here; `pcb-router` targets KiCad 10).
+  The copy was upgraded to KiCad 10 format in its own commit.
+- The upgrade first dropped the 11 bus aliases and split 562 nets without any
+  error; fixed by moving the aliases into the project file. Connectivity is
+  now identical to the reference (824 nets, `scripts/kicad_net_equiv.py`),
+  and the board file's pad and copper nets are unchanged.
+- ERC/DRC baseline recorded, identical to the untouched reference: see
+  [[kicad-working-copy]].
+- The other three references are fab outputs only, so no KiCad version
+  applies. Importing the LPDDR4 Test Board's KiCad sources belongs to the
+  LPDDR platform and moves to TASK-008 when it resumes.

@@ -32,6 +32,16 @@ Settled scope (Micro Architect, 2026-12-12):
   DDR5 RDIMM 1R and 2R (two package ranks is the DDR5 maximum; more only as
   3DS logical ranks addressed by chip ID), DDR4 and DDR3 RDIMMs up to 4R,
   DDR2 up to 2R.
+- Registered vs unbuffered (Micro Architect, 2026-12-12, accepting the
+  recommendation): DDR5 is RDIMM only (UDIMM is keyed and wired differently:
+  14 CA per subchannel and 5 V input, against the RDIMM's 7 CA and 12 V).
+  The DDR4, DDR3 and DDR2 sockets accept both registered and unbuffered
+  modules (same key), so they are wired for both, including the
+  registered-only pins (PAR, ALERT_n, the extra chip selects); testing is
+  mainly with registered ECC modules, which put one load per CA line on the
+  shared stub bus. Unbuffered modules are supported at whatever rate
+  TASK-009 finds for them. The controller programs the register (RCD
+  control words) at init on DDR4/DDR5 RDIMMs.
 - Rank pins on the shared bus: sized for the widest case, not for DDR5.
   Antmicro routes CS0/CS1 per DDR5 subchannel; DDR4/DDR3 quad-rank RDIMMs
   need CS0-3, plus CKE and ODT per rank (DDR4 3DS adds C0-C2). The pin plan

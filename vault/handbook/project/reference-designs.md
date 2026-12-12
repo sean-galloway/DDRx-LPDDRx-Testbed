@@ -17,6 +17,9 @@ credit Antmicro in any derived design's README.
 
 : Upstream designs and where they live
 
+The DDR platform's editable copy of the RDIMM tester is `DramTester-KU5P/kicad/`,
+upgraded to KiCad 10; see [[kicad-working-copy]].
+
 The fab-output directories (`references/<board>/`) feed
 `scripts/build_vendor_packages.py`; their README files carry the PCB order
 spec and the consigned parts for each board.

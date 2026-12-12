@@ -16,6 +16,7 @@ and say so at the top; a `[[link]]` with no note here resolves in that repo.
 - [authoring/](authoring/INDEX.md) - documentation practice: the PDF pipeline,
   diagram house style, where docs live, commit messages
 - [fpga/](fpga/INDEX.md) - FPGA and PHY bring-up notes
+- [board/](board/INDEX.md) - the KiCad working copy: version, traps, ERC/DRC baseline
 
 ## Skills
 
