@@ -1,0 +1,32 @@
+// DDR platform block diagram, house style (vault/handbook/authoring/block-diagrams.md).
+// Interface = rounded green, logic = white, storage = lavender cylinder.
+// Solid = memory data/command flow; dashed = supplies and SPD sideband.
+digraph ddr_platform {
+    rankdir=LR;
+    graph [splines=ortho, nodesep=0.5, ranksep=1.6, fontname="Helvetica"];
+    node  [fontname="Helvetica", fontsize=11, style=filled, fillcolor="white", penwidth=1.2];
+    edge  [fontname="Helvetica", fontsize=10, color="#333333", arrowsize=0.8];
+
+    host  [label="Host PC\nUSB-C (FT4232H)\nPCIe x8 edge", shape=box, style="rounded,filled", fillcolor="#E2EFDA"];
+    flash [label="QSPI\nconfiguration flash", shape=cylinder, fillcolor="#E8DFF5"];
+    fpga  [label="XCKU5P-2FFVB676E\ncontroller + PHY\nper generation", shape=box, height=1.6];
+    bus   [label="Shared memory bus\nHP banks 64-66\nDQ, CB, DQS by nibble lane\nCA, CS, CKE, ODT, CK", shape=box,
+           style="rounded,filled", fillcolor="#E2EFDA", penwidth=2.2, height=3.6, fontsize=12];
+    ddr5  [label="DDR5 RDIMM\nsocket", shape=cylinder, fillcolor="#E8DFF5"];
+    ddr4  [label="DDR4 DIMM\nsocket", shape=cylinder, fillcolor="#E8DFF5"];
+    ddr3  [label="DDR3 DIMM\nsocket", shape=cylinder, fillcolor="#E8DFF5"];
+    ddr2  [label="DDR2 DIMM\nsocket", shape=cylinder, fillcolor="#E8DFF5"];
+    side  [label="DRAM supplies + interlock\nVDD/VDDQ 1.2-1.8 V\nVPP, VTT, VREF\n12 V switch (DDR5)\nSPD I2C / I3C", shape=box,
+           style="rounded,filled", fillcolor="#E2EFDA", penwidth=2.2, height=3.6, fontsize=12];
+
+    host -> fpga  [xlabel="JTAG, UART,\nPCIe\n\n"];
+    flash -> fpga [xlabel="bitstream\n\n"];
+    fpga -> bus   [xlabel="memory\nI/O\n\n"];
+    fpga -> side  [xlabel="\n\nVDDQ setpoint, rail enables, SPD reads", style=dashed, constraint=false];
+    bus -> ddr5; bus -> ddr4; bus -> ddr3; bus -> ddr2;
+    ddr5 -> side [dir=back, style=dashed]; ddr4 -> side [dir=back, style=dashed];
+    ddr3 -> side [dir=back, style=dashed]; ddr2 -> side [dir=back, style=dashed];
+    ddr5 -> ddr4 -> ddr3 -> ddr2 [style=invis];
+    {rank=same; ddr5; ddr4; ddr3; ddr2;}
+    {rank=same; host; flash;}
+}

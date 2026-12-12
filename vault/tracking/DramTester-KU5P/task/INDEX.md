@@ -12,8 +12,8 @@ by construction rather than by discipline.
 
 | State | Count | What |
 |---|---|---|
-| [open/](open/) | 5 | accepted, not started |
-| [active/](active/) | 1 | in progress right now |
+| [open/](open/) | 4 | accepted, not started |
+| [active/](active/) | 2 | in progress right now |
 | [closed/](closed/) | 1 | done (kept for history) |
 | [dropped/](dropped/) | 1 | ended without completing |
 | [deferred/](deferred/) | 3 | parked pending a named condition |
@@ -24,7 +24,6 @@ DDR platform first (Micro Architect, 2026-12-12): it is manufactured and
 brought up before any LPDDR work. Order: TASK-002, TASK-003 with
 TASK-009, then TASK-004, TASK-005, TASK-006.
 
-- **TASK-003** ([page](open/TASK-003.md)) — DDR platform specification: DDR5 RDIMM + DDR4/DDR3/DDR2 sockets on shared pins, SPD-driven rail and VCCO selection, ECC modules, JTAG/UART, clocks.
 - **TASK-004** ([page](open/TASK-004.md)) — KiCad schematic for the DDR platform; ERC clean and a Vivado I/O-planning DRC pass.
 - **TASK-005** ([page](open/TASK-005.md)) — DDR platform layout from Antmicro's rev 2.x; UG583 routing rules; DRC clean.
 - **TASK-006** ([page](open/TASK-006.md)) — design review and fabrication package; ordering is the Micro Architect's call.
@@ -32,6 +31,7 @@ TASK-009, then TASK-004, TASK-005, TASK-006.
 
 ## Active
 
+- **TASK-003** ([page](active/TASK-003.md)) — DDR platform specification (draft 0.1 written, awaiting review): DDR5 RDIMM + DDR4/DDR3/DDR2 sockets on shared pins, SPD-driven rail and VCCO selection, ECC modules, JTAG/UART, clocks.
 - **TASK-002** ([page](active/TASK-002.md)) — confirm the XCKU5P-2FFVB676E is a drop-in for the XCAU25P: Vivado device support first, pin diff, DDR/ECC bank budget, power, thermal, licence. Gates TASK-004.
 
 ## Deferred

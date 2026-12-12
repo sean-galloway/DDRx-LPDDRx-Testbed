@@ -1,7 +1,7 @@
 # TASK-003: write the DDR platform specification
 
 **Priority:** P1
-**Status:** open
+**Status:** active
 **Owner:** TBD
 
 Filed 2026-12-06 at the Micro Architect's request (area created the same day; see the area INDEX for the decisions settled at creation).
@@ -62,3 +62,32 @@ Contents:
 - What is dropped from Antmicro's board (Ethernet, extra peripherals) to free banks or cost.
 
 Done when: the spec is reviewed by the Micro Architect and the open choices in it are settled.
+
+## Progress
+
+**2026-12-12, draft 0.1 written** (Micro Architect: "continue" after
+accepting the RDIMM/UDIMM recommendation).
+
+`DramTester-KU5P/docs/ddr_platform_spec/`, built by
+`DramTester-KU5P/docs/generate_ddr_platform_spec_pdf.sh` into
+`DramTester_DDR_Platform_Spec_v0.1.pdf` (34 pages). Chapters: scope and
+settled decisions (with the block diagram), memory types and modules, shared
+pin plan, power and module selection, host interfaces/clocks/peripherals,
+open choices.
+
+Findings while writing it:
+
+- Antmicro's board already has a software-set VDDQ (MPM54304 output trimmed
+  by an MCP4726 DAC on the power I2C bus) feeding VCCO of banks 64-66; bank
+  67 is on a fixed 1.8 V, so it can take memory signals only if moved to
+  VDDQ.
+- Banks 64-66 give 153 memory I/O; the widest module of each generation
+  needs about 143-150 (approximate until the JEDEC module standards are on
+  hand), so all four fit there with little margin and bank 67 is reserve.
+- DDR4/DDR3/DDR2 take 18 of DDR5's 20 nibble lanes; the two spare nibbles
+  plus six free balls carry their extra CA/rank lines.
+
+Superseded by the platform revision: the testbed-connector, testbed-ID and
+TASK-007 items in "Contents" above. Open choices are chapter 6 of the spec;
+the task closes when the Micro Architect has reviewed the draft and those
+are settled.
