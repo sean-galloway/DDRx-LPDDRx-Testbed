@@ -91,3 +91,10 @@ Superseded by the platform revision: the testbed-connector, testbed-ID and
 TASK-007 items in "Contents" above. Open choices are chapter 6 of the spec;
 the task closes when the Micro Architect has reviewed the draft and those
 are settled.
+
+**2026-12-12, recommendations accepted** (Micro Architect: "follow all
+recomendations"). Settled: PCIe x8 kept, DDR3L supported, module set as
+recommended; moved into the spec's settled-decisions table (chapter 1). The
+recommendations for open choices 3, 4, 5, 7 and 9 are working defaults
+until TASK-009, TASK-004 or the gateware confirm or change them. Left open:
+choices 1 (TASK-002, blocked on the Vivado device install) and 2 (TASK-009).

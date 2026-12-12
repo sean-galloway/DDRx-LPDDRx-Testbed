@@ -16,7 +16,9 @@ it, so its FPGA, power and configuration sections become a proven base.
 ## Settled decisions
 
 All of these were settled by the Micro Architect between 2026-12-06 and
-2026-12-12 and are recorded in the area tracker.
+2026-12-12 and are recorded in the area tracker. The last three rows were
+open choices in the first draft; the Micro Architect accepted the
+recommendations on 2026-12-12.
 
 | Topic | Decision |
 |-------|----------|
@@ -29,6 +31,9 @@ All of these were settled by the Micro Architect between 2026-12-06 and
 | Ranks | Multi-rank modules are part of the test set; rank pins are sized for the widest case (DDR4/DDR3 quad-rank RDIMMs). |
 | ECC | DDR5 as 2 x 40-bit subchannels (EC8), DDR4/DDR3/DDR2 as 72-bit. Reed-Solomon chip correction on DDR5 needs EC8 RDIMMs built from x4 parts (ECC-RS). |
 | Rate | Whatever TASK-009's signal-integrity study supports with the empty-socket stubs. |
+| PCIe x8 | Kept: it uses transceiver pins only, no HP-bank pins, and gives host bandwidth for long test runs. |
+| DDR3L | Supported (1.35 V): VDDQ is already programmable, so it costs nothing on the board. |
+| Module set | Per generation: 1R and 2R RDIMMs with ECC, a 4R RDIMM for DDR3 and DDR4, and a UDIMM; for DDR5, EC8 RDIMMs built from x4 parts so Reed-Solomon can be tested. |
 
 : Settled decisions
 
