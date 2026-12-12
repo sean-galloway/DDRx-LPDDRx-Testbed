@@ -1,6 +1,6 @@
 # TASK-004: schematic capture for the XCKU5P carrier in KiCad
 
-**Priority:** P2
+**Priority:** P1
 **Status:** open
 **Owner:** TBD
 

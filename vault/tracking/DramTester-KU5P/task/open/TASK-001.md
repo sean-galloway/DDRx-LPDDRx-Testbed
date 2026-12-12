@@ -1,6 +1,6 @@
 # TASK-001: import the Antmicro reference designs with their provenance
 
-**Priority:** P2
+**Priority:** P1
 **Status:** open
 **Owner:** TBD
 

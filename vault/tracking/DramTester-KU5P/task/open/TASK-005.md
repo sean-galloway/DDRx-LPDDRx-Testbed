@@ -1,6 +1,6 @@
 # TASK-005: PCB layout for the XCKU5P carrier
 
-**Priority:** P2
+**Priority:** P1
 **Status:** open
 **Owner:** TBD
 

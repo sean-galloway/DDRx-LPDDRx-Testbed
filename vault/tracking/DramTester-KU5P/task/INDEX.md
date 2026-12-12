@@ -12,30 +12,33 @@ by construction rather than by discipline.
 
 | State | Count | What |
 |---|---|---|
-| [open/](open/) | 9 | accepted, not started |
-| [active/](active/) | 0 | in progress right now |
+| [open/](open/) | 6 | accepted, not started |
+| [active/](active/) | 1 | in progress right now |
 | [closed/](closed/) | 0 | done (kept for history) |
 | [dropped/](dropped/) | 1 | ended without completing |
-| [deferred/](deferred/) | 1 | parked pending a named condition |
+| [deferred/](deferred/) | 3 | parked pending a named condition |
 
 ## Open
 
+DDR platform first (Micro Architect, 2026-12-12): it is manufactured and
+brought up before any LPDDR work. Order: TASK-002, TASK-001, TASK-003 with
+TASK-009, then TASK-004, TASK-005, TASK-006.
+
 - **TASK-001** ([page](open/TASK-001.md)) — import the Antmicro reference designs (ddr5-tester rev 2.x, LPDDR4 Test Board, testbeds) with hashes and the Apache 2.0 attribution.
-- **TASK-002** ([page](open/TASK-002.md)) — confirm the XCKU5P-2FFVB676E is a drop-in for the XCAU25P: Vivado device support first, pin diff, ECC and LPDDR bank budgets, power, thermal, licence. Gates TASK-004.
 - **TASK-003** ([page](open/TASK-003.md)) — DDR platform specification: DDR5 RDIMM + DDR4/DDR3/DDR2 sockets on shared pins, SPD-driven rail and VCCO selection, ECC modules, JTAG/UART, clocks.
 - **TASK-004** ([page](open/TASK-004.md)) — KiCad schematic for the DDR platform; ERC clean and a Vivado I/O-planning DRC pass.
 - **TASK-005** ([page](open/TASK-005.md)) — DDR platform layout from Antmicro's rev 2.x; UG583 routing rules; DRC clean.
 - **TASK-006** ([page](open/TASK-006.md)) — design review and fabrication package; ordering is the Micro Architect's call.
-- **TASK-008** ([page](open/TASK-008.md)) — LPDDR platform specification: LPDDR2/3/4 soldered down, one HP bank each, per-bank VCCO, mode-register identification.
 - **TASK-009** ([page](open/TASK-009.md)) — signal-integrity study: the rate four shared DDR sockets support.
-- **TASK-010** ([page](open/TASK-010.md)) — find an FPGA that runs LPDDR5/5X under our own controller.
 
 ## Active
 
-(none)
+- **TASK-002** ([page](active/TASK-002.md)) — confirm the XCKU5P-2FFVB676E is a drop-in for the XCAU25P: Vivado device support first, pin diff, DDR/ECC bank budget, power, thermal, licence. Gates TASK-004.
 
 ## Deferred
 
+- **TASK-008** ([page](deferred/TASK-008.md)) — LPDDR platform specification; deferred until the DDR platform board is built and through bring-up.
+- **TASK-010** ([page](deferred/TASK-010.md)) — an FPGA for LPDDR5/5X; deferred with TASK-008.
 - **TASK-011** ([page](deferred/TASK-011.md)) — LPDDR6, until an FPGA's I/O supports it.
 
 ## Dropped

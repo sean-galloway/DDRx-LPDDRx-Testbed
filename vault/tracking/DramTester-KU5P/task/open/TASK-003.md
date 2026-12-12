@@ -22,6 +22,21 @@ Settled scope (Micro Architect, 2026-12-12):
   switch may be a hardware master enable, never the selector. DDR5 modules
   make their own rails on-module from 12 V (RDIMM).
 - Rate: what TASK-009's signal-integrity study supports with the stubs.
+- One DIMM, one channel (Micro Architect, 2026-12-12: "keep it at a single
+  dimm"). No second channel and no two-DIMMs-per-channel. A second channel
+  does not fit the KU5P-FFVB676: the DDR5 RDIMM with ECC fills HP banks
+  64-66, bank 67's 52 pins cannot carry another channel, and the HD banks
+  cannot run DDR. A DDR5 RDIMM already has two independent 40-bit
+  subchannels. Multi-rank paths (rank switching, turnarounds, ODT) are
+  exercised with multi-rank modules, so the test module set includes them:
+  DDR5 RDIMM 1R and 2R (two package ranks is the DDR5 maximum; more only as
+  3DS logical ranks addressed by chip ID), DDR4 and DDR3 RDIMMs up to 4R,
+  DDR2 up to 2R.
+- Rank pins on the shared bus: sized for the widest case, not for DDR5.
+  Antmicro routes CS0/CS1 per DDR5 subchannel; DDR4/DDR3 quad-rank RDIMMs
+  need CS0-3, plus CKE and ODT per rank (DDR4 3DS adds C0-C2). The pin plan
+  carries all of them. Dual channel would need a larger package (FFVD900,
+  KU11P/KU15P) and is a later board, not this one.
 - Assembly: turnkey at the PCB vendor, BGA X-ray inspection.
 
 Decide what the DDR platform has to do before editing the schematic. The output is a short spec under `DramTester-KU5P/docs/`, built with the house doc pipeline, with block diagrams per the block-diagrams handbook note.

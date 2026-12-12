@@ -78,6 +78,15 @@ no custom testbed per memory type is needed.
   An x8 RDIMM has one check chip per subchannel and can only detect a dead
   chip. See [[ecc-reed-solomon]].
 
+## DDR platform first (Micro Architect, 2026-12-12)
+
+"let's prioritize the ddr board first. I will have that one manufactured
+first so we can know we have a solid design before working on lpddr." The
+DDR platform is designed, fabricated and brought up before LPDDR work
+resumes; TASK-008 (LPDDR spec) and TASK-010 (LPDDR5 FPGA) are deferred until
+then, and the LPDDR board reuses the DDR board's proven FPGA, power and
+configuration sections.
+
 ## Lanes
 
 **Every item is its own file**, `<ID>.md`, filed under the directory for its
@@ -86,7 +95,7 @@ state. Moving an item between states is `git mv`. Each lane carries its own
 
 | Lane | open | active | closed | dropped | deferred |
 |---|---|---|---|---|---|
-| [task/](task/INDEX.md) | 9 | 0 | 0 | 1 | 1 |
+| [task/](task/INDEX.md) | 6 | 1 | 0 | 1 | 3 |
 | [bug/](bug/INDEX.md) | 0 | 0 | 0 | 0 | 0 |
 | [issue/](issue/INDEX.md) | 0 | 0 | 0 | 0 | 0 |
 

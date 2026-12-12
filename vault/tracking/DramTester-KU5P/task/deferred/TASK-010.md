@@ -1,7 +1,7 @@
 # TASK-010: find an FPGA that runs LPDDR5/5X under our own controller
 
 **Priority:** P3
-**Status:** open
+**Status:** deferred
 **Owner:** TBD
 
 Filed 2026-12-12 at the Micro Architect's request (see the area INDEX,
@@ -23,3 +23,11 @@ Scope:
 
 Done when: a written recommendation (device, PHY path, socket or soldered)
 is reviewed by the Micro Architect, or the task records that no device fits.
+
+## Deferred 2026-12-12
+
+The Micro Architect: "let's prioritize the ddr board first. I will have that
+one manufactured first so we can know we have a solid design before working
+on lpddr." Resume when the DDR platform board is built and has passed
+bring-up; the shared FPGA, power and configuration sections then carry over
+as a proven design.

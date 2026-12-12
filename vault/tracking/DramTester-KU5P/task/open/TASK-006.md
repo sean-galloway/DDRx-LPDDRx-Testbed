@@ -1,6 +1,6 @@
 # TASK-006: design review and fabrication package
 
-**Priority:** P2
+**Priority:** P1
 **Status:** open
 **Owner:** TBD
 
