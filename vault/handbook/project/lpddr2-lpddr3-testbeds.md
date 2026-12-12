@@ -5,6 +5,11 @@ summary: The plan for LPDDR2/LPDDR3 testbed modules on Antmicro's Kintex-7 LPDDR
 
 # LPDDR2/LPDDR3 testbeds on the LPDDR4 Test Board
 
+> **Superseded 2026-12-12.** The Micro Architect replaced swappable testbeds
+> with two platforms; LPDDR2/3/4 are now soldered down on the LPDDR platform
+> (DramTester-KU5P TASK-008). The JEDEC rail values and connector facts below
+> still hold.
+
 Moved into the vault 2026-12-09 from `../antmicro/NOTES.md` (the parent
 workspace note the README used to point at). Predates the DramTester-KU5P
 carrier; the carrier's programmable VCCO with an ID interlock (DramTester-KU5P

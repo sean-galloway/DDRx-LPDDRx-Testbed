@@ -1,6 +1,6 @@
 ---
 name: doc-methods
-description: The house documentation pipeline - bin/md_to_docx.py with --style, caption-encoded List of Figures/Tables/Waveforms, document units, title pages, the generate script. Use before writing, building or restructuring any deliverable document (carrier spec, testbed specs, review packages).
+description: The house documentation pipeline - bin/md_to_docx.py with --style, caption-encoded List of Figures/Tables/Waveforms, document units, title pages, the generate script. Use before writing, building or restructuring any deliverable document (DDR and LPDDR platform specs, review packages).
 ---
 
 # doc-methods

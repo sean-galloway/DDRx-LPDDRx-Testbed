@@ -1,7 +1,7 @@
 # TASK-007: testbed compatibility and the first testbed set
 
 **Priority:** P3
-**Status:** open
+**Status:** dropped
 **Owner:** TBD
 
 Filed 2026-12-06 at the Micro Architect's request (area created the same day; see the area INDEX for the decisions settled at creation).
@@ -16,3 +16,9 @@ Scope:
 - the list of new testbeds to design, one per memory type not covered by Antmicro (DDR2, DDR3, LPDDR2, LPDDR3, DDR4 component), each filed as its own task when started.
 
 Done when: the compatibility result and the testbed list are recorded and the new testbed tasks are filed.
+
+Dropped 2026-12-12 (Micro Architect): the swappable-testbed carrier is
+replaced by two multi-socket platforms (area INDEX, "Revised 2026-12-12").
+The DDR platform takes standard modules and the LPDDR platform solders its
+parts down, so no testbed set is needed. The ID/interlock idea lives on as
+the SPD-based selection in TASK-003 and the mode-register read in TASK-008.

@@ -21,7 +21,7 @@
 | `scripts/` | vendor-package and LCSC-matching scripts |
 | `bin/` | `md_to_docx.py` (doc pipeline), `render_block_diagram.py` (diagrams), `check_task_ids.py` (tracker check) |
 | `docs/templates/` | the example document unit to copy for a new book |
-| `DramTester-KU5P/` | the carrier design (created by DramTester-KU5P TASK-001) |
+| `DramTester-KU5P/` | the DDR and LPDDR platform designs (created by DramTester-KU5P TASK-001) |
 
 : Repo layout
 

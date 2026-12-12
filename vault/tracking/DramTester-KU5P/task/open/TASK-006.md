@@ -6,6 +6,10 @@
 
 Filed 2026-12-06 at the Micro Architect's request (area created the same day; see the area INDEX for the decisions settled at creation).
 
+Revised 2026-12-12: "the carrier" below is now the **DDR platform** (area
+INDEX); the LPDDR platform's equivalent is filed once TASK-008 settles.
+Assembly is turnkey at the PCB vendor.
+
 Release the carrier for fabrication.
 
 Scope:

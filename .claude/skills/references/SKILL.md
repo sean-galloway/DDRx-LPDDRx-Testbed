@@ -1,6 +1,6 @@
 ---
 name: references
-description: The Antmicro upstream designs this project derives from (RDIMM DDR5 Tester rev 2.x, LPDDR4 Test Board, LPDDR4 and DDR5 testbeds), where each lives, its commit, and the specs and vendor documents the carrier work needs. Use before reading, comparing against, or copying from an upstream design, or when a task needs a datasheet or JEDEC spec.
+description: The Antmicro upstream designs this project derives from (RDIMM DDR5 Tester rev 2.x, LPDDR4 Test Board, LPDDR4 and DDR5 testbeds), where each lives, its commit, and the specs and vendor documents the platform work needs. Use before reading, comparing against, or copying from an upstream design, or when a task needs a datasheet or JEDEC spec.
 ---
 
 # references

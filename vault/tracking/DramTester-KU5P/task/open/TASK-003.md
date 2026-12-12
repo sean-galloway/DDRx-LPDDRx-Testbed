@@ -1,4 +1,4 @@
-# TASK-003: write the carrier specification
+# TASK-003: write the DDR platform specification
 
 **Priority:** P1
 **Status:** open
@@ -6,7 +6,25 @@
 
 Filed 2026-12-06 at the Micro Architect's request (area created the same day; see the area INDEX for the decisions settled at creation).
 
-Decide what the KU5P carrier has to do before editing the schematic. The output is a short spec under `DramTester-KU5P/docs/`, built with the house doc pipeline, with block diagrams per the block-diagrams handbook note.
+Revised 2026-12-12: this task now specifies the **DDR platform** only
+(standard sockets, see the area INDEX); the LPDDR platform is TASK-008. The
+testbed-connector and testbed-ID items below are superseded by the socket
+and SPD items in the first block; they are kept for the record.
+
+Settled scope (Micro Architect, 2026-12-12):
+
+- Sockets: DDR5 RDIMM (Antmicro's, with its ECC lanes), DDR4, DDR3 and DDR2
+  DIMM sockets sharing the FPGA's HP pins; one module installed at a time.
+  ECC modules on every generation that has them (DDR4 72-bit, DDR5 EC8).
+- Selection: software reads the SPD of each socket over I2C, enables only
+  the populated socket's rails and sets the bank VCCO (1.8 V DDR2, 1.5/1.35 V
+  DDR3, 1.2 V DDR4, 1.1 V DDR5); everything stays off until a match. A DIP
+  switch may be a hardware master enable, never the selector. DDR5 modules
+  make their own rails on-module from 12 V (RDIMM).
+- Rate: what TASK-009's signal-integrity study supports with the stubs.
+- Assembly: turnkey at the PCB vendor, BGA X-ray inspection.
+
+Decide what the DDR platform has to do before editing the schematic. The output is a short spec under `DramTester-KU5P/docs/`, built with the house doc pipeline, with block diagrams per the block-diagrams handbook note.
 
 Contents:
 

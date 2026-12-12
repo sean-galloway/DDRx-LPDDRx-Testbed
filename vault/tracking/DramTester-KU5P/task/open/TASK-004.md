@@ -6,6 +6,10 @@
 
 Filed 2026-12-06 at the Micro Architect's request (area created the same day; see the area INDEX for the decisions settled at creation).
 
+Revised 2026-12-12: "the carrier" below is now the **DDR platform** (area
+INDEX); the LPDDR platform's equivalent is filed once TASK-008 settles.
+Assembly is turnkey at the PCB vendor.
+
 Edit the working copy from TASK-001 to the spec from TASK-003, applying the pin and power changes from TASK-002.
 
 Scope:

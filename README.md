@@ -1,7 +1,7 @@
 # DDRx / LPDDRx Testbed Project
 
-Open-hardware memory testbeds for every standard in the DDR2/LPDDR2 to
-DDR5/LPDDR5 span, built on Antmicro's open-hardware DRAM testers (Apache-2.0).
+Open-hardware memory test platforms for the DDR2/LPDDR2 to DDR5/LPDDR4
+generations, built on Antmicro's open-hardware DRAM testers (Apache-2.0).
 
 Two strands:
 
@@ -13,18 +13,16 @@ Two strands:
    The order packages are in [pcb-vendors/](pcb-vendors/README.md), with the
    order specs and how to regenerate them with
    `scripts/build_vendor_packages.py`.
-2. **DramTester-KU5P carrier.** A rework of Antmicro's RDIMM DDR5 Tester
-   rev 2.x around a Kintex UltraScale+ XCKU5P-FFVB676, taking swappable
-   testbeds so one carrier covers DDR2, DDR3, DDR4, DDR5 and LPDDR2/3/4, with
-   side-band ECC lanes for DDR4 (72-bit) and DDR5 (2 x 40-bit). Plan and
-   decisions: [project overview](vault/handbook/project/project-overview.md);
-   work: [DramTester-KU5P tracker](vault/tracking/DramTester-KU5P/INDEX.md).
+2. **DramTester-KU5P platforms.** Two boards on a Kintex UltraScale+
+   XCKU5P-2FFVB676E, starting from Antmicro's RDIMM DDR5 Tester rev 2.x:
+   - **DDR platform:** DDR5 RDIMM plus DDR4, DDR3 and DDR2 sockets, one
+     module at a time, ECC modules included (DDR4 72-bit, DDR5 EC8).
+   - **LPDDR platform:** LPDDR2, LPDDR3 and LPDDR4 soldered down.
 
-New testbeds for the generations Antmicro does not cover (DDR2, DDR3,
-LPDDR2, LPDDR3, DDR4 component) are filed as tasks when started
-(DramTester-KU5P TASK-007). The earlier LPDDR2/LPDDR3 testbed plan for the
-LPDDR4 Test Board is in
-[vault/handbook/project/lpddr2-lpddr3-testbeds.md](vault/handbook/project/lpddr2-lpddr3-testbeds.md).
+   LPDDR5/5X need a different FPGA (DramTester-KU5P TASK-010); LPDDR6 is
+   deferred. Plan and decisions:
+   [project overview](vault/handbook/project/project-overview.md); work:
+   [DramTester-KU5P tracker](vault/tracking/DramTester-KU5P/INDEX.md).
 
 ## Layout
 
@@ -32,7 +30,6 @@ LPDDR4 Test Board is in
 |---|---|
 | [vault/](vault/INDEX.md) | handbook (method, project context, reference provenance) and tracker (tasks, bugs, issues) |
 | `references/` | upstream Antmicro designs, read-only; provenance in [reference-designs](vault/handbook/project/reference-designs.md) |
-| `pcb-vendors/` | vendor order packages (PCBWay, MacroFab) |
 | `scripts/` | vendor-package builder and LCSC matcher |
 | `bin/` | doc pipeline, block-diagram renderer, tracker checker |
 | `docs/templates/` | example document unit to copy for a new book |

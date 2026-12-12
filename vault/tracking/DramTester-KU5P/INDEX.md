@@ -2,15 +2,21 @@
 
 # DramTester-KU5P — task rollup
 
-Canonical tracker for the DRAM test carrier: a rework of Antmicro's
-open-hardware DRAM tester (KiCad, Apache 2.0) around a Kintex UltraScale+
-XCKU5P-FFVB676 in place of the Artix UltraScale+ XCAU25P-FFVB676 used by
-Antmicro's RDIMM DDR5 Tester rev 2.x. The carrier takes swappable memory
-testbeds so one board, one FPGA family and one PHY style cover DDR2, DDR3,
-DDR4, DDR5 and LPDDR2/3/4 with RTLDesignSherpa's controllers in front of each.
-The hardware sources will live in `DramTester-KU5P/` at the root of this
-repo (created by TASK-001); the Antmicro sources it derives from are under
-`references/`.
+Canonical tracker for the DRAM test platforms: two boards built around a
+Kintex UltraScale+ XCKU5P-2FFVB676E (in place of the Artix UltraScale+
+XCAU25P-2FFVB676I on Antmicro's RDIMM DDR5 Tester rev 2.x), with
+RTLDesignSherpa's controllers in front of each memory:
+
+- **DDR platform:** standard memory sockets, DDR5 RDIMM plus DDR4, DDR3 and
+  DDR2 DIMM sockets, one module installed at a time, ECC modules included.
+  Starts from Antmicro's RDIMM tester layout.
+- **LPDDR platform:** LPDDR2, LPDDR3 and LPDDR4 parts soldered down, each on
+  its own HP bank.
+
+Both replace the 2026-12-06 plan of one carrier with swappable testbeds (see
+"Revised 2026-12-12" below). The hardware sources will live in
+`DramTester-KU5P/` at the root of this repo (created by TASK-001); the
+Antmicro sources they derive from are under `references/`.
 
 Moved here 2026-12-09 from RTLDesignSherpa
 (`vault/tracking/projects/fpga-systems/DramTester-KU5P/` at `7acc33897`).
@@ -32,13 +38,47 @@ Settled at creation (Micro Architect, 2026-12-06):
   Whether it is a true drop-in is TASK-002's question, not an assumption.
 - Logic is not the constraint: the full basalt + gabbro Genesys2 rig routes
   at 60,526 LUTs (RTLDesignSherpa basalt FPGA-system book, ch03), within either part.
-- ECC is an enhancement over Antmicro's design: the carrier routes the
-  side-band ECC byte lanes so DDR5 runs with ECC (2 x 40-bit subchannels,
-  as on an EC8 RDIMM), and DDR4 with ECC (72-bit) falls out of the same
-  wiring. LPDDR4/LPDDR5 have no side-band ECC lanes in JEDEC; ECC there is
-  inline (controller-side, stored in the array) and needs no board change.
+- ECC: DDR5 runs with ECC (2 x 40-bit subchannels, as on an EC8 RDIMM) and
+  DDR4 with ECC (72-bit). LPDDR4/LPDDR5 have no side-band ECC lanes in JEDEC;
+  ECC there is inline (controller-side, stored in the array) and needs no
+  board change. **Corrected 2026-12-12:** this line first said the ECC lanes
+  were an enhancement over Antmicro's design. They are not: the RDIMM
+  tester's netlist and layout already wire and route CB0-7 and DQS8/9 on both
+  subchannels (32 DQ + 8 CB + 10 DQS pairs each) to HP banks 64-66.
 - LPDDR4X and LPDDR5 are out of scope: their 0.5-0.6 V I/O is below what
   UltraScale+ HP banks support.
+
+## Revised 2026-12-12 (Micro Architect)
+
+The swappable-testbed carrier is replaced by two multi-socket platforms, so
+no custom testbed per memory type is needed.
+
+- **Part:** XCKU5P-2FFVB676E (FFV**B**676; the FFVA676 order codes are a
+  different ballout and must not be substituted). It is the largest device in
+  the FFVB676 footprint; the board keeps that footprint for now rather than
+  moving to FFVD900 for a KU11P. Antmicro's board uses XCAU25P-2FFVB676I.
+- **Assembly:** the PCB vendor does all assembly, turnkey, with X-ray
+  inspection of the FPGA and memory BGAs; the FPGA may be consigned.
+- **DDR platform:** DDR5 RDIMM, DDR4, DDR3 and DDR2 sockets on shared FPGA
+  pins, only one module installed at a time (empty sockets are stubs, as on
+  DDR3/DDR4 combo motherboards). Software reads each socket's SPD over I2C,
+  then enables only that socket's rails and sets the bank VCCO; a DIP switch
+  may serve as a hardware master enable but is never the selector. The
+  achievable rate is TASK-009's question.
+- **LPDDR platform:** LPDDR2, LPDDR3 and LPDDR4 soldered down, one HP bank
+  each (16-bit channel per part at about 52 pins per bank), its own VCCO per
+  bank, software selects the active part. No LPDDR2/3/4 modules exist; the
+  only LPDDR module standards (LPCAMM2, SOCAMM) are LPDDR5X.
+- **LPDDR5/5X** stays off the KU5P (0.5 V I/O, rates past the HP pins);
+  finding an FPGA that runs it under our own controller is TASK-010.
+  **LPDDR6** is deferred until a device supports it (TASK-011).
+- **Reed-Solomon ECC on DDR5** needs an EC8 RDIMM built from x4 parts: 10
+  chips per subchannel (8 data + 2 check) allow 8 interleaved RS(10,8)
+  codewords over GF(2^8), one byte per chip each, correcting any single chip.
+  An x8 RDIMM has one check chip per subchannel and can only detect a dead
+  chip. See [[ecc-reed-solomon]].
+
+## Lanes
 
 **Every item is its own file**, `<ID>.md`, filed under the directory for its
 state. Moving an item between states is `git mv`. Each lane carries its own
@@ -46,7 +86,7 @@ state. Moving an item between states is `git mv`. Each lane carries its own
 
 | Lane | open | active | closed | dropped | deferred |
 |---|---|---|---|---|---|
-| [task/](task/INDEX.md) | 7 | 0 | 0 | 0 | 0 |
+| [task/](task/INDEX.md) | 9 | 0 | 0 | 1 | 1 |
 | [bug/](bug/INDEX.md) | 0 | 0 | 0 | 0 | 0 |
 | [issue/](issue/INDEX.md) | 0 | 0 | 0 | 0 | 0 |
 
