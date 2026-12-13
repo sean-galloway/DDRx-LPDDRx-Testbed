@@ -12,8 +12,8 @@ by construction rather than by discipline.
 
 | State | Count | What |
 |---|---|---|
-| [open/](open/) | 3 | accepted, not started |
-| [active/](active/) | 2 | in progress right now |
+| [open/](open/) | 2 | accepted, not started |
+| [active/](active/) | 3 | in progress right now |
 | [closed/](closed/) | 2 | done (kept for history) |
 | [dropped/](dropped/) | 1 | ended without completing |
 | [deferred/](deferred/) | 3 | parked pending a named condition |
@@ -24,12 +24,12 @@ DDR platform first (Micro Architect, 2026-12-12): it is manufactured and
 brought up before any LPDDR work. Order: TASK-003 with TASK-009,
 then TASK-004, TASK-005, TASK-006. TASK-002 closed 2026-12-12: drop-in.
 
-- **TASK-004** ([page](open/TASK-004.md)) — KiCad schematic for the DDR platform; ERC clean and a Vivado I/O-planning DRC pass.
 - **TASK-005** ([page](open/TASK-005.md)) — DDR platform layout from Antmicro's rev 2.x; UG583 routing rules; DRC clean.
 - **TASK-006** ([page](open/TASK-006.md)) — design review and fabrication package; ordering is the Micro Architect's call.
 
 ## Active
 
+- **TASK-004** ([page](active/TASK-004.md)) — DDR platform schematic: pin map + per-generation XDC done (Vivado I/O DRC clean, negative control armed); socket sheets, supplies, interlock next.
 - **TASK-003** ([page](active/TASK-003.md)) — DDR platform specification (draft 0.1; choices 1, 6, 8, 10 settled, SI chapter added; choice 11 open): DDR5 RDIMM + DDR4/DDR3/DDR2 sockets on shared pins, SPD-driven rail and VCCO selection, ECC modules, JTAG/UART, clocks.
 - **TASK-009** ([page](active/TASK-009.md)) — signal-integrity study: preliminary result in the DDR spec chapter 6 (order DDR2-DDR3-DDR4-DDR5 from the FPGA); connector/IBIS models and JEDEC masks still to replace the assumptions.
 

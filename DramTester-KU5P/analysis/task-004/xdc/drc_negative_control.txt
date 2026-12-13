@@ -1,0 +1,219 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
+| Date         : Sat Dec 12 18:38:31 2026
+| Host         : amdtrp running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_drc -file /mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/analysis/task-004/xdc/drc_negative_control.txt
+| Design       : ios
+| Device       : xcku5p-ffvb676-2-e
+| Speed File   : -2
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: ios
+          Floorplan: io_1
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max checks: <unlimited>
+             Checks found: 4
++-------------+----------+-----------------------------------------+--------+
+| Rule        | Severity | Description                             | Checks |
++-------------+----------+-----------------------------------------+--------+
+| BIVC-1      | Error    | Bank IO standard Vcc                    | 1      |
+| BIVR-1      | Error    | Bank IO standard Vref                   | 1      |
+| DCICIOSTD-1 | Error    | DCI Cascade IO standard                 | 1      |
+| BIIVRC-1    | Warning  | Bank IO standard internal Vref conflict | 1      |
++-------------+----------+-----------------------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+BIVC-1#1 Error
+Bank IO standard Vcc  - IOBank:64
+Conflicting Vcc voltages in bank 64. For example, the following two ports in this bank have conflicting VCCOs:  
+mem_dqs_t[0] (DIFF_POD12_DCI, requiring VCCO=1.200) and mem_dq[0] (SSTL15, requiring VCCO=1.500)
+Related violations: <none>
+
+BIVR-1#1 Error
+Bank IO standard Vref  
+Conflicting Vref voltages in bank 64. For example, mem_dq[0]  (SSTL15, Vref=0.750V) at site AA19 and mem_dq[10]  (POD12_DCI, Vref=0.840V) at site AC19.
+Related violations: <none>
+
+DCICIOSTD-1#1 Error
+DCI Cascade IO standard  
+DCI Cascade with incompatible VCCO. All VCCO in a cascade must operate within a common range. DCI Cascade 65{65, 64, 66} has the following incompatible VCCO sets:
+	1. IO Standards with VCCO in 1.5V:
+		"SSTL15"
+			mem_dq[0]
+	2. IO Standards with VCCO in 1.2V:
+		"SSTL12_DCI"
+			mem_a[0]
+			mem_a[1]
+			mem_a[2]
+			mem_a[3]
+			mem_a[4]
+			mem_a[5]
+			mem_a[6]
+			mem_a[7]
+			mem_a[8]
+			mem_a[9]
+			mem_a[10]
+			mem_a[11]
+			mem_a[12]
+			mem_a[13]
+			mem_a[17]
+			mem_act_n
+			mem_ba[0]
+			mem_ba[1]
+			mem_bg[0]
+			mem_bg[1]
+			mem_c2
+			mem_cas_n_a15
+			mem_cke[0]
+			mem_cke[1]
+			mem_cs_n[0]
+			mem_cs_n[1]
+			mem_cs_n[2]
+			mem_cs_n[3]
+			mem_odt[0]
+			mem_odt[1]
+			mem_par
+			mem_ras_n_a16
+			mem_we_n_a14
+		"LVCMOS12"
+			mem_alert_n
+			mem_reset_n
+		"POD12_DCI"
+			mem_cb[0]
+			mem_cb[1]
+			mem_cb[2]
+			mem_cb[3]
+			mem_cb[4]
+			mem_cb[5]
+			mem_cb[6]
+			mem_cb[7]
+			mem_dq[1]
+			mem_dq[2]
+			mem_dq[3]
+			mem_dq[4]
+			mem_dq[5]
+			mem_dq[6]
+			mem_dq[7]
+			mem_dq[8]
+			mem_dq[9]
+			mem_dq[10]
+			mem_dq[11]
+			mem_dq[12]
+			mem_dq[13]
+			mem_dq[14]
+			mem_dq[15]
+			mem_dq[16]
+			mem_dq[17]
+			mem_dq[18]
+			mem_dq[19]
+			mem_dq[20]
+			mem_dq[21]
+			mem_dq[22]
+			mem_dq[23]
+			mem_dq[24]
+			mem_dq[25]
+			mem_dq[26]
+			mem_dq[27]
+			mem_dq[28]
+			mem_dq[29]
+			mem_dq[30]
+			mem_dq[31]
+			mem_dq[32]
+			mem_dq[33]
+			mem_dq[34]
+			mem_dq[35]
+			mem_dq[36]
+			mem_dq[37]
+			mem_dq[38]
+			mem_dq[39]
+			mem_dq[40]
+			mem_dq[41]
+			mem_dq[42]
+			mem_dq[43]
+			mem_dq[44]
+			mem_dq[45]
+			mem_dq[46]
+			mem_dq[47]
+			mem_dq[48]
+			mem_dq[49]
+			mem_dq[50]
+			mem_dq[51]
+			mem_dq[52]
+			mem_dq[53]
+			mem_dq[54]
+			mem_dq[55]
+			mem_dq[56]
+			mem_dq[57]
+			mem_dq[58]
+			mem_dq[59]
+			mem_dq[60]
+			mem_dq[61]
+			mem_dq[62]
+			mem_dq[63]
+		"DIFF_POD12_DCI"
+			mem_dqs_c[0]
+			mem_dqs_c[1]
+			mem_dqs_c[2]
+			mem_dqs_c[3]
+			mem_dqs_c[4]
+			mem_dqs_c[5]
+			mem_dqs_c[6]
+			mem_dqs_c[7]
+			mem_dqs_c[8]
+			mem_dqs_c[9]
+			mem_dqs_c[10]
+			mem_dqs_c[11]
+			mem_dqs_c[12]
+			mem_dqs_c[13]
+			mem_dqs_c[14]
+			mem_dqs_c[15]
+			mem_dqs_c[16]
+			mem_dqs_c[17]
+			mem_dqs_t[0]
+			mem_dqs_t[1]
+			mem_dqs_t[2]
+			mem_dqs_t[3]
+			mem_dqs_t[4]
+			mem_dqs_t[5]
+			mem_dqs_t[6]
+			mem_dqs_t[7]
+			mem_dqs_t[8]
+			mem_dqs_t[9]
+			mem_dqs_t[10]
+			mem_dqs_t[11]
+			mem_dqs_t[12]
+			mem_dqs_t[13]
+			mem_dqs_t[14]
+			mem_dqs_t[15]
+			mem_dqs_t[16]
+			mem_dqs_t[17]
+		"DIFF_SSTL12_DCI"
+			mem_ck_c[0]
+			mem_ck_c[1]
+			mem_ck_c[2]
+			mem_ck_t[0]
+			mem_ck_t[1]
+			mem_ck_t[2]
+
+Related violations: <none>
+
+BIIVRC-1#1 Warning
+Bank IO standard internal Vref conflict  - IOBank:64
+Conflicting INTERNAL_VREF constraint in Bank 64.  Some ports in this bank, for example, mem_dq[0]   (SSTL15, Vref=0.750V) 
+ at site AA19 conflict with constrained INTERNAL_VREF of 0.840V.mem_dq[0]
+Related violations: <none>
+
+
