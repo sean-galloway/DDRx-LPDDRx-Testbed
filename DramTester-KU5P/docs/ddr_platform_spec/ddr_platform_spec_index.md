@@ -34,6 +34,10 @@ powers it, and what is kept and dropped from Antmicro's RDIMM DDR5 Tester.
 
 - [Host Interfaces, Clocks and Peripherals](ch05_host/05_host.md)
 
-### Chapter 6: Open Choices
+### Chapter 6: Signal Integrity
 
-- [Open Choices](ch06_open/06_open.md)
+- [Signal Integrity (preliminary)](ch06_si/06_si.md)
+
+### Chapter 7: Open Choices
+
+- [Open Choices](ch07_open/07_open.md)

@@ -2,8 +2,8 @@
 
 ## Banks available
 
-From Antmicro's netlist (T-002), on the XCAU25P and, if TASK-002 confirms
-the drop-in, on the XCKU5P:
+From Antmicro's netlist (T-002), on the XCAU25P; TASK-002 confirmed the
+XCKU5P has the same balls, functions and banks:
 
 | Bank | Type | Antmicro's use | VCCO on Antmicro's board |
 |------|------|----------------|--------------------------|
@@ -43,17 +43,19 @@ There is no room for a second channel: one more 72-bit channel needs about
    or three clock pairs. Antmicro routes two chip selects per DDR5
    subchannel; the extra lines come from rule 1's spare nibbles and the six
    free balls in banks 64 and 66.
-5. **Shared or dedicated CA is TASK-009's call.** Data must be shared (there
-   are not enough pins for anything else). CA can be shared position by
-   position, or given per-generation groups in bank 67 if the stubs cost too
-   much rate; the second option needs bank 67 on VDDQ.
+5. **CA shared by position.** Data must be shared (there are not enough pins
+   for anything else). CA could have had per-generation groups in bank 67,
+   but TASK-009's first result (chapter 6) shows shared CA passes at least
+   as high as DQ, so bank 67 stays on 1.8 V.
 6. **Every assignment passes the Vivado I/O-planning DRC** for the XCKU5P
    (bank voltage, strobes on clock-capable pins, differential pairs) before
    layout. The XDC that passes is the board's constraint file.
 
 ## Socket order
 
-The order of the four sockets along the bus, and which one sits nearest the
-FPGA, decides which generation pays the least stub cost. The default is the
-DDR5 RDIMM nearest the FPGA, where Antmicro's layout already puts it, then
-DDR4, DDR3, DDR2 in falling rate order. TASK-009 confirms or changes this.
+The order of the four sockets along the bus decides which generation pays
+for the open stub beyond the populated socket. TASK-009's first result
+(chapter 6) puts the fastest generation at the far end: DDR2, DDR3, DDR4,
+DDR5 from the FPGA outward. That keeps DDR5 and DDR4 at their single-socket
+rate and costs DDR3 one speed bin. Draft 0.1's default, DDR5 nearest the
+FPGA where Antmicro's layout puts it, closed the DDR5 eye above 1600 MT/s.

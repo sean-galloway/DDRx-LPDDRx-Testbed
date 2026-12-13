@@ -5,7 +5,7 @@
 | Block | Part on AM-RDIMM | Why it stays |
 |-------|------------------|--------------|
 | USB-C debug: JTAG + UARTs | FT4232H | JTAG programming and the UART characterization harness over one cable; its EEPROM serial gives each board a unique JTAG identity |
-| Configuration flash | W25Q128JW (QSPI) | boot without a host |
+| Configuration flash | W25Q128JW (QSPI) | boot without a host; the KU5P's uncompressed image is 123.5 Mb, so one image fits and a fallback image does not (chapter 7, choice 11) |
 | PCIe x8 edge connector | transceiver quads 224-226 | host bandwidth for long test runs; uses transceiver pins, no HP banks |
 | Transceiver reference clock | SI5319 | PCIe and other GTY clocks |
 | System clock | 100 MHz LVDS oscillator | memory PHY and system reference (see Clocks) |
@@ -53,4 +53,4 @@ move to VDDQ and become memory reserve if TASK-009 needs it.
 If the clock input stays in bank 67 and bank 67 moves to VDDQ, the LVDS
 input must be legal at every VDDQ from 1.1 to 1.8 V (UG571); otherwise the
 clock moves to a bank 64-66 clock-capable pin or the bank 67 move is
-dropped. This is an open choice (chapter 6).
+dropped. This is an open choice (chapter 7).

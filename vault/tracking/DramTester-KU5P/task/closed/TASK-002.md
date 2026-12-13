@@ -1,7 +1,7 @@
 # TASK-002: confirm the XCKU5P is a drop-in for the XCAU25P in FFVB676
 
 **Priority:** P1
-**Status:** active
+**Status:** closed
 **Owner:** TBD
 
 Filed 2026-12-06 at the Micro Architect's request (area created the same day; see the area INDEX for the decisions settled at creation).
@@ -26,7 +26,7 @@ HP T*U_N12 pins).
 
 Check, pin by pin from the UG575 package files (AMD's ASCII pinout files for both devices):
 
-- power and ground pins: VCCINT, VCCINT_IO, VCCBRAM, VCCAUX, VCCAUX_IO, VCCO per bank, and every transceiver supply (the XCAU25P has GTH, the XCKU5P has GTY and GTH: MGTAVCC / MGTAVTT / MGTVCCAUX differ);
+- power and ground pins: VCCINT, VCCINT_IO, VCCBRAM, VCCAUX, VCCAUX_IO, VCCO per bank, and every transceiver supply (correction 2026-12-12: both parts have GTY on quads 224-226 with identical supply pins; the earlier GTH claim was wrong);
 - the I/O banks Antmicro uses for the memory interface: same bank numbers, HP on both, same byte-lane (QBC / DBC) pins for DQS;
 - configuration and JTAG pins, the system monitor, and any pins that are NC on one device and used on the other;
 - speed grades and temperature grades available in FFVB676 for the XCKU5P, and their price and stock.
@@ -116,3 +116,41 @@ What this means for the two platforms, provided the XCKU5P has the same banks:
 platform waits for it (TASK-008 deferred). The LPDDR bank check above moves
 to TASK-008; this task closes on the DDR side: pin diff, DDR/ECC bank
 budget, power, thermal.
+
+## Result (2026-12-12): drop-in
+
+Device support installed by the Micro Architect; Vivado 2025.1 dumps in
+`DramTester-KU5P/analysis/task-002/` (`xcau25p-ffvb676-2-i.tsv`,
+`xcku5p-ffvb676-2-e.tsv`), diff table `pin_diff.csv` (one row per ball:
+both functions, banks, Antmicro's net, verdict).
+
+| Verdict | Balls | Meaning |
+|---|---|---|
+| same | 656 | identical function and bank type: all power, ground, configuration, JTAG, system monitor, HP banks 64-67, HD banks 84/86/87, GTY quads 224-226 |
+| changed-free | 20 | NC on the XCAU25P, GTY quad 227 (MGTY RX/TX 0-3, MGTREFCLK0/1) on the XCKU5P; Antmicro leaves them unconnected, so no action |
+| CHANGED | 0 | |
+
+- Same banks: HP 64-67 (56 balls each), HD 84/86/87 (26 each), GTY
+  224-226; the XCKU5P adds quad 227 only. Byte-lane (QBC/DBC/GC) pin names
+  are identical on every ball, so DQS placement carries over. The ECC and
+  LPDDR bank-budget items are answered by the same banks (the DDR spec,
+  chapter 3; LPDDR is TASK-008).
+- Configuration image: an uncompressed bitstream of a one-flop design is
+  15,431,306 bytes (123.5 Mb) on both parts. It fits the W25Q128JW once
+  (96 %); a fallback image needs a 256 Mb flash (DDR spec, open choice 11).
+- Static power (Vivado `report_power`, same design): identical on both,
+  0.448 W at Tj 25 C, 1.415 W at 85 C, 2.109 W at 100 C (VCCINT 1.88 A of
+  it at 100 C). Identical ballout, image size and static power together
+  indicate the same die; Antmicro's rails (MP8796B on VCCINT, MPM54304 for
+  the rest) and cooling were sized for it, so nothing grows unless a design
+  uses more logic than the XCAU25P holds. The 60.5 k-LUT basalt + gabbro rig
+  fits either part; its dynamic power is checked when the first DDR
+  bitstream is built (TASK-005/006), not a board change.
+- Thermal: unchanged from Antmicro's board for the same reason; the -2E part
+  is rated to Tj 100 C.
+- Licence: Vivado 2025.1 free edition licensed synthesis and implementation
+  for xcku5p (log lines "Got license for feature 'Synthesis' and/or device
+  'xcku5p'").
+- Price and stock: not checked here; part of the fabrication package (TASK-006).
+
+Closed 2026-12-12.

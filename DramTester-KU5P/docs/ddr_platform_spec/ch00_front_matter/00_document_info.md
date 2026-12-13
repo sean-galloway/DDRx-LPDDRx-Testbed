@@ -7,7 +7,7 @@ as DramTester-KU5P TASK-003. The LPDDR platform has its own specification
 
 Counts marked "approximate" come from the module families' signal lists
 and are confirmed against the JEDEC module standards before TASK-004 fixes
-the pin plan; those standards are not yet on hand (chapter 6).
+the pin plan; those standards are not yet on hand (chapter 7).
 
 ## References
 

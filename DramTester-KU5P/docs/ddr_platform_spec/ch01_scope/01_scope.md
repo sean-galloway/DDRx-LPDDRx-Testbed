@@ -22,7 +22,7 @@ recommendations on 2026-12-12.
 
 | Topic | Decision |
 |-------|----------|
-| FPGA | XCKU5P-2FFVB676E, the largest device in the FFVB676 footprint. Never an FFVA676 order code (different ballout). Drop-in status against the XCAU25P is TASK-002's result. |
+| FPGA | XCKU5P-2FFVB676E, the largest device in the FFVB676 footprint. Never an FFVA676 order code (different ballout). TASK-002 confirmed it is a drop-in for the XCAU25P: every ball Antmicro uses has the same function and bank type, and the configuration image and static power are identical. |
 | Assembly | Turnkey at the PCB vendor, with X-ray inspection of the BGAs. |
 | Sockets | DDR5 RDIMM (Antmicro's), plus DDR4, DDR3 and DDR2 DIMM sockets on the same FPGA pins. One module installed at a time. |
 | Channels | One DIMM, one channel. No second channel and no two-DIMMs-per-channel (chapter 3 gives the pin reasons). |

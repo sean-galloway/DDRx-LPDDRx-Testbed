@@ -1,0 +1,568 @@
+gen,topology,signal,direction,rate,eye_height_rel,eye_height_mV,eye_width_ui,passes
+DDR5,single-socket,dq,write,1600,0.828,497.0,0.969,1
+DDR5,single-socket,dq,write,2400,0.771,462.8,0.969,1
+DDR5,single-socket,dq,write,3200,0.704,422.5,0.938,1
+DDR5,single-socket,dq,write,4000,0.646,387.3,0.922,1
+DDR5,single-socket,dq,write,4800,0.589,353.5,0.906,1
+DDR5,single-socket,dq,read,1600,0.828,492.3,0.984,1
+DDR5,single-socket,dq,read,2400,0.773,459.8,0.953,1
+DDR5,single-socket,dq,read,3200,0.707,420.3,0.938,1
+DDR5,single-socket,dq,read,4000,0.641,381.0,0.922,1
+DDR5,single-socket,dq,read,4800,0.587,349.1,0.906,1
+DDR5,single-socket,ca,write,1600,0.922,1014.4,0.953,1
+DDR5,single-socket,ca,write,2400,0.863,949.1,0.922,1
+DDR5,single-socket,ca,write,3200,0.761,837.2,0.922,1
+DDR5,single-socket,ca,write,4000,0.716,787.6,0.891,1
+DDR5,single-socket,ca,write,4800,0.684,752.9,0.859,1
+DDR5,4-sock 5-4-3-2,dq,write,1600,0.319,191.5,0.859,0
+DDR5,4-sock 5-4-3-2,dq,write,2400,0.055,33.3,0.266,0
+DDR5,4-sock 5-4-3-2,dq,write,3200,-0.012,-7.1,0.0,0
+DDR5,4-sock 5-4-3-2,dq,write,4000,-0.095,-56.8,0.0,0
+DDR5,4-sock 5-4-3-2,dq,write,4800,-0.12,-72.0,0.0,0
+DDR5,4-sock 5-4-3-2,dq,read,1600,0.365,216.8,0.812,1
+DDR5,4-sock 5-4-3-2,dq,read,2400,0.044,26.0,0.203,0
+DDR5,4-sock 5-4-3-2,dq,read,3200,-0.047,-28.0,0.0,0
+DDR5,4-sock 5-4-3-2,dq,read,4000,-0.126,-74.7,0.0,0
+DDR5,4-sock 5-4-3-2,dq,read,4800,-0.152,-90.2,0.0,0
+DDR5,4-sock 5-4-3-2,ca,write,1600,0.648,712.8,0.922,1
+DDR5,4-sock 5-4-3-2,ca,write,2400,0.338,372.1,0.781,0
+DDR5,4-sock 5-4-3-2,ca,write,3200,0.034,37.6,0.141,0
+DDR5,4-sock 5-4-3-2,ca,write,4000,0.119,130.9,0.188,0
+DDR5,4-sock 5-4-3-2,ca,write,4800,-0.197,-216.2,0.0,0
+DDR5,4-sock 2-3-4-5,dq,write,1600,0.769,461.2,0.953,1
+DDR5,4-sock 2-3-4-5,dq,write,2400,0.687,412.4,0.953,1
+DDR5,4-sock 2-3-4-5,dq,write,3200,0.609,365.5,0.922,1
+DDR5,4-sock 2-3-4-5,dq,write,4000,0.554,332.5,0.891,1
+DDR5,4-sock 2-3-4-5,dq,write,4800,0.457,274.3,0.859,1
+DDR5,4-sock 2-3-4-5,dq,read,1600,0.775,460.7,0.984,1
+DDR5,4-sock 2-3-4-5,dq,read,2400,0.673,400.1,0.969,1
+DDR5,4-sock 2-3-4-5,dq,read,3200,0.607,360.6,0.922,1
+DDR5,4-sock 2-3-4-5,dq,read,4000,0.545,324.2,0.891,1
+DDR5,4-sock 2-3-4-5,dq,read,4800,0.463,275.5,0.844,1
+DDR5,4-sock 2-3-4-5,ca,write,1600,0.805,885.5,0.953,1
+DDR5,4-sock 2-3-4-5,ca,write,2400,0.748,822.4,0.906,1
+DDR5,4-sock 2-3-4-5,ca,write,3200,0.666,732.3,0.859,1
+DDR5,4-sock 2-3-4-5,ca,write,4000,0.569,625.9,0.859,1
+DDR5,4-sock 2-3-4-5,ca,write,4800,0.544,598.5,0.766,1
+DDR5,4-sock 4-5-3-2,dq,write,1600,0.656,393.4,0.922,1
+DDR5,4-sock 4-5-3-2,dq,write,2400,0.294,176.3,0.719,0
+DDR5,4-sock 4-5-3-2,dq,write,3200,0.055,32.8,0.312,0
+DDR5,4-sock 4-5-3-2,dq,write,4000,-0.128,-76.8,0.0,0
+DDR5,4-sock 4-5-3-2,dq,write,4800,-0.151,-90.3,0.0,0
+DDR5,4-sock 4-5-3-2,dq,read,1600,0.714,424.8,0.953,1
+DDR5,4-sock 4-5-3-2,dq,read,2400,0.297,176.5,0.688,0
+DDR5,4-sock 4-5-3-2,dq,read,3200,0.012,7.1,0.0,0
+DDR5,4-sock 4-5-3-2,dq,read,4000,-0.136,-80.7,0.0,0
+DDR5,4-sock 4-5-3-2,dq,read,4800,-0.171,-101.8,0.0,0
+DDR5,4-sock 4-5-3-2,ca,write,1600,0.666,733.1,0.922,1
+DDR5,4-sock 4-5-3-2,ca,write,2400,0.476,523.4,0.906,1
+DDR5,4-sock 4-5-3-2,ca,write,3200,0.403,442.9,0.625,0
+DDR5,4-sock 4-5-3-2,ca,write,4000,0.086,94.9,0.344,0
+DDR5,4-sock 4-5-3-2,ca,write,4800,0.132,144.8,0.234,0
+DDR5,4-sock 5-4-3-2 +far-end 50R,dq,write,1600,0.456,273.6,0.938,1
+DDR5,4-sock 5-4-3-2 +far-end 50R,dq,write,2400,0.401,240.5,0.875,1
+DDR5,4-sock 5-4-3-2 +far-end 50R,dq,write,3200,0.333,199.7,0.875,0
+DDR5,4-sock 5-4-3-2 +far-end 50R,dq,write,4000,0.283,169.6,0.812,0
+DDR5,4-sock 5-4-3-2 +far-end 50R,dq,write,4800,0.234,140.3,0.75,0
+DDR5,4-sock 5-4-3-2 +far-end 50R,dq,read,1600,0.454,269.9,0.938,1
+DDR5,4-sock 5-4-3-2 +far-end 50R,dq,read,2400,0.384,228.4,0.859,1
+DDR5,4-sock 5-4-3-2 +far-end 50R,dq,read,3200,0.306,182.0,0.844,0
+DDR5,4-sock 5-4-3-2 +far-end 50R,dq,read,4000,0.256,152.3,0.812,0
+DDR5,4-sock 5-4-3-2 +far-end 50R,dq,read,4800,0.244,145.2,0.734,0
+DDR5,4-sock 5-4-3-2 +far-end 50R,ca,write,1600,0.494,543.5,0.969,1
+DDR5,4-sock 5-4-3-2 +far-end 50R,ca,write,2400,0.506,556.3,0.938,1
+DDR5,4-sock 5-4-3-2 +far-end 50R,ca,write,3200,0.421,463.2,0.828,1
+DDR5,4-sock 5-4-3-2 +far-end 50R,ca,write,4000,0.215,236.7,0.922,0
+DDR5,4-sock 5-4-3-2 +far-end 50R,ca,write,4800,0.261,287.5,0.641,0
+DDR5,4-sock center-feed 5-4-3-2,dq,write,1600,0.732,438.9,0.906,1
+DDR5,4-sock center-feed 5-4-3-2,dq,write,2400,0.467,280.4,0.812,1
+DDR5,4-sock center-feed 5-4-3-2,dq,write,3200,0.103,61.6,0.484,0
+DDR5,4-sock center-feed 5-4-3-2,dq,write,4000,-0.002,-0.9,0.0,0
+DDR5,4-sock center-feed 5-4-3-2,dq,write,4800,-0.174,-104.7,0.0,0
+DDR5,4-sock center-feed 5-4-3-2,dq,read,1600,0.751,446.5,0.953,1
+DDR5,4-sock center-feed 5-4-3-2,dq,read,2400,0.473,281.1,0.844,1
+DDR5,4-sock center-feed 5-4-3-2,dq,read,3200,0.098,58.4,0.547,0
+DDR5,4-sock center-feed 5-4-3-2,dq,read,4000,0.01,5.7,0.016,0
+DDR5,4-sock center-feed 5-4-3-2,dq,read,4800,-0.153,-91.0,0.0,0
+DDR5,4-sock center-feed 5-4-3-2,ca,write,1600,0.725,797.4,0.938,1
+DDR5,4-sock center-feed 5-4-3-2,ca,write,2400,0.648,712.9,0.828,1
+DDR5,4-sock center-feed 5-4-3-2,ca,write,3200,0.535,588.3,0.672,1
+DDR5,4-sock center-feed 5-4-3-2,ca,write,4000,0.352,387.2,0.469,0
+DDR5,4-sock center-feed 5-4-3-2,ca,write,4800,0.075,82.4,0.172,0
+DDR5,4-sock 5-4-3-2 L0=115mm,dq,write,1600,0.282,169.4,0.859,0
+DDR5,4-sock 5-4-3-2 L0=115mm,dq,write,2400,0.106,63.7,0.328,0
+DDR5,4-sock 5-4-3-2 L0=115mm,dq,write,3200,-0.029,-17.4,0.0,0
+DDR5,4-sock 5-4-3-2 L0=115mm,dq,write,4000,-0.128,-76.9,0.0,0
+DDR5,4-sock 5-4-3-2 L0=115mm,dq,write,4800,-0.157,-94.2,0.0,0
+DDR5,4-sock 5-4-3-2 L0=115mm,dq,read,1600,0.354,210.3,0.812,1
+DDR5,4-sock 5-4-3-2 L0=115mm,dq,read,2400,0.082,48.5,0.266,0
+DDR5,4-sock 5-4-3-2 L0=115mm,dq,read,3200,-0.069,-41.3,0.0,0
+DDR5,4-sock 5-4-3-2 L0=115mm,dq,read,4000,-0.16,-94.8,0.0,0
+DDR5,4-sock 5-4-3-2 L0=115mm,dq,read,4800,-0.168,-99.9,0.0,0
+DDR5,4-sock 5-4-3-2 L0=115mm,ca,write,1600,0.553,608.0,0.953,1
+DDR5,4-sock 5-4-3-2 L0=115mm,ca,write,2400,0.272,299.2,0.719,0
+DDR5,4-sock 5-4-3-2 L0=115mm,ca,write,3200,0.032,34.7,0.141,0
+DDR5,4-sock 5-4-3-2 L0=115mm,ca,write,4000,0.039,43.2,0.156,0
+DDR5,4-sock 5-4-3-2 L0=115mm,ca,write,4800,-0.105,-115.2,0.0,0
+DDR5,4-sock 2-3-4-5 L0=115mm,dq,write,1600,0.717,430.0,0.953,1
+DDR5,4-sock 2-3-4-5 L0=115mm,dq,write,2400,0.623,373.9,0.938,1
+DDR5,4-sock 2-3-4-5 L0=115mm,dq,write,3200,0.553,331.9,0.922,1
+DDR5,4-sock 2-3-4-5 L0=115mm,dq,write,4000,0.48,288.3,0.859,1
+DDR5,4-sock 2-3-4-5 L0=115mm,dq,write,4800,0.403,241.8,0.797,1
+DDR5,4-sock 2-3-4-5 L0=115mm,dq,read,1600,0.722,429.2,0.953,1
+DDR5,4-sock 2-3-4-5 L0=115mm,dq,read,2400,0.616,366.1,0.938,1
+DDR5,4-sock 2-3-4-5 L0=115mm,dq,read,3200,0.546,324.4,0.906,1
+DDR5,4-sock 2-3-4-5 L0=115mm,dq,read,4000,0.493,293.1,0.859,1
+DDR5,4-sock 2-3-4-5 L0=115mm,dq,read,4800,0.401,238.7,0.781,1
+DDR5,4-sock 2-3-4-5 L0=115mm,ca,write,1600,0.693,762.0,0.953,1
+DDR5,4-sock 2-3-4-5 L0=115mm,ca,write,2400,0.689,758.2,0.875,1
+DDR5,4-sock 2-3-4-5 L0=115mm,ca,write,3200,0.628,690.5,0.859,1
+DDR5,4-sock 2-3-4-5 L0=115mm,ca,write,4000,0.555,611.0,0.844,1
+DDR5,4-sock 2-3-4-5 L0=115mm,ca,write,4800,0.483,531.3,0.766,1
+DDR5,4-sock 2-3-4-5 stubs x2,dq,write,1600,0.741,444.7,0.953,1
+DDR5,4-sock 2-3-4-5 stubs x2,dq,write,2400,0.688,412.6,0.922,1
+DDR5,4-sock 2-3-4-5 stubs x2,dq,write,3200,0.595,357.3,0.891,1
+DDR5,4-sock 2-3-4-5 stubs x2,dq,write,4000,0.47,282.0,0.891,1
+DDR5,4-sock 2-3-4-5 stubs x2,dq,write,4800,0.353,212.0,0.828,1
+DDR5,4-sock 2-3-4-5 stubs x2,dq,read,1600,0.746,443.3,0.969,1
+DDR5,4-sock 2-3-4-5 stubs x2,dq,read,2400,0.676,401.8,0.938,1
+DDR5,4-sock 2-3-4-5 stubs x2,dq,read,3200,0.589,350.3,0.891,1
+DDR5,4-sock 2-3-4-5 stubs x2,dq,read,4000,0.455,270.3,0.891,1
+DDR5,4-sock 2-3-4-5 stubs x2,dq,read,4800,0.345,205.2,0.797,0
+DDR5,4-sock 2-3-4-5 stubs x2,ca,write,1600,0.708,778.8,0.969,1
+DDR5,4-sock 2-3-4-5 stubs x2,ca,write,2400,0.75,825.5,0.844,1
+DDR5,4-sock 2-3-4-5 stubs x2,ca,write,3200,0.507,557.9,0.859,1
+DDR5,4-sock 2-3-4-5 stubs x2,ca,write,4000,0.48,527.8,0.766,1
+DDR5,4-sock 2-3-4-5 stubs x2,ca,write,4800,0.391,430.5,0.672,1
+DDR4,single-socket,dq,write,1600,0.825,593.8,0.969,1
+DDR4,single-socket,dq,write,2133,0.796,573.1,0.969,1
+DDR4,single-socket,dq,write,2400,0.762,548.8,0.969,1
+DDR4,single-socket,dq,write,2666,0.76,547.2,0.953,1
+DDR4,single-socket,dq,write,3200,0.688,495.7,0.938,1
+DDR4,single-socket,dq,read,1600,0.828,537.0,0.984,1
+DDR4,single-socket,dq,read,2133,0.789,511.8,0.969,1
+DDR4,single-socket,dq,read,2400,0.773,501.6,0.953,1
+DDR4,single-socket,dq,read,2666,0.725,470.5,0.969,1
+DDR4,single-socket,dq,read,3200,0.707,458.5,0.938,1
+DDR4,single-socket,ca,write,1600,0.922,1106.6,0.953,1
+DDR4,single-socket,ca,write,2133,0.899,1079.2,0.938,1
+DDR4,single-socket,ca,write,2400,0.863,1035.4,0.922,1
+DDR4,single-socket,ca,write,2666,0.808,969.5,0.922,1
+DDR4,single-socket,ca,write,3200,0.761,913.3,0.922,1
+DDR4,4-sock 5-4-3-2,dq,write,1600,0.616,443.7,0.906,1
+DDR4,4-sock 5-4-3-2,dq,write,2133,0.323,232.3,0.906,0
+DDR4,4-sock 5-4-3-2,dq,write,2400,0.288,207.6,0.703,0
+DDR4,4-sock 5-4-3-2,dq,write,2666,0.127,91.7,0.594,0
+DDR4,4-sock 5-4-3-2,dq,write,3200,0.065,46.6,0.344,0
+DDR4,4-sock 5-4-3-2,dq,read,1600,0.714,463.4,0.953,1
+DDR4,4-sock 5-4-3-2,dq,read,2133,0.418,270.9,0.828,1
+DDR4,4-sock 5-4-3-2,dq,read,2400,0.297,192.6,0.688,0
+DDR4,4-sock 5-4-3-2,dq,read,2666,0.097,63.0,0.594,0
+DDR4,4-sock 5-4-3-2,dq,read,3200,0.012,7.7,0.0,0
+DDR4,4-sock 5-4-3-2,ca,write,1600,0.666,799.7,0.922,1
+DDR4,4-sock 5-4-3-2,ca,write,2133,0.543,652.1,0.938,1
+DDR4,4-sock 5-4-3-2,ca,write,2400,0.476,571.0,0.906,1
+DDR4,4-sock 5-4-3-2,ca,write,2666,0.415,498.3,0.844,1
+DDR4,4-sock 5-4-3-2,ca,write,3200,0.403,483.2,0.625,0
+DDR4,4-sock 2-3-4-5,dq,write,1600,0.768,552.9,0.922,1
+DDR4,4-sock 2-3-4-5,dq,write,2133,0.724,520.9,0.891,1
+DDR4,4-sock 2-3-4-5,dq,write,2400,0.677,487.6,0.891,1
+DDR4,4-sock 2-3-4-5,dq,write,2666,0.599,431.0,0.906,1
+DDR4,4-sock 2-3-4-5,dq,write,3200,0.477,343.5,0.812,1
+DDR4,4-sock 2-3-4-5,dq,read,1600,0.825,535.4,0.953,1
+DDR4,4-sock 2-3-4-5,dq,read,2133,0.772,500.5,0.938,1
+DDR4,4-sock 2-3-4-5,dq,read,2400,0.732,474.9,0.938,1
+DDR4,4-sock 2-3-4-5,dq,read,2666,0.658,426.9,0.938,1
+DDR4,4-sock 2-3-4-5,dq,read,3200,0.524,339.9,0.828,1
+DDR4,4-sock 2-3-4-5,ca,write,1600,0.776,931.5,0.969,1
+DDR4,4-sock 2-3-4-5,ca,write,2133,0.639,767.3,0.953,1
+DDR4,4-sock 2-3-4-5,ca,write,2400,0.626,750.7,0.922,1
+DDR4,4-sock 2-3-4-5,ca,write,2666,0.654,784.6,0.828,1
+DDR4,4-sock 2-3-4-5,ca,write,3200,0.662,794.3,0.797,1
+DDR4,4-sock 4-5-3-2,dq,write,1600,0.284,204.7,0.875,0
+DDR4,4-sock 4-5-3-2,dq,write,2133,0.164,118.3,0.406,0
+DDR4,4-sock 4-5-3-2,dq,write,2400,0.055,39.5,0.281,0
+DDR4,4-sock 4-5-3-2,dq,write,2666,-0.003,-1.9,0.0,0
+DDR4,4-sock 4-5-3-2,dq,write,3200,-0.01,-6.9,0.0,0
+DDR4,4-sock 4-5-3-2,dq,read,1600,0.365,236.5,0.812,1
+DDR4,4-sock 4-5-3-2,dq,read,2133,0.088,56.9,0.422,0
+DDR4,4-sock 4-5-3-2,dq,read,2400,0.044,28.3,0.203,0
+DDR4,4-sock 4-5-3-2,dq,read,2666,0.006,4.1,0.0,0
+DDR4,4-sock 4-5-3-2,dq,read,3200,-0.047,-30.5,0.0,0
+DDR4,4-sock 4-5-3-2,ca,write,1600,0.648,777.6,0.922,1
+DDR4,4-sock 4-5-3-2,ca,write,2133,0.461,553.6,0.891,1
+DDR4,4-sock 4-5-3-2,ca,write,2400,0.338,405.9,0.781,0
+DDR4,4-sock 4-5-3-2,ca,write,2666,0.114,137.3,0.719,0
+DDR4,4-sock 4-5-3-2,ca,write,3200,0.034,41.0,0.141,0
+DDR4,4-sock 5-4-3-2 +far-end 50R,dq,write,1600,0.488,351.3,0.938,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,dq,write,2133,0.449,323.5,0.922,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,dq,write,2400,0.453,326.4,0.891,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,dq,write,2666,0.407,292.9,0.922,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,dq,write,3200,0.378,272.5,0.891,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,dq,read,1600,0.502,325.5,0.953,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,dq,read,2133,0.434,281.3,0.938,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,dq,read,2400,0.416,269.5,0.891,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,dq,read,2666,0.373,241.8,0.891,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,dq,read,3200,0.334,216.4,0.844,0
+DDR4,4-sock 5-4-3-2 +far-end 50R,ca,write,1600,0.502,603.0,0.969,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,ca,write,2133,0.502,602.4,0.953,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,ca,write,2400,0.494,592.6,0.938,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,ca,write,2666,0.461,553.1,0.891,1
+DDR4,4-sock 5-4-3-2 +far-end 50R,ca,write,3200,0.412,495.0,0.828,1
+DDR4,4-sock center-feed 5-4-3-2,dq,write,1600,0.627,451.1,0.891,1
+DDR4,4-sock center-feed 5-4-3-2,dq,write,2133,0.469,338.0,0.875,1
+DDR4,4-sock center-feed 5-4-3-2,dq,write,2400,0.409,294.7,0.828,1
+DDR4,4-sock center-feed 5-4-3-2,dq,write,2666,0.352,253.4,0.75,1
+DDR4,4-sock center-feed 5-4-3-2,dq,write,3200,0.169,121.7,0.656,0
+DDR4,4-sock center-feed 5-4-3-2,dq,read,1600,0.707,458.7,0.938,1
+DDR4,4-sock center-feed 5-4-3-2,dq,read,2133,0.525,340.2,0.922,1
+DDR4,4-sock center-feed 5-4-3-2,dq,read,2400,0.472,306.2,0.844,1
+DDR4,4-sock center-feed 5-4-3-2,dq,read,2666,0.376,243.8,0.828,1
+DDR4,4-sock center-feed 5-4-3-2,dq,read,3200,0.147,95.6,0.766,0
+DDR4,4-sock center-feed 5-4-3-2,ca,write,1600,0.579,695.1,0.953,1
+DDR4,4-sock center-feed 5-4-3-2,ca,write,2133,0.492,590.8,0.906,1
+DDR4,4-sock center-feed 5-4-3-2,ca,write,2400,0.455,546.1,0.859,1
+DDR4,4-sock center-feed 5-4-3-2,ca,write,2666,0.464,557.1,0.797,1
+DDR4,4-sock center-feed 5-4-3-2,ca,write,3200,0.482,578.2,0.625,0
+DDR4,4-sock 5-4-3-2 L0=115mm,dq,write,1600,0.557,401.3,0.922,1
+DDR4,4-sock 5-4-3-2 L0=115mm,dq,write,2133,0.331,238.4,0.859,0
+DDR4,4-sock 5-4-3-2 L0=115mm,dq,write,2400,0.245,176.1,0.781,0
+DDR4,4-sock 5-4-3-2 L0=115mm,dq,write,2666,0.124,89.3,0.641,0
+DDR4,4-sock 5-4-3-2 L0=115mm,dq,write,3200,0.074,53.5,0.344,0
+DDR4,4-sock 5-4-3-2 L0=115mm,dq,read,1600,0.65,421.3,0.953,1
+DDR4,4-sock 5-4-3-2 L0=115mm,dq,read,2133,0.405,262.4,0.797,1
+DDR4,4-sock 5-4-3-2 L0=115mm,dq,read,2400,0.259,167.7,0.734,0
+DDR4,4-sock 5-4-3-2 L0=115mm,dq,read,2666,0.077,49.7,0.609,0
+DDR4,4-sock 5-4-3-2 L0=115mm,dq,read,3200,0.022,14.2,0.156,0
+DDR4,4-sock 5-4-3-2 L0=115mm,ca,write,1600,0.555,665.6,0.938,1
+DDR4,4-sock 5-4-3-2 L0=115mm,ca,write,2133,0.483,579.7,0.844,1
+DDR4,4-sock 5-4-3-2 L0=115mm,ca,write,2400,0.468,561.7,0.797,1
+DDR4,4-sock 5-4-3-2 L0=115mm,ca,write,2666,0.369,442.8,0.797,1
+DDR4,4-sock 5-4-3-2 L0=115mm,ca,write,3200,0.347,416.0,0.609,0
+DDR4,4-sock 2-3-4-5 L0=115mm,dq,write,1600,0.699,503.1,0.922,1
+DDR4,4-sock 2-3-4-5 L0=115mm,dq,write,2133,0.658,473.9,0.875,1
+DDR4,4-sock 2-3-4-5 L0=115mm,dq,write,2400,0.619,445.7,0.875,1
+DDR4,4-sock 2-3-4-5 L0=115mm,dq,write,2666,0.567,407.9,0.875,1
+DDR4,4-sock 2-3-4-5 L0=115mm,dq,write,3200,0.443,318.6,0.812,1
+DDR4,4-sock 2-3-4-5 L0=115mm,dq,read,1600,0.765,496.4,0.953,1
+DDR4,4-sock 2-3-4-5 L0=115mm,dq,read,2133,0.709,459.8,0.922,1
+DDR4,4-sock 2-3-4-5 L0=115mm,dq,read,2400,0.669,433.8,0.906,1
+DDR4,4-sock 2-3-4-5 L0=115mm,dq,read,2666,0.602,390.6,0.922,1
+DDR4,4-sock 2-3-4-5 L0=115mm,dq,read,3200,0.46,298.5,0.844,1
+DDR4,4-sock 2-3-4-5 L0=115mm,ca,write,1600,0.629,754.8,0.953,1
+DDR4,4-sock 2-3-4-5 L0=115mm,ca,write,2133,0.607,728.1,0.891,1
+DDR4,4-sock 2-3-4-5 L0=115mm,ca,write,2400,0.592,710.4,0.844,1
+DDR4,4-sock 2-3-4-5 L0=115mm,ca,write,2666,0.561,672.7,0.844,1
+DDR4,4-sock 2-3-4-5 L0=115mm,ca,write,3200,0.589,707.1,0.75,1
+DDR4,4-sock 2-3-4-5 stubs x2,dq,write,1600,0.73,525.6,0.906,1
+DDR4,4-sock 2-3-4-5 stubs x2,dq,write,2133,0.634,456.5,0.891,1
+DDR4,4-sock 2-3-4-5 stubs x2,dq,write,2400,0.515,371.0,0.938,1
+DDR4,4-sock 2-3-4-5 stubs x2,dq,write,2666,0.455,327.6,0.812,1
+DDR4,4-sock 2-3-4-5 stubs x2,dq,write,3200,0.317,228.2,0.594,0
+DDR4,4-sock 2-3-4-5 stubs x2,dq,read,1600,0.797,516.9,0.953,1
+DDR4,4-sock 2-3-4-5 stubs x2,dq,read,2133,0.681,441.7,0.938,1
+DDR4,4-sock 2-3-4-5 stubs x2,dq,read,2400,0.58,376.4,0.938,1
+DDR4,4-sock 2-3-4-5 stubs x2,dq,read,2666,0.481,312.0,0.828,1
+DDR4,4-sock 2-3-4-5 stubs x2,dq,read,3200,0.326,211.7,0.641,0
+DDR4,4-sock 2-3-4-5 stubs x2,ca,write,1600,0.65,779.9,0.953,1
+DDR4,4-sock 2-3-4-5 stubs x2,ca,write,2133,0.597,716.1,0.922,1
+DDR4,4-sock 2-3-4-5 stubs x2,ca,write,2400,0.57,683.6,0.844,1
+DDR4,4-sock 2-3-4-5 stubs x2,ca,write,2666,0.593,711.7,0.812,1
+DDR4,4-sock 2-3-4-5 stubs x2,ca,write,3200,0.637,763.9,0.734,1
+DDR3,single-socket,dq,write,800,0.88,688.7,0.984,1
+DDR3,single-socket,dq,write,1066,0.862,674.4,0.984,1
+DDR3,single-socket,dq,write,1333,0.845,661.5,0.969,1
+DDR3,single-socket,dq,write,1600,0.823,643.8,0.984,1
+DDR3,single-socket,dq,write,1866,0.807,631.2,0.969,1
+DDR3,single-socket,dq,write,2133,0.798,624.1,0.953,1
+DDR3,single-socket,dq,read,800,0.881,593.6,0.984,1
+DDR3,single-socket,dq,read,1066,0.862,580.8,0.984,1
+DDR3,single-socket,dq,read,1333,0.844,569.2,0.984,1
+DDR3,single-socket,dq,read,1600,0.828,558.3,0.984,1
+DDR3,single-socket,dq,read,1866,0.812,547.6,0.969,1
+DDR3,single-socket,dq,read,2133,0.796,536.6,0.969,1
+DDR3,single-socket,ca,write,800,0.957,1435.6,0.984,1
+DDR3,single-socket,ca,write,1066,0.935,1402.3,1.0,1
+DDR3,single-socket,ca,write,1333,0.918,1377.2,0.984,1
+DDR3,single-socket,ca,write,1600,0.922,1383.2,0.953,1
+DDR3,single-socket,ca,write,1866,0.919,1379.1,0.938,1
+DDR3,single-socket,ca,write,2133,0.899,1349.0,0.938,1
+DDR3,4-sock 5-4-3-2,dq,write,800,0.791,619.1,0.984,1
+DDR3,4-sock 5-4-3-2,dq,write,1066,0.739,578.4,0.969,1
+DDR3,4-sock 5-4-3-2,dq,write,1333,0.726,568.4,0.953,1
+DDR3,4-sock 5-4-3-2,dq,write,1600,0.732,573.0,0.922,1
+DDR3,4-sock 5-4-3-2,dq,write,1866,0.704,550.9,0.906,1
+DDR3,4-sock 5-4-3-2,dq,write,2133,0.678,530.7,0.875,1
+DDR3,4-sock 5-4-3-2,dq,read,800,0.821,553.5,0.984,1
+DDR3,4-sock 5-4-3-2,dq,read,1066,0.786,529.7,0.969,1
+DDR3,4-sock 5-4-3-2,dq,read,1333,0.777,523.5,0.969,1
+DDR3,4-sock 5-4-3-2,dq,read,1600,0.773,521.1,0.938,1
+DDR3,4-sock 5-4-3-2,dq,read,1866,0.756,509.6,0.922,1
+DDR3,4-sock 5-4-3-2,dq,read,2133,0.716,482.8,0.922,1
+DDR3,4-sock 5-4-3-2,ca,write,800,0.93,1395.3,1.0,1
+DDR3,4-sock 5-4-3-2,ca,write,1066,0.915,1371.9,0.969,1
+DDR3,4-sock 5-4-3-2,ca,write,1333,0.87,1304.2,0.969,1
+DDR3,4-sock 5-4-3-2,ca,write,1600,0.776,1164.4,0.969,1
+DDR3,4-sock 5-4-3-2,ca,write,1866,0.631,946.2,0.953,1
+DDR3,4-sock 5-4-3-2,ca,write,2133,0.639,959.2,0.953,1
+DDR3,4-sock 2-3-4-5,dq,write,800,0.788,616.8,0.984,1
+DDR3,4-sock 2-3-4-5,dq,write,1066,0.744,582.6,0.953,1
+DDR3,4-sock 2-3-4-5,dq,write,1333,0.647,506.3,0.938,1
+DDR3,4-sock 2-3-4-5,dq,write,1600,0.572,447.8,0.906,1
+DDR3,4-sock 2-3-4-5,dq,write,1866,0.462,361.6,0.875,1
+DDR3,4-sock 2-3-4-5,dq,write,2133,0.282,220.5,0.891,0
+DDR3,4-sock 2-3-4-5,dq,read,800,0.836,563.5,0.984,1
+DDR3,4-sock 2-3-4-5,dq,read,1066,0.807,544.1,0.953,1
+DDR3,4-sock 2-3-4-5,dq,read,1333,0.719,484.7,0.953,1
+DDR3,4-sock 2-3-4-5,dq,read,1600,0.644,434.2,0.938,1
+DDR3,4-sock 2-3-4-5,dq,read,1866,0.524,353.2,0.906,1
+DDR3,4-sock 2-3-4-5,dq,read,2133,0.343,231.4,0.875,0
+DDR3,4-sock 2-3-4-5,ca,write,800,0.929,1392.9,0.984,1
+DDR3,4-sock 2-3-4-5,ca,write,1066,0.906,1358.2,0.984,1
+DDR3,4-sock 2-3-4-5,ca,write,1333,0.838,1256.9,0.969,1
+DDR3,4-sock 2-3-4-5,ca,write,1600,0.666,999.6,0.922,1
+DDR3,4-sock 2-3-4-5,ca,write,1866,0.635,952.3,0.922,1
+DDR3,4-sock 2-3-4-5,ca,write,2133,0.543,815.1,0.938,1
+DDR3,4-sock 4-5-3-2,dq,write,800,0.791,619.1,0.984,1
+DDR3,4-sock 4-5-3-2,dq,write,1066,0.739,578.4,0.969,1
+DDR3,4-sock 4-5-3-2,dq,write,1333,0.726,568.4,0.953,1
+DDR3,4-sock 4-5-3-2,dq,write,1600,0.732,573.0,0.922,1
+DDR3,4-sock 4-5-3-2,dq,write,1866,0.704,550.9,0.906,1
+DDR3,4-sock 4-5-3-2,dq,write,2133,0.678,530.7,0.875,1
+DDR3,4-sock 4-5-3-2,dq,read,800,0.821,553.5,0.984,1
+DDR3,4-sock 4-5-3-2,dq,read,1066,0.786,529.7,0.969,1
+DDR3,4-sock 4-5-3-2,dq,read,1333,0.777,523.5,0.969,1
+DDR3,4-sock 4-5-3-2,dq,read,1600,0.773,521.1,0.938,1
+DDR3,4-sock 4-5-3-2,dq,read,1866,0.756,509.6,0.922,1
+DDR3,4-sock 4-5-3-2,dq,read,2133,0.716,482.8,0.922,1
+DDR3,4-sock 4-5-3-2,ca,write,800,0.93,1395.3,1.0,1
+DDR3,4-sock 4-5-3-2,ca,write,1066,0.915,1371.9,0.969,1
+DDR3,4-sock 4-5-3-2,ca,write,1333,0.87,1304.2,0.969,1
+DDR3,4-sock 4-5-3-2,ca,write,1600,0.776,1164.4,0.969,1
+DDR3,4-sock 4-5-3-2,ca,write,1866,0.631,946.2,0.953,1
+DDR3,4-sock 4-5-3-2,ca,write,2133,0.639,959.2,0.953,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,dq,write,800,0.554,433.7,0.984,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,dq,write,1066,0.545,426.7,0.984,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,dq,write,1333,0.538,420.9,0.969,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,dq,write,1600,0.541,423.1,0.953,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,dq,write,1866,0.516,403.6,0.969,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,dq,write,2133,0.51,398.9,0.938,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,dq,read,800,0.591,398.3,0.984,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,dq,read,1066,0.574,386.9,0.984,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,dq,read,1333,0.563,379.9,0.969,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,dq,read,1600,0.549,370.0,0.969,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,dq,read,1866,0.518,349.5,0.969,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,dq,read,2133,0.503,339.2,0.938,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,ca,write,800,0.51,764.7,0.984,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,ca,write,1066,0.489,733.3,0.984,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,ca,write,1333,0.496,743.4,0.969,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,ca,write,1600,0.508,762.6,0.984,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,ca,write,1866,0.515,772.5,0.969,1
+DDR3,4-sock 5-4-3-2 +far-end 50R,ca,write,2133,0.502,752.9,0.938,1
+DDR3,4-sock center-feed 5-4-3-2,dq,write,800,0.739,578.4,0.984,1
+DDR3,4-sock center-feed 5-4-3-2,dq,write,1066,0.675,528.0,0.969,1
+DDR3,4-sock center-feed 5-4-3-2,dq,write,1333,0.607,475.0,0.922,1
+DDR3,4-sock center-feed 5-4-3-2,dq,write,1600,0.582,455.8,0.875,1
+DDR3,4-sock center-feed 5-4-3-2,dq,write,1866,0.518,405.7,0.844,1
+DDR3,4-sock center-feed 5-4-3-2,dq,write,2133,0.441,345.5,0.844,1
+DDR3,4-sock center-feed 5-4-3-2,dq,read,800,0.79,532.5,0.984,1
+DDR3,4-sock center-feed 5-4-3-2,dq,read,1066,0.743,501.0,0.969,1
+DDR3,4-sock center-feed 5-4-3-2,dq,read,1333,0.674,454.4,0.953,1
+DDR3,4-sock center-feed 5-4-3-2,dq,read,1600,0.639,430.6,0.906,1
+DDR3,4-sock center-feed 5-4-3-2,dq,read,1866,0.561,378.4,0.891,1
+DDR3,4-sock center-feed 5-4-3-2,dq,read,2133,0.475,320.2,0.891,1
+DDR3,4-sock center-feed 5-4-3-2,ca,write,800,0.919,1378.7,1.0,1
+DDR3,4-sock center-feed 5-4-3-2,ca,write,1066,0.889,1333.2,0.969,1
+DDR3,4-sock center-feed 5-4-3-2,ca,write,1333,0.797,1195.3,0.969,1
+DDR3,4-sock center-feed 5-4-3-2,ca,write,1600,0.579,868.9,0.953,1
+DDR3,4-sock center-feed 5-4-3-2,ca,write,1866,0.582,872.6,0.906,1
+DDR3,4-sock center-feed 5-4-3-2,ca,write,2133,0.492,738.4,0.906,1
+DDR3,4-sock 5-4-3-2 L0=115mm,dq,write,800,0.753,589.6,0.969,1
+DDR3,4-sock 5-4-3-2 L0=115mm,dq,write,1066,0.692,541.9,0.953,1
+DDR3,4-sock 5-4-3-2 L0=115mm,dq,write,1333,0.685,536.4,0.938,1
+DDR3,4-sock 5-4-3-2 L0=115mm,dq,write,1600,0.66,516.5,0.906,1
+DDR3,4-sock 5-4-3-2 L0=115mm,dq,write,1866,0.658,514.7,0.875,1
+DDR3,4-sock 5-4-3-2 L0=115mm,dq,write,2133,0.616,481.8,0.859,1
+DDR3,4-sock 5-4-3-2 L0=115mm,dq,read,800,0.783,527.8,0.969,1
+DDR3,4-sock 5-4-3-2 L0=115mm,dq,read,1066,0.742,500.2,0.969,1
+DDR3,4-sock 5-4-3-2 L0=115mm,dq,read,1333,0.731,493.1,0.953,1
+DDR3,4-sock 5-4-3-2 L0=115mm,dq,read,1600,0.708,477.0,0.938,1
+DDR3,4-sock 5-4-3-2 L0=115mm,dq,read,1866,0.702,473.6,0.891,1
+DDR3,4-sock 5-4-3-2 L0=115mm,dq,read,2133,0.653,440.2,0.891,1
+DDR3,4-sock 5-4-3-2 L0=115mm,ca,write,800,0.914,1371.6,0.984,1
+DDR3,4-sock 5-4-3-2 L0=115mm,ca,write,1066,0.883,1325.1,0.953,1
+DDR3,4-sock 5-4-3-2 L0=115mm,ca,write,1333,0.785,1177.0,0.953,1
+DDR3,4-sock 5-4-3-2 L0=115mm,ca,write,1600,0.629,943.5,0.953,1
+DDR3,4-sock 5-4-3-2 L0=115mm,ca,write,1866,0.581,872.1,0.938,1
+DDR3,4-sock 5-4-3-2 L0=115mm,ca,write,2133,0.607,910.1,0.891,1
+DDR3,4-sock 2-3-4-5 L0=115mm,dq,write,800,0.749,586.2,0.969,1
+DDR3,4-sock 2-3-4-5 L0=115mm,dq,write,1066,0.692,541.7,0.938,1
+DDR3,4-sock 2-3-4-5 L0=115mm,dq,write,1333,0.626,489.6,0.906,1
+DDR3,4-sock 2-3-4-5 L0=115mm,dq,write,1600,0.515,402.8,0.906,1
+DDR3,4-sock 2-3-4-5 L0=115mm,dq,write,1866,0.414,324.1,0.875,1
+DDR3,4-sock 2-3-4-5 L0=115mm,dq,write,2133,0.283,221.4,0.828,0
+DDR3,4-sock 2-3-4-5 L0=115mm,dq,read,800,0.795,536.0,0.969,1
+DDR3,4-sock 2-3-4-5 L0=115mm,dq,read,1066,0.753,507.8,0.953,1
+DDR3,4-sock 2-3-4-5 L0=115mm,dq,read,1333,0.693,467.2,0.922,1
+DDR3,4-sock 2-3-4-5 L0=115mm,dq,read,1600,0.582,392.4,0.938,1
+DDR3,4-sock 2-3-4-5 L0=115mm,dq,read,1866,0.473,318.6,0.906,1
+DDR3,4-sock 2-3-4-5 L0=115mm,dq,read,2133,0.336,226.6,0.828,0
+DDR3,4-sock 2-3-4-5 L0=115mm,ca,write,800,0.912,1367.4,0.969,1
+DDR3,4-sock 2-3-4-5 L0=115mm,ca,write,1066,0.863,1294.6,0.953,1
+DDR3,4-sock 2-3-4-5 L0=115mm,ca,write,1333,0.747,1120.4,0.953,1
+DDR3,4-sock 2-3-4-5 L0=115mm,ca,write,1600,0.555,832.0,0.938,1
+DDR3,4-sock 2-3-4-5 L0=115mm,ca,write,1866,0.536,803.5,0.906,1
+DDR3,4-sock 2-3-4-5 L0=115mm,ca,write,2133,0.483,724.7,0.844,1
+DDR3,4-sock 2-3-4-5 stubs x2,dq,write,800,0.759,594.2,0.953,1
+DDR3,4-sock 2-3-4-5 stubs x2,dq,write,1066,0.678,530.4,0.922,1
+DDR3,4-sock 2-3-4-5 stubs x2,dq,write,1333,0.544,425.6,0.938,1
+DDR3,4-sock 2-3-4-5 stubs x2,dq,write,1600,0.391,305.7,0.891,1
+DDR3,4-sock 2-3-4-5 stubs x2,dq,write,1866,0.215,168.1,0.859,0
+DDR3,4-sock 2-3-4-5 stubs x2,dq,write,2133,0.178,139.6,0.609,0
+DDR3,4-sock 2-3-4-5 stubs x2,dq,read,800,0.819,551.8,0.969,1
+DDR3,4-sock 2-3-4-5 stubs x2,dq,read,1066,0.749,505.2,0.969,1
+DDR3,4-sock 2-3-4-5 stubs x2,dq,read,1333,0.621,418.9,0.969,1
+DDR3,4-sock 2-3-4-5 stubs x2,dq,read,1600,0.47,317.2,0.938,1
+DDR3,4-sock 2-3-4-5 stubs x2,dq,read,1866,0.287,193.3,0.891,0
+DDR3,4-sock 2-3-4-5 stubs x2,dq,read,2133,0.177,119.6,0.688,0
+DDR3,4-sock 2-3-4-5 stubs x2,ca,write,800,0.907,1361.2,0.984,1
+DDR3,4-sock 2-3-4-5 stubs x2,ca,write,1066,0.847,1271.1,0.984,1
+DDR3,4-sock 2-3-4-5 stubs x2,ca,write,1333,0.748,1121.4,0.969,1
+DDR3,4-sock 2-3-4-5 stubs x2,ca,write,1600,0.623,933.9,0.969,1
+DDR3,4-sock 2-3-4-5 stubs x2,ca,write,1866,0.538,807.4,0.953,1
+DDR3,4-sock 2-3-4-5 stubs x2,ca,write,2133,0.443,664.1,0.906,1
+DDR2,single-socket,dq,write,400,0.899,886.1,1.0,1
+DDR2,single-socket,dq,write,533,0.893,880.3,1.0,1
+DDR2,single-socket,dq,write,667,0.888,874.9,0.984,1
+DDR2,single-socket,dq,write,800,0.879,866.5,0.984,1
+DDR2,single-socket,dq,write,1066,0.861,848.5,0.984,1
+DDR2,single-socket,dq,read,400,0.916,915.9,0.984,1
+DDR2,single-socket,dq,read,533,0.903,903.1,0.984,1
+DDR2,single-socket,dq,read,667,0.891,891.1,0.984,1
+DDR2,single-socket,dq,read,800,0.881,880.6,0.984,1
+DDR2,single-socket,dq,read,1066,0.861,861.0,0.984,1
+DDR2,single-socket,ca,write,400,0.955,1718.1,1.0,1
+DDR2,single-socket,ca,write,533,0.964,1734.4,0.984,1
+DDR2,single-socket,ca,write,667,0.961,1729.5,1.0,1
+DDR2,single-socket,ca,write,800,0.957,1722.8,0.984,1
+DDR2,single-socket,ca,write,1066,0.935,1682.8,1.0,1
+DDR2,4-sock 5-4-3-2,dq,write,400,0.869,856.0,0.984,1
+DDR2,4-sock 5-4-3-2,dq,write,533,0.848,835.5,0.984,1
+DDR2,4-sock 5-4-3-2,dq,write,667,0.82,808.0,0.969,1
+DDR2,4-sock 5-4-3-2,dq,write,800,0.794,782.7,0.984,1
+DDR2,4-sock 5-4-3-2,dq,write,1066,0.768,757.0,0.969,1
+DDR2,4-sock 5-4-3-2,dq,read,400,0.883,882.7,0.984,1
+DDR2,4-sock 5-4-3-2,dq,read,533,0.87,869.9,0.984,1
+DDR2,4-sock 5-4-3-2,dq,read,667,0.857,857.0,0.984,1
+DDR2,4-sock 5-4-3-2,dq,read,800,0.842,841.9,0.984,1
+DDR2,4-sock 5-4-3-2,dq,read,1066,0.812,811.8,0.969,1
+DDR2,4-sock 5-4-3-2,ca,write,400,0.955,1719.1,1.0,1
+DDR2,4-sock 5-4-3-2,ca,write,533,0.95,1709.7,0.984,1
+DDR2,4-sock 5-4-3-2,ca,write,667,0.941,1693.8,1.0,1
+DDR2,4-sock 5-4-3-2,ca,write,800,0.93,1673.8,0.984,1
+DDR2,4-sock 5-4-3-2,ca,write,1066,0.923,1661.4,0.969,1
+DDR2,4-sock 2-3-4-5,dq,write,400,0.856,843.7,0.984,1
+DDR2,4-sock 2-3-4-5,dq,write,533,0.831,819.3,0.969,1
+DDR2,4-sock 2-3-4-5,dq,write,667,0.809,797.1,0.969,1
+DDR2,4-sock 2-3-4-5,dq,write,800,0.772,761.1,0.953,1
+DDR2,4-sock 2-3-4-5,dq,write,1066,0.631,622.2,0.953,1
+DDR2,4-sock 2-3-4-5,dq,read,400,0.884,883.5,0.984,1
+DDR2,4-sock 2-3-4-5,dq,read,533,0.893,893.2,0.984,1
+DDR2,4-sock 2-3-4-5,dq,read,667,0.895,894.9,0.969,1
+DDR2,4-sock 2-3-4-5,dq,read,800,0.862,862.0,0.969,1
+DDR2,4-sock 2-3-4-5,dq,read,1066,0.759,758.9,0.953,1
+DDR2,4-sock 2-3-4-5,ca,write,400,0.939,1689.6,0.984,1
+DDR2,4-sock 2-3-4-5,ca,write,533,0.94,1691.3,0.984,1
+DDR2,4-sock 2-3-4-5,ca,write,667,0.932,1676.9,1.0,1
+DDR2,4-sock 2-3-4-5,ca,write,800,0.918,1652.7,0.984,1
+DDR2,4-sock 2-3-4-5,ca,write,1066,0.88,1584.0,0.984,1
+DDR2,4-sock 4-5-3-2,dq,write,400,0.869,856.0,0.984,1
+DDR2,4-sock 4-5-3-2,dq,write,533,0.848,835.5,0.984,1
+DDR2,4-sock 4-5-3-2,dq,write,667,0.82,808.0,0.969,1
+DDR2,4-sock 4-5-3-2,dq,write,800,0.794,782.7,0.984,1
+DDR2,4-sock 4-5-3-2,dq,write,1066,0.768,757.0,0.969,1
+DDR2,4-sock 4-5-3-2,dq,read,400,0.883,882.7,0.984,1
+DDR2,4-sock 4-5-3-2,dq,read,533,0.87,869.9,0.984,1
+DDR2,4-sock 4-5-3-2,dq,read,667,0.857,857.0,0.984,1
+DDR2,4-sock 4-5-3-2,dq,read,800,0.842,841.9,0.984,1
+DDR2,4-sock 4-5-3-2,dq,read,1066,0.812,811.8,0.969,1
+DDR2,4-sock 4-5-3-2,ca,write,400,0.955,1719.1,1.0,1
+DDR2,4-sock 4-5-3-2,ca,write,533,0.95,1709.7,0.984,1
+DDR2,4-sock 4-5-3-2,ca,write,667,0.941,1693.8,1.0,1
+DDR2,4-sock 4-5-3-2,ca,write,800,0.93,1673.8,0.984,1
+DDR2,4-sock 4-5-3-2,ca,write,1066,0.923,1661.4,0.969,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,dq,write,400,0.573,564.3,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,dq,write,533,0.561,552.5,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,dq,write,667,0.55,541.7,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,dq,write,800,0.547,539.0,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,dq,write,1066,0.557,548.6,0.969,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,dq,read,400,0.647,646.6,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,dq,read,533,0.64,639.8,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,dq,read,667,0.635,635.0,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,dq,read,800,0.63,629.6,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,dq,read,1066,0.605,605.5,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,ca,write,400,0.513,922.6,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,ca,write,533,0.51,918.3,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,ca,write,667,0.508,914.8,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,ca,write,800,0.503,905.0,0.984,1
+DDR2,4-sock 5-4-3-2 +far-end 50R,ca,write,1066,0.481,866.6,0.984,1
+DDR2,4-sock center-feed 5-4-3-2,dq,write,400,0.852,839.1,0.969,1
+DDR2,4-sock center-feed 5-4-3-2,dq,write,533,0.821,809.1,0.984,1
+DDR2,4-sock center-feed 5-4-3-2,dq,write,667,0.772,760.9,0.984,1
+DDR2,4-sock center-feed 5-4-3-2,dq,write,800,0.732,721.3,0.984,1
+DDR2,4-sock center-feed 5-4-3-2,dq,write,1066,0.718,707.3,0.953,1
+DDR2,4-sock center-feed 5-4-3-2,dq,read,400,0.872,871.9,0.984,1
+DDR2,4-sock center-feed 5-4-3-2,dq,read,533,0.863,862.5,0.984,1
+DDR2,4-sock center-feed 5-4-3-2,dq,read,667,0.847,847.3,0.984,1
+DDR2,4-sock center-feed 5-4-3-2,dq,read,800,0.831,831.2,0.969,1
+DDR2,4-sock center-feed 5-4-3-2,dq,read,1066,0.807,807.0,0.969,1
+DDR2,4-sock center-feed 5-4-3-2,ca,write,400,0.948,1706.6,1.0,1
+DDR2,4-sock center-feed 5-4-3-2,ca,write,533,0.942,1695.8,0.984,1
+DDR2,4-sock center-feed 5-4-3-2,ca,write,667,0.931,1676.2,0.984,1
+DDR2,4-sock center-feed 5-4-3-2,ca,write,800,0.921,1657.7,0.984,1
+DDR2,4-sock center-feed 5-4-3-2,ca,write,1066,0.885,1592.2,0.984,1
+DDR2,4-sock 5-4-3-2 L0=115mm,dq,write,400,0.85,837.9,0.984,1
+DDR2,4-sock 5-4-3-2 L0=115mm,dq,write,533,0.818,806.3,0.969,1
+DDR2,4-sock 5-4-3-2 L0=115mm,dq,write,667,0.784,772.9,0.984,1
+DDR2,4-sock 5-4-3-2 L0=115mm,dq,write,800,0.758,746.7,0.984,1
+DDR2,4-sock 5-4-3-2 L0=115mm,dq,write,1066,0.719,708.9,0.969,1
+DDR2,4-sock 5-4-3-2 L0=115mm,dq,read,400,0.862,861.9,0.984,1
+DDR2,4-sock 5-4-3-2 L0=115mm,dq,read,533,0.842,842.4,0.969,1
+DDR2,4-sock 5-4-3-2 L0=115mm,dq,read,667,0.823,822.6,0.984,1
+DDR2,4-sock 5-4-3-2 L0=115mm,dq,read,800,0.804,804.2,0.984,1
+DDR2,4-sock 5-4-3-2 L0=115mm,dq,read,1066,0.77,769.6,0.969,1
+DDR2,4-sock 5-4-3-2 L0=115mm,ca,write,400,0.946,1703.4,1.0,1
+DDR2,4-sock 5-4-3-2 L0=115mm,ca,write,533,0.934,1681.0,0.984,1
+DDR2,4-sock 5-4-3-2 L0=115mm,ca,write,667,0.921,1657.7,1.0,1
+DDR2,4-sock 5-4-3-2 L0=115mm,ca,write,800,0.918,1651.5,0.969,1
+DDR2,4-sock 5-4-3-2 L0=115mm,ca,write,1066,0.892,1605.6,0.953,1
+DDR2,4-sock 2-3-4-5 L0=115mm,dq,write,400,0.841,828.9,0.984,1
+DDR2,4-sock 2-3-4-5 L0=115mm,dq,write,533,0.802,790.5,0.969,1
+DDR2,4-sock 2-3-4-5 L0=115mm,dq,write,667,0.767,755.8,0.969,1
+DDR2,4-sock 2-3-4-5 L0=115mm,dq,write,800,0.726,715.8,0.938,1
+DDR2,4-sock 2-3-4-5 L0=115mm,dq,write,1066,0.574,565.7,0.938,1
+DDR2,4-sock 2-3-4-5 L0=115mm,dq,read,400,0.871,871.2,0.984,1
+DDR2,4-sock 2-3-4-5 L0=115mm,dq,read,533,0.868,868.3,0.969,1
+DDR2,4-sock 2-3-4-5 L0=115mm,dq,read,667,0.852,852.2,0.969,1
+DDR2,4-sock 2-3-4-5 L0=115mm,dq,read,800,0.825,824.9,0.969,1
+DDR2,4-sock 2-3-4-5 L0=115mm,dq,read,1066,0.719,718.6,0.922,1
+DDR2,4-sock 2-3-4-5 L0=115mm,ca,write,400,0.943,1697.4,0.984,1
+DDR2,4-sock 2-3-4-5 L0=115mm,ca,write,533,0.932,1677.3,0.984,1
+DDR2,4-sock 2-3-4-5 L0=115mm,ca,write,667,0.918,1651.6,0.984,1
+DDR2,4-sock 2-3-4-5 L0=115mm,ca,write,800,0.903,1625.6,0.984,1
+DDR2,4-sock 2-3-4-5 L0=115mm,ca,write,1066,0.83,1493.6,0.953,1
+DDR2,4-sock 2-3-4-5 stubs x2,dq,write,400,0.838,826.1,0.984,1
+DDR2,4-sock 2-3-4-5 stubs x2,dq,write,533,0.805,793.0,0.969,1
+DDR2,4-sock 2-3-4-5 stubs x2,dq,write,667,0.767,756.2,0.953,1
+DDR2,4-sock 2-3-4-5 stubs x2,dq,write,800,0.704,693.3,0.938,1
+DDR2,4-sock 2-3-4-5 stubs x2,dq,write,1066,0.489,482.2,0.938,1
+DDR2,4-sock 2-3-4-5 stubs x2,dq,read,400,0.88,880.3,0.984,1
+DDR2,4-sock 2-3-4-5 stubs x2,dq,read,533,0.885,885.0,0.969,1
+DDR2,4-sock 2-3-4-5 stubs x2,dq,read,667,0.868,868.1,0.953,1
+DDR2,4-sock 2-3-4-5 stubs x2,dq,read,800,0.815,815.1,0.969,1
+DDR2,4-sock 2-3-4-5 stubs x2,dq,read,1066,0.631,630.5,0.875,1
+DDR2,4-sock 2-3-4-5 stubs x2,ca,write,400,0.931,1675.1,0.984,1
+DDR2,4-sock 2-3-4-5 stubs x2,ca,write,533,0.922,1659.0,0.984,1
+DDR2,4-sock 2-3-4-5 stubs x2,ca,write,667,0.902,1623.6,0.984,1
+DDR2,4-sock 2-3-4-5 stubs x2,ca,write,800,0.87,1565.2,0.984,1
+DDR2,4-sock 2-3-4-5 stubs x2,ca,write,1066,0.807,1453.3,0.953,1

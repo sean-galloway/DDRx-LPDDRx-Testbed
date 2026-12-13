@@ -98,3 +98,10 @@ recommended; moved into the spec's settled-decisions table (chapter 1). The
 recommendations for open choices 3, 4, 5, 7 and 9 are working defaults
 until TASK-009, TASK-004 or the gateware confirm or change them. Left open:
 choices 1 (TASK-002, blocked on the Vivado device install) and 2 (TASK-009).
+
+**2026-12-12, TASK-002 and TASK-009 results in the spec.** Drop-in
+confirmed (chapter 1, open choice 1 settled). Chapter 6 added (TASK-009
+preliminary): socket order DDR2, DDR3, DDR4, DDR5 from the FPGA outward
+replaces the DDR5-first default; CA shared; bank 67 stays 1.8 V. New open
+choice 11: configuration flash 256 Mb for a fallback image (the KU5P image
+is 123.5 Mb).
