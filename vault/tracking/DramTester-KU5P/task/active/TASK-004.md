@@ -137,3 +137,24 @@ fetched TE's drawings).
 - ERC against the step-1 baseline: the same 797 footprint-link warnings
   (Antmicro footprints live only in the PCB) and 1 MODE2 label warning, plus
   34 unconnected sheet pins and 26 single-pin labels, all on the OPEN nets.
+
+**2026-12-15, power design: findings and Micro Architect rulings.**
+
+- Antmicro's DDR4 tester supply (TI TPS65295) cannot be reused for VDD: its
+  VDDQ is sensed directly at a fixed 1.2 V (data sheet: VDDQSNS 1.188-1.212
+  V, no feedback divider), so no 1.35/1.5/1.8 V. Its VPP is fixed 2.5 V.
+- Antmicro's DDR4 schematic leaves the DIMM VREFCA pin on a one-pin net
+  (netlist of `references/data-center-dram-tester`); ours drives it.
+- Worst-case module VDD current from the Micron sheets on hand: MT36JSZF
+  4 GB DDR3 RDIMM IDD7 8.0 A (MT36JSZF_72PZ); MT18JSF 2 GB UDIMM 5.5 A;
+  MT18HTF DDR2 RDIMM 5.4 A.
+- Gap in spec chapter 4's interlock: a window comparator on the window
+  software selected does not stop software selecting the wrong generation
+  while all three sockets share one VDD.
+- **Ruled (Micro Architect, 2026-12-15):** per-socket VDD load switches,
+  each closable only while VDD and VCCO 64-66 sit inside that socket's
+  fixed, resistor-set window (DDR2 1.7-1.9 V, DDR3/DDR3L 1.28-1.58 V, DDR4
+  1.14-1.26 V); spec chapter 4 to be updated to match.
+- **Ruled:** module VDD from a second MPM54304 with all four channels in
+  parallel (12 A) and an MCP4726 trim, the same scheme as Antmicro's VDDQ;
+  subject to the data sheet confirming 4-phase parallel.
