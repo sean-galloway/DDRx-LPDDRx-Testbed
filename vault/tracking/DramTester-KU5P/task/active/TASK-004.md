@@ -119,3 +119,21 @@ fetched TE's drawings).
   `check_dimm_symbols.py` reads the library back: 240/240 pins per socket,
   0 name mismatches against `socket_nets.csv`, all on grid, pin set equal to
   the footprint pads; negative control (DQ0/DQ1 swapped) gives 2 errors.
+- Socket sheets: `gen_socket_sheets.py` writes
+  `kicad/generated/{ddr4,ddr3,ddr2}-socket.kicad_sch` (J18 DDR4 on Antmicro's
+  Bus_DDR4_2199155-1 symbol and footprint, copied to `lib/antmicro.pretty`
+  under Apache-2.0; J19 DDR3; J20 DDR2) as children of the DDR5 sheet (paper
+  now A2, sheet symbols below the existing content). Shared signals are
+  members of the A/B/CTRL{DDR5_RDIMM} buses; VSS on GND; NC/RFU/MP flagged.
+- A17/C2: `MEM_A17`/`MEM_C2` added to the DDR5_RDIMM alias, board nets now
+  `CTRL.MEM_A17`/`CTRL.MEM_C2` (`build_pin_map.py`; pin map and XDCs
+  regenerated, XDCs unchanged), labels on FPGA balls AF20/M24 replacing
+  their no-connect flags.
+- `check_netlist.py` (kicad-cli netlist): 584 ball-mapped socket pins, 0
+  errors, every DDR4/3/2 signal on the net of its FPGA ball and the DDR5
+  socket pin; negative control 2/2. OPEN, by design until the supply/SPD
+  work: VDD, VDDQ, VPP, VTT, VREFCA/DQ, VDDSPD, 12V, SA0-2, SCL/SDA,
+  EVENT_n, Presence, SAVE_n.
+- ERC against the step-1 baseline: the same 797 footprint-link warnings
+  (Antmicro footprints live only in the PCB) and 1 MODE2 label warning, plus
+  34 unconnected sheet pins and 26 single-pin labels, all on the OPEN nets.

@@ -241,7 +241,7 @@ def main() -> int:
                     if n not in rows[k]["DDR4"].split("/"):
                         rows[k]["DDR4"] += "/" + n
                 socket_rows.append(dict(socket=gen, pin=p, signal=n, ball=rows[k]["ball"],
-                                        board_net=rows[k]["DDR5"] or f"MEM_{rows[k]['DDR4']}"))
+                                        board_net=rows[k]["DDR5"] or f"CTRL.MEM_{rows[k]['DDR4']}"))
     errors += check(rows)
     used = [r for r in rows.values() if any(r[g] for g in ("DDR5", "DDR4", "DDR3", "DDR2"))]
     used.sort(key=lambda r: (r["bank"], r["byte_group"], r["nibble_pin"]))

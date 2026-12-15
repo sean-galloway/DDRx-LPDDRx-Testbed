@@ -1,6 +1,6 @@
 ---
 title: Shared DIMM pin map
-summary: How the DDR platform's four sockets share FPGA balls, where each socket's pinout comes from, the tools that rebuild the map, its XDCs and the socket footprints and symbols, and the blind-DRC and tail-length traps.
+summary: How the DDR platform's four sockets share FPGA balls, where each socket's pinout comes from, the tools that rebuild the map, its XDCs, the socket footprints, symbols and sheets, and the blind-DRC and tail-length traps.
 ---
 
 # Shared DIMM pin map
@@ -16,6 +16,7 @@ generated artefact, never hand-edited:
 | Per-generation XDC + Vivado I/O DRC | `gen_xdc.py`, then `vivado -mode batch -source xdc/io_drc.tcl` | `xdc/<gen>.xdc`, `xdc/drc_<gen>.txt` |
 | DDR3/DDR2 socket footprints from TE drawings | `gen_dimm_footprints.py`, then `../../../.venv/bin/python check_dimm_footprints.py` | `DramTester-KU5P/kicad/lib/dramtester.pretty/` |
 | DDR3/DDR2 socket symbols from `socket_nets.csv` | `gen_dimm_symbols.py`, then `check_dimm_symbols.py` (pins vs CSV and footprint pads) | `DramTester-KU5P/kicad/lib/dramtester.kicad_sym` |
+| DDR4/DDR3/DDR2 socket sheets inside the DDR5 sheet, A17/C2 on the CTRL bus | `gen_socket_sheets.py`, then `check_netlist.py` (kicad-cli netlist vs `pin_map.csv`/`socket_nets.csv`) | `DramTester-KU5P/kicad/generated/*-socket.kicad_sch`, sheet symbols in `ddr5-rdimm.kicad_sch`, labels in `fpga-hp-banks.kicad_sch` |
 
 ## Sources
 
@@ -62,3 +63,17 @@ and the tail must match the board thickness (2.67 mm for 1.6 mm, 3.18 mm for
 2.36 mm, 4.00 mm for 3.18 mm). 3-1489841-2 looked right and is the 3.18 mm
 tail; the 1.6 mm board needs 3-1489841-1. Check the dash-number table on the
 drawing, not the distributor title.
+
+## Socket sheets join the buses by name
+
+Each socket sheet carries one hierarchical bus label per group
+(`A{DDR5_RDIMM}`, `B{...}`, `CTRL{...}`) on a bus stub, and a plain local
+label (`A.DQ0`) on each socket pin. KiCad joins a label to the bus member of
+the same name in that sheet without any bus entry or wire, so the generator
+needs no routing. A label that is not an alias member silently becomes a
+separate net, which is why `gen_socket_sheets.py` refuses a board net
+missing from the `DDR5_RDIMM` alias and `check_netlist.py` checks every pin
+against the net that holds its FPGA ball, rather than trusting the label
+text (negative control: two swapped DQ balls must give exactly 2 errors).
+Pins with no FPGA ball (supplies, SPD, EVENT_n) leave the socket sheet as
+sheet pins; the check lists them as OPEN until they are wired.

@@ -1543,7 +1543,9 @@
         "DQS9_N",
         "CS0_c",
         "CS1_c",
-        "PWR_GOOD"
+        "PWR_GOOD",
+        "MEM_A17",
+        "MEM_C2"
       ],
       "HyperBus": [
         "~{CS}",
