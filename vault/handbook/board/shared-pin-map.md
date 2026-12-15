@@ -1,6 +1,6 @@
 ---
 title: Shared DIMM pin map
-summary: How the DDR platform's four sockets share FPGA balls, where each socket's pinout comes from, the tools that rebuild the map and its XDCs, and the blind-DRC trap.
+summary: How the DDR platform's four sockets share FPGA balls, where each socket's pinout comes from, the tools that rebuild the map, its XDCs and the socket footprints, and the blind-DRC and tail-length traps.
 ---
 
 # Shared DIMM pin map
@@ -14,6 +14,7 @@ generated artefact, never hand-edited:
 | Socket pinout from a Micron module data sheet | `scripts/dimm_pinout_from_pdf.py DATASHEET.pdf -o pins.csv` | `DramTester-KU5P/analysis/task-004/pinouts/*.csv` |
 | Shared pin map | `DramTester-KU5P/analysis/task-004/build_pin_map.py` | `pin_map.csv`, `socket_nets.csv` |
 | Per-generation XDC + Vivado I/O DRC | `gen_xdc.py`, then `vivado -mode batch -source xdc/io_drc.tcl` | `xdc/<gen>.xdc`, `xdc/drc_<gen>.txt` |
+| DDR3/DDR2 socket footprints from TE drawings | `gen_dimm_footprints.py`, then `../../../.venv/bin/python check_dimm_footprints.py` | `DramTester-KU5P/kicad/lib/dramtester.pretty/` |
 
 ## Sources
 
@@ -38,3 +39,25 @@ PinPlanning`, `open_io_design`). `io_drc.tcl` ends with a negative control,
 DDR4 with one DQ moved to SSTL15, which must report violations (it reports
 4: BIVC-1, BIVR-1, DCI cascade). If the control reports 0, the DRC is blind
 again and the clean results mean nothing.
+
+## Socket footprints
+
+- Built only from the manufacturer's customer drawing ("Recommended PCB
+  layout" sheet), never from a distributor summary: those give pitch and row
+  spacing but not hole sizes, peg positions or keep-outs. TE's site refuses
+  automated downloads; the Micro Architect fetches the drawing PDF and the 2D
+  DXF into `references/vendor-datasheets/`.
+- TE's "CVM" DXF is a scaled view sheet, not a layout; it cannot check a
+  footprint. `check_dimm_footprints.py` reads the hole circles from the
+  drawing PDF's vectors instead (TE draws them as 12 line segments on
+  C-1932000 and 4 Bezier arcs on C-1489841), fits one scale, and reports the
+  worst hole error (0.006 mm DDR3, 0.001 mm DDR2). A footprint built with the
+  DDR3 key split on the DDR2 drawing fails it at 2.5 mm, so the check is armed.
+
+## The tail-length trap
+
+One drawing covers every dash number; the dash picks the solder-tail length,
+and the tail must match the board thickness (2.67 mm for 1.6 mm, 3.18 mm for
+2.36 mm, 4.00 mm for 3.18 mm). 3-1489841-2 looked right and is the 3.18 mm
+tail; the 1.6 mm board needs 3-1489841-1. Check the dash-number table on the
+drawing, not the distributor title.

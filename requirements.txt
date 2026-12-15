@@ -14,3 +14,11 @@ pillow==13.0.0
 
 # Vendor packages: scripts/build_vendor_packages.py (XLSX BOMs)
 openpyxl==3.1.5
+
+# Board analysis: DramTester-KU5P/analysis/task-009 (SI model) and task-004
+# (check_dimm_footprints.py reads TE drawing vectors with PyMuPDF)
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+scikit-rf==2.3.0
+pymupdf==2.2

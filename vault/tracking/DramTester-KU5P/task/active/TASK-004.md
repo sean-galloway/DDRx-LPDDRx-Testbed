@@ -91,3 +91,23 @@ XDC and DRC (`gen_xdc.py` -> `xdc/ddr4.xdc`, `ddr3.xdc`, `ddr3l.xdc`,
 4 violations (BIVC-1, BIVR-1, DCI cascade), so the check is armed. DDR5 has
 no XDC here: Antmicro's assignment is unchanged and they publish no
 constraint file.
+
+**2026-12-15, step 2 started: DDR3/DDR2 socket footprints** (Micro Architect
+fetched TE's drawings).
+
+- Parts: DDR3 TE 1-1932000-0 (drawing C-1932000 rev H7), DDR2 TE
+  3-1489841-1 (C-1489841 rev B4); both vertical THT, retention barb, 2.67 mm
+  tail for the 1.6 mm board. 3-1489841-2, first suggested, is the 3.18 mm
+  tail for 2.36 mm boards; same footprint, wrong part.
+- `gen_dimm_footprints.py` writes both into
+  `DramTester-KU5P/kicad/lib/dramtester.pretty/` (project `fp-lib-table`
+  entry `dramtester`): 4 rows at +-0.95/+-2.85 mm, 0.70 mm finished holes,
+  1.00 mm pads, key slot 1.80 x 2.45 mm NPTH (after pin 48 DDR3, pin 64
+  DDR2), 2.45 mm NPTH pegs at -7.5/130.5 mm, 142 mm courtyard, extractor
+  shadow on Cmts.User. kicad-cli 10.0.7 loads and plots both.
+- `check_dimm_footprints.py` against the drawing PDF vectors: 240/240 holes,
+  worst error 0.006 mm (DDR3) and 0.001 mm (DDR2), pegs within 0.002 mm;
+  negative control (DDR3 key split on the DDR2 drawing) fails at 2.5 mm.
+- Pin numbering (pin 1 inner row, pin 2 outer, 121 outer, 122 inner) read
+  from the drawing's pin callouts. The vector check covers positions, not
+  numbers; the step 4 review re-reads the callouts against the footprint.
