@@ -1,6 +1,6 @@
 ---
 title: Shared DIMM pin map
-summary: How the DDR platform's four sockets share FPGA balls, where each socket's pinout comes from, the tools that rebuild the map, its XDCs and the socket footprints, and the blind-DRC and tail-length traps.
+summary: How the DDR platform's four sockets share FPGA balls, where each socket's pinout comes from, the tools that rebuild the map, its XDCs and the socket footprints and symbols, and the blind-DRC and tail-length traps.
 ---
 
 # Shared DIMM pin map
@@ -15,6 +15,7 @@ generated artefact, never hand-edited:
 | Shared pin map | `DramTester-KU5P/analysis/task-004/build_pin_map.py` | `pin_map.csv`, `socket_nets.csv` |
 | Per-generation XDC + Vivado I/O DRC | `gen_xdc.py`, then `vivado -mode batch -source xdc/io_drc.tcl` | `xdc/<gen>.xdc`, `xdc/drc_<gen>.txt` |
 | DDR3/DDR2 socket footprints from TE drawings | `gen_dimm_footprints.py`, then `../../../.venv/bin/python check_dimm_footprints.py` | `DramTester-KU5P/kicad/lib/dramtester.pretty/` |
+| DDR3/DDR2 socket symbols from `socket_nets.csv` | `gen_dimm_symbols.py`, then `check_dimm_symbols.py` (pins vs CSV and footprint pads) | `DramTester-KU5P/kicad/lib/dramtester.kicad_sym` |
 
 ## Sources
 
