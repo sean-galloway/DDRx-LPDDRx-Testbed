@@ -14,6 +14,9 @@ Exports the netlist with kicad-cli and checks, for every socket pin:
                          the PCA9517 A side (DDR4 SCL/SDA, never a ball)
     other (module supplies until wired)  reported as OPEN, by net name
 
+Unused GTY quad 226 (UG578 v1.4 Table 5-6): its receivers on GND, its
+transmitters and MGTREFCLK1 alone (unconnected).
+
 A negative control swaps the expected balls of DQ0 and DQ1 for DDR3 and must
 report exactly 2 errors.
 
@@ -253,6 +256,17 @@ def interlock_logic(nets: dict, parts: list) -> list[str]:
     return errs
 
 
+TX_226 = ("N4", "N5", "L4", "L5", "J4", "J5", "G4", "G5", "M6", "M7")    # TX pairs and MGTREFCLK1_226
+
+
+def check_gty(nets: dict, rx: tuple[str, ...]) -> list[str]:
+    where = {n: k for k, v in nets.items() for n in v}
+    errs = [f"quad 226 receiver {b} on {where.get((FPGA, b))}, expect GND" for b in rx
+            if where.get((FPGA, b)) != "GND"]
+    return errs + [f"quad 226 {b} on {where[(FPGA, b)]} with others, expect unconnected" for b in TX_226
+                   if (FPGA, b) in where and len(nets[where[(FPGA, b)]]) > 1]
+
+
 def main() -> int:
     nets = netlist()
     rows = list(csv.DictReader(open(HERE / "socket_nets.csv")))
@@ -315,7 +329,13 @@ def main() -> int:
     bad_n[mn].discard((qpg, "2")); bad_n["GND"].add((qpg, "2"))
     lctl = interlock_logic(bad_n, iparts)
     print(f"NEGATIVE-CONTROL ({qpg} source on GND, master switch bypassed): {len(lctl)} errors (must be > 0)")
-    ok = (not errs and len(ctl) - len(errs) == 2 and len(ctl2) - len(errs) == 1
+    from drop_blocks import RX_226
+    gerrs = check_gty(nets, RX_226)
+    print(f"GTY quad 226: {len(RX_226)} receiver and {len(TX_226)} TX/refclk balls checked; {len(gerrs)} errors"
+          + "".join(f"\n  ERROR {e}" for e in gerrs))
+    gctl = check_gty(nets, RX_226 + ("N4",))
+    print(f"NEGATIVE-CONTROL (TX ball N4 expected on GND): {len(gctl) - len(gerrs)} new errors (must be 1)")
+    ok = (not gerrs and len(gctl) - len(gerrs) == 1 and not errs and len(ctl) - len(errs) == 2 and len(ctl2) - len(errs) == 1
           and not verrs and len(vctl) > len(verrs) and not terrs and len(tctl) > len(terrs)
           and not ierrs and len(ictl) - len(ierrs) >= 2 and not lerrs and len(lctl) > 0
           and not serrs and len(sctl) > len(serrs))

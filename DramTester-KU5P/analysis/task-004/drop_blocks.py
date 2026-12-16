@@ -8,8 +8,11 @@ and turn MPM54304 U20 output 4 from +1V2 (the Ethernet PHY's) into +2V5_AUX (spe
                    the configuration flash stays, the sheet becomes "QSPI Flash" (qspi-flash.kicad_sch)
     FPGA banks     the dropped nets' labels, bus entries, buses and hierarchical labels; each freed
                    ball gets a no-connect flag
-    MGT sheet      the HDMI lanes' AC-coupling capacitors and labels; the GTY pins left unconnected
-                   (UG578, unused transceiver pins); the SI5319 paths (HDMI_SI5319_*, HDMI_REC_*) stay
+    MGT sheet      the HDMI lanes' AC-coupling capacitors and labels; the SI5319 paths
+                   (HDMI_SI5319_*, HDMI_REC_*) stay. Quad 226 is now unused but stays powered (its
+                   power supply group also feeds the PCIe quads 224/225), so UG578 v1.4 Table 5-6
+                   applies: TX pairs and reference clocks left unconnected, and the receivers, which
+                   will never be used, tied to GND (all four pairs; Antmicro already left RX3 open)
     HDMI_CTL       stays: it is also the SI5319's (U39) control bus. Its pull-ups were on the HDMI
                    sheet, so two 2.2k to +3V3 (R276, R277) move to the MGT sheet beside U39.
     U20 output 4   renamed +2V5_AUX (labels 1V2_* -> 2V5_*, power symbol swapped). Antmicro sets
@@ -34,7 +37,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from gen_socket_sheets import KICAD, PROJECT, U, any_symbol, lib_pins, power_sym
+from gen_socket_sheets import KICAD, POWER_LIB, PROJECT, U, any_symbol, lib_pins, power_sym
 from gen_vdd_sheet import local_label
 from gen_spd_sheet import placed
 from sch_graph import LABELS, SEG, Item, Sheet, block
@@ -62,6 +65,7 @@ DEAD_SYMBOLS = {"fpga-mgt.kicad_sch": MGT_CAPS}
 DEAD_TEXT = {"fpga-mgt.kicad_sch": ("HDMI",), FLASH_OLD: ("HyperRAM",)}
 HYPERRAM_Y = 140_000          # um: in the flash sheet the HyperRAM block is everything above this line
 
+RX_226 = ("M1", "M2", "K1", "K2", "H1", "H2", "F1", "F2")     # MGTYRX[N,P][0..3]_226, U34 unit 11
 PULLUPS = (("R276", "HDMI_CTL.SCL", (261.62, 226.06)), ("R277", "HDMI_CTL.SDA", (261.62, 236.22)))
 R2K2 = "antmicroResistors0402:R_2k2_0402"
 
@@ -243,6 +247,31 @@ def add_pullups(text: str) -> str:
     return text[:end] + "\n" + "\n".join(items) + text[end:]
 
 
+def ground_rx(text: str) -> str:
+    """Quad 226's receivers to GND (UG578 Table 5-6: a receiver never used goes to GND), replacing their
+    no-connects; re-placed on every run."""
+    ours = {U(f"DROP/RX226/{b}") for b in RX_226}
+    for m in list(re.finditer(r"^  \(symbol ", text, re.M))[::-1]:
+        b = block(text, m.start() + 2)
+        if set(re.findall(r'\(uuid "([^"]+)"\)', b)) & ours:
+            text = text[:m.start() - 1] + text[m.start() + 2 + len(b):]
+    u34 = [it for it in Sheet(KICAD / "fpga-mgt.kicad_sch").items       # pin positions only; U34 is not edited
+           if it.kind == "symbol" and it.name == "U34" and RX_226[0] in it.pins]
+    if len(u34) != 1 or "(mirror y)" not in u34[0].text[:400]:
+        raise SystemExit("U34 unit 11 not found as expected (mirrored: pins point right, library angle 180)")
+    pins = {b: u34[0].pins[b] for b in RX_226}
+    for m in list(re.finditer(r"^\t\(no_connect\s+\(at ([-\d.]+) ([-\d.]+)\)", text, re.M))[::-1]:
+        if (round(float(m.group(1)) * 1000), round(float(m.group(2)) * 1000)) in pins.values():
+            end = m.start() + 1 + len(block(text, m.start() + 1))
+            text = text[:m.start()] + text[end + 1:]          # the line and its newline
+    path = re.search(r'\(path "([^"]+)"', text).group(1)
+    items = [power_sym("GND", x / 1000, y / 1000, 180, f"#PWR{9610 + k:05d}", f"DROP/RX226/{b}", path)
+             for k, (b, (x, y)) in enumerate(pins.items())]
+    text = add_lib(text, POWER_LIB["GND"])
+    end = text.rstrip().rindex("\n)")
+    return text[:end] + "\n" + "\n".join(items) + text[end:]
+
+
 def add_lib(text: str, lib_id: str) -> str:
     if f'(symbol "{lib_id}"' in text[:text.index("\n\t)", text.index("(lib_symbols"))]:
         return text
@@ -326,7 +355,7 @@ def main() -> int:
     for name in ("fpga-hp-banks.kicad_sch", "fpga-hd-banks.kicad_sch", "fpga-mgt.kicad_sch"):
         text = edit_child(name)
         if name == "fpga-mgt.kicad_sch":
-            text = add_pullups(text)
+            text = ground_rx(add_pullups(text))
         (KICAD / name).write_text(text)
     if (KICAD / FLASH_OLD).exists():
         (KICAD / FLASH_OLD).write_text(edit_child(FLASH_OLD))

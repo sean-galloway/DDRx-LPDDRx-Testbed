@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """TASK-004: check drop_blocks.py's edit by diffing the netlist against a base commit.
 
-Exports both netlists with kicad-cli (the base from `git archive` of kicad/ at --base) and checks:
+Exports both netlists with kicad-cli (from `git archive` of kicad/ at --base and at --after) and
+checks the edit as it was made, at e4f3125; later sheets add parts and nets, so the working tree is
+not the "after" side. Later edits to the freed pins (quad 226's receivers to GND) are checked by
+check_netlist.py:
 
     gone        every part of the Ethernet and HDMI + SD sheets, the HyperRAM parts and the
                 MGT sheet's HDMI capacitors is absent; nothing else is
@@ -15,7 +18,7 @@ Exports both netlists with kicad-cli (the base from `git archive` of kicad/ at -
 Negative controls: moving one kept node to another net must give 2 errors; leaving one dropped
 ball on its old net must give 1.
 
-    python3 check_drop_blocks.py [--base 42e211b]
+    python3 check_drop_blocks.py [--base 42e211b] [--after e4f3125]
 """
 from __future__ import annotations
 
@@ -121,10 +124,11 @@ def check(before: tuple, after: tuple) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="42e211b", help="commit before drop_blocks.py ran")
+    ap.add_argument("--after", default="e4f3125", help="commit drop_blocks.py's edit landed in")
     args = ap.parse_args()
-    before, after = parse(base_netlist(args.base)), parse(export(KICAD))
+    before, after = parse(base_netlist(args.base)), parse(base_netlist(args.after))
     errs = check(before, after)
-    print(f"netlist vs {args.base}: {len(before[0])} -> {len(after[0])} parts, {len(errs)} errors"
+    print(f"netlist {args.after} vs {args.base}: {len(before[0])} -> {len(after[0])} parts, {len(errs)} errors"
           + "".join(f"\n  {e}" for e in errs[:40]))
     # negative controls on copies of the after netlist
     sheet, nets = after

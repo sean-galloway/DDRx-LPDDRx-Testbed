@@ -448,3 +448,27 @@ scope (spec chapter 1); these are hooks only.
 
 - Netlist against `pin_map.csv`: `check_netlist.py` PASS (above).
 - Step 3 is done. Step 4, the review, is next.
+
+### 2026-12-16: step 4 review, unused GTY pins (UG578)
+
+- Read against UG578 v1.4 (19 Dec 2025), Table 5-6 and "Analog Power
+  Supply Pins". Quad 226 is unused now, but it stays powered, because its
+  power supply group also feeds the PCIe quads 224 and 225.
+  - TX pairs: "If a transmitter is not used, leave the associated pin pair
+    unconnected." Left open: correct.
+  - Reference clocks: "leave the reference clock input pins unconnected."
+    MGTREFCLK1 of 224/225/226 and MGTREFCLK0 of 225 are open: correct.
+  - **RX pairs: "If a receiver will never be used under any conditions,
+    connect the associated pin pair to GND."** All four of quad 226's RX pairs
+    were floating (three freed by the HDMI drop; Antmicro already left RX3
+    open). Fixed: `drop_blocks.py` replaces their no-connects with GND
+    symbols (M1 M2 K1 K2 H1 H2 F1 F2).
+  - MGTRREF/MGTAVTTRCAL: unchanged; the PSG is powered and used.
+- `check_netlist.py` checks the eight receivers are on GND and that quad
+  226's TX and MGTREFCLK1 balls are unconnected; the negative control (a TX
+  ball expected on GND) gives 1 error. PASS.
+- `check_drop_blocks.py` diffed the working tree against 42e211b, so every
+  sheet added since then broke it. It now compares the two commits it was
+  written for, 42e211b and e4f3125: PASS.
+- ERC: still only the MODE2 waiver.
+
