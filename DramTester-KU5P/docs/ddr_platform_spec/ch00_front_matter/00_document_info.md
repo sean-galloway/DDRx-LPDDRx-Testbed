@@ -63,21 +63,27 @@ pins.
 | DQ, DQS | DRAM data line, data strobe |
 | EC8 | DDR5 DIMM layout with 8 check bits per 32-bit subchannel |
 | ECC | Error-correcting code |
+| EVENT_n | DDR3/DDR4 module thermal-event output (open drain) |
 | FPGA | Field-programmable gate array |
 | HD, HP | High-density and high-performance FPGA I/O banks |
 | I2C, I3C | Two-wire management buses (the DIMM SPD buses) |
+| IDD7 | JEDEC worst-case operating current (all banks interleaved reads) |
 | JTAG | IEEE 1149.1 test and configuration port |
 | ODT | On-die termination |
 | PAR | Command/address parity input |
 | PHY | Physical-layer interface |
+| PMBus | Power-management bus (I2C-based regulator control) |
 | PMIC | Power-management IC (on DDR5 modules) |
 | RCD | Registering clock driver (the register on an RDIMM) |
 | RDIMM, UDIMM | Registered DIMM, unbuffered DIMM |
+| SA | SPD address strap pins (SA0-SA2) |
 | SPD | Serial presence detect (the module's identification EEPROM or hub) |
 | VCCO | FPGA I/O bank supply |
 | VDD, VDDQ | DRAM core and I/O supplies |
+| VDDSPD | Module SPD supply |
 | VPP | DDR4 wordline supply (2.5 V) |
 | VREFCA | Command/address reference voltage |
+| VREFDQ | DDR3 data reference voltage |
 | VTT | Termination supply, VDD/2 |
 | 3DS | Three-dimensional stacked DRAM (dies selected by chip ID) |
 

@@ -16,11 +16,13 @@
 
 | Rail | For | Notes |
 |------|-----|-------|
-| VDD = VDDQ, programmable 1.2-1.8 V | DDR4, DDR3/DDR3L and DDR2 sockets | one regulator wired to all three sockets (only one is populated); sized from worst-case module currents in TASK-004 |
-| VPP 2.5 V | DDR4 socket | switched, on only for a DDR4 module |
-| VTT = VDD/2, sink and source | DDR3 and DDR4 sockets (DDR2 per its module standard) | a DDR termination regulator tracking VDD |
-| VREFCA (and VREFDQ for DDR3) | DDR4, DDR3, DDR2 sockets | VDD/2, low noise, tracking VDD |
-| VDDSPD 3.3 V | DDR2, DDR3 and DDR4 SPDs | always on, so a module can be identified while its main rails are off |
+| VDD = VDDQ, programmable 1.2-1.8 V | DDR4, DDR3/DDR3L and DDR2 sockets | one TI TPS546B24A (20 A, set over PMBus, reads back voltage and current), reaching each socket through that socket's own load switch (Interlock, below); worst-case module 8.0 A (MT36JSZF DDR3 RDIMM, IDD7) |
+| 2.5 V auxiliary, always on | DDR4 VPP and DDR4 VDDSPD | output 4 of Antmicro's MPM54304 U20, freed by removing the Ethernet PHY it fed (chapter 5); feedback divider changed from 1.2 V to 2.5 V |
+| VPP 2.5 V | DDR4 socket | the 2.5 V auxiliary rail through a load switch, on only for a DDR4 module |
+| VTT = VDD/2, sink and source | DDR3 and DDR4 sockets | TI TPS51200 tracking VDD; DDR2 modules have no VTT pin (they terminate on the module) |
+| VREFCA (DDR4 and DDR2), VREFCA and VREFDQ (DDR3) | DDR4, DDR3, DDR2 sockets | VDD/2 from the TPS51200's buffered REFOUT |
+| VDDSPD 3.3 V, always on | DDR3 and DDR2 SPDs | the board's +3V3 |
+| VDDSPD 2.5 V, always on | DDR4 SPD | the 2.5 V auxiliary rail (JEDEC DDR4 VDDSPD is 2.5 V nominal; Antmicro's DDR4 tester runs it from 2.5 V) |
 | VCCO 64-66 | FPGA memory banks | Antmicro's programmable VDDQ, now set to the module's VDDQ for every generation (1.1 to 1.8 V) |
 | VCCO 67 | bank 67 | 1.8 V as now, or VDDQ if bank 67 carries memory signals (chapter 3, rule 5) |
 
@@ -28,9 +30,21 @@
 
 ## SPD buses
 
-- The DDR2, DDR3 and DDR4 SPDs share one 3.3 V I2C segment, each socket
-  strapped to a different address (SA0-SA2), so software can read all three
-  without a multiplexer.
+- The DDR2, DDR3 and DDR4 SPDs share one I2C segment from two spare bank 84
+  balls (SCL Y16, SDA W16; bank 84 is at 3.3 V), separate from the DDR5
+  segment. The DDR5 segment cannot be shared: its SPD hub answers at 0x50
+  with HSA strapped low, the same address as a legacy SPD, and runs at
+  1.8 V.
+- DDR3 and DDR2 sit directly on the 3.3 V segment. DDR4 sits behind a
+  PCA9517 buffer (the part Antmicro uses for DDR5), its module side at the
+  2.5 V VDDSPD.
+- Address straps, tied to GND or the socket's VDDSPD: DDR4 SA = 0 (SPD 0x50,
+  thermal sensor 0x18), DDR3 SA = 1 (0x51, 0x19), DDR2 SA = 2 (0x52).
+  SA = 6 and 7 are avoided: a DDR4 SPD's page-select writes go to 0x36 and
+  0x37, which a DDR3 or DDR2 SPD strapped to 6 or 7 decodes as
+  write-protect commands.
+- Thermal events: DDR4 EVENT_n and DDR3 EVENT# each go to their own bank 84
+  ball, pulled up to that socket's VDDSPD; DDR2 has no event pin.
 - The DDR5 SPD hub keeps Antmicro's segment and level translation.
 - A read of every socket at power-up also catches two modules installed at
   once; the board then enables nothing.
@@ -53,14 +67,34 @@
 
 ## Interlock
 
-A software-set VDDQ can be set wrong. The worst case is VCCO at 1.8 V
-(DDR2) driving a 1.1 V DDR5 RCD or a 1.2 V DDR4 DRAM. The board needs a
-hardware check that cannot be bypassed by software:
+A software-set VDD or VCCO can be set wrong. The worst case is VCCO at 1.8 V
+(DDR2) driving a 1.1 V DDR5 RCD or a 1.2 V DDR4 DRAM. A single window
+comparator on the window software selected is not enough: software could
+select the wrong generation, and with all three legacy sockets on one VDD
+nothing would stop it. The board's check cannot be bypassed by software
+(Micro Architect ruling, 2026-12-15):
 
-- the DRAM rail enables are hardware-gated by the regulator power-good and
-  by the master-enable switch;
-- a window comparator on VDDQ disables the DRAM rails and the DDR5 12 V
-  switch if VDDQ leaves the window of the generation software selected;
-- default after reset is all DRAM rails off, VDDQ at its lowest setting.
+- each socket has its own VDD load switch (and, for DDR4, its own VPP load
+  switch; for DDR5, Antmicro's 12 V and 3.3 V management switches);
+- a socket's switches can close only while both VDD and VCCO 64-66 sit
+  inside that socket's fixed window, set by resistors, not by software:
 
-The exact circuit is a TASK-004 choice; this list is the requirement.
+  | Socket | Window |
+  |--------|--------|
+  | DDR2 | 1.7-1.9 V |
+  | DDR3 / DDR3L | 1.28-1.58 V |
+  | DDR4 | 1.14-1.26 V |
+  | DDR5 (VCCO only; the module makes its own VDD) | 1.06-1.13 V |
+
+  : Interlock windows
+
+  The windows do not overlap, so at most one socket can be enabled at a
+  time whatever software does;
+- the switch enables are also gated by the regulator power-good and by the
+  master-enable switch, and a switch opens as soon as either voltage leaves
+  its window;
+- default after reset is every switch open, VDD and VCCO at their lowest
+  settings.
+
+The comparator and switch parts are a TASK-004 choice; this list is the
+requirement.
