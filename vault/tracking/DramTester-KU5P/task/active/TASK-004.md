@@ -425,3 +425,23 @@ scope (spec chapter 1); these are hooks only.
 - ERC: `pin_not_connected` 3 -> 0, `isolated_pin_label` 2 -> 0, footprint
   links 743 -> 747 (R320-R322 and TP28, Antmicro's libraries). What is left
   is the footprint-link class and the MODE2 label clash (step 3 waivers).
+
+### 2026-12-16: step 3, ERC
+
+- The 747 `footprint_link_issues` all had one cause: Antmicro's parts name
+  `antmicro-footprints`, a global library on their machines that is not in
+  their repository. `gen_antmicro_footprints.py` exports the 62 footprints
+  that placed symbols name from their DDR5 tester PCB, where they are
+  embedded, into `kicad/lib/antmicro-footprints.pretty`. It is listed in
+  `fp-lib-table` and is otherwise unmodified (Apache-2.0).
+  `check_antmicro_footprints.py` places each one back at all 766 board
+  instances: 0 errors on pads (to 1 nm) and courtyards. Negative controls (a
+  pad or a courtyard line moved 0.05 mm) both fail.
+- ERC: 1 message, waived:
+
+  | Message | Where | Why waived |
+  |---|---|---|
+  | `same_local_global_label` MODE2 | `fpga-config.kicad_sch`: local and global label MODE2 on one sheet | In Antmicro's baseline unchanged (their ERC: the same message). The netlist has one MODE2 net, SW4 pin 5, R14 and FPGA ball AF12, so the mode switch reaches the FPGA as intended. Renaming would hand-edit Antmicro's sheet for a cosmetic warning. |
+
+- Netlist against `pin_map.csv`: `check_netlist.py` PASS (above).
+- Step 3 is done. Step 4, the review, is next.

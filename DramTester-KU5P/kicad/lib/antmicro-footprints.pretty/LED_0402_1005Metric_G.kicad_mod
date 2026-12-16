@@ -1,0 +1,461 @@
+(footprint "LED_0402_1005Metric_G"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0.805 -1.525 180)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "73152efb-0b4b-41be-8f9d-3d670402e68c")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.15)
+			)
+			(justify left bottom)
+		)
+	)
+	(property "Value" "LED_G_0402_VLMTG1500-GS08"
+		(at 0 1.5 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "177faf7f-c85e-496b-a593-cc5ba6ff2fa3")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.15)
+			)
+			(justify left bottom)
+		)
+	)
+	(property "Datasheet" "https://www.vishay.com/docs/82554/vlmo1500.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f46080cd-8188-4a7a-ada7-fbfacb1fb1b7")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0bb03540-1d49-4c42-9c8f-bbb602a00448")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" "VLMTG1500-GS08"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ed6f7ffb-b56a-4521-a530-ceb94720e364")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "Vishay"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "139eb9f1-54fd-4840-8720-49038b1e9c8c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Color" "Green"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "454f7c7a-bdcf-4071-97bb-e2e126dfde8e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Author" "Antmicro"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "159e3a0b-d6e4-4125-a22c-788af1190e08")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "License" "Apache-2.0"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4b9e411d-f4e0-46ea-80e5-9705803a24d2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(sheetname "/FPGA Config/")
+	(sheetfile "fpga-config.kicad_sch")
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.9 -0.4)
+		(end -0.9 0.4)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2d34f883-885c-4e68-a50a-ef4375d2bd8d")
+	)
+	(fp_line
+		(start -0.175 -0.4)
+		(end 0.175 -0.4)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6b512eb7-c314-4bd9-b35d-6a4bc56506b7")
+	)
+	(fp_line
+		(start -0.175 0.4)
+		(end 0.175 0.4)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e28caa5e-c253-49b0-9cf0-a34c46579d10")
+	)
+	(fp_rect
+		(start -0.925 -0.47)
+		(end 0.925 0.47)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f6d0dc23-8051-4071-b8aa-6848cb7e5de6")
+	)
+	(fp_line
+		(start -0.489 -0.248)
+		(end -0.489 0.26)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b005611c-110a-42b7-9167-d88ec9b489f5")
+	)
+	(fp_line
+		(start -0.489 -0.248)
+		(end -0.489 0.26)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f2886482-78fe-4ad3-9acc-a5f6ac6b3d46")
+	)
+	(fp_line
+		(start -0.489 0.26)
+		(end -0.158 0.26)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4cb8f5a7-742f-4da7-ba85-196ecb737629")
+	)
+	(fp_line
+		(start -0.489 0.26)
+		(end 0.501 0.26)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "28e0291c-593b-452a-8c19-86ce71d011d4")
+	)
+	(fp_line
+		(start -0.173 -0.202)
+		(end -0.173 0.102)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2c3834b9-8868-4410-b2fb-ccfc40d2c43f")
+	)
+	(fp_line
+		(start -0.173 0.202)
+		(end -0.173 0.102)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "db054e6c-284d-4ed1-aeff-886c32970136")
+	)
+	(fp_line
+		(start -0.158 -0.248)
+		(end -0.489 -0.248)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "84964e3e-47af-4ce7-aebd-428d6b4fc857")
+	)
+	(fp_line
+		(start -0.158 0.26)
+		(end -0.158 -0.248)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3948d7b1-61ef-4008-935d-1f4d2f4910bf")
+	)
+	(fp_line
+		(start -0.074 0)
+		(end 0.228 0.202)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b9e80baf-ead0-45bb-9b1a-26b80d017987")
+	)
+	(fp_line
+		(start 0.172 -0.248)
+		(end 0.172 0.26)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "354d370e-0bd9-4a41-8fbb-6380f66ce44f")
+	)
+	(fp_line
+		(start 0.172 0.26)
+		(end 0.501 0.26)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "23b524f4-4a3e-445e-a032-5b863e8b0e49")
+	)
+	(fp_line
+		(start 0.228 -0.202)
+		(end -0.074 0)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8189ac57-5c0a-4ab9-9826-383bd7947b7d")
+	)
+	(fp_line
+		(start 0.228 0)
+		(end 0.228 -0.202)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1d31b71d-fce0-41ac-9c57-ea06a1f1668e")
+	)
+	(fp_line
+		(start 0.228 0.202)
+		(end 0.228 0)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7eba6f47-a426-4484-8141-05cb793ab8a3")
+	)
+	(fp_line
+		(start 0.501 -0.248)
+		(end -0.489 -0.248)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f1aa24cf-90b4-4568-851c-da7deda27962")
+	)
+	(fp_line
+		(start 0.501 -0.248)
+		(end 0.172 -0.248)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "324e7082-4a73-4779-855d-1e4b6203a7f4")
+	)
+	(fp_line
+		(start 0.501 0.26)
+		(end 0.501 -0.248)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d25db463-c38b-4056-bbc1-7aefba905da3")
+	)
+	(fp_line
+		(start 0.501 0.26)
+		(end 0.501 -0.248)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ed69286e-5194-4c6a-8f0f-f2b7a923b72f")
+	)
+	(fp_rect
+		(start -0.5 -0.25)
+		(end 0.498 0.248)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "User.5")
+		(uuid "d8d2f398-9f7d-4de7-8bbe-6a97b497540f")
+	)
+	(fp_line
+		(start -0.5 -0.25)
+		(end -0.5 0.248)
+		(stroke
+			(width 0.02)
+			(type solid)
+		)
+		(layer "User.9")
+		(uuid "c8d04c4b-802b-407a-a7b7-6913c4d1bee0")
+	)
+	(fp_line
+		(start -0.5 0.248)
+		(end 0.498 0.248)
+		(stroke
+			(width 0.02)
+			(type solid)
+		)
+		(layer "User.9")
+		(uuid "45f13c13-39f6-4a35-8a74-6abb49bdf969")
+	)
+	(fp_line
+		(start 0.498 -0.25)
+		(end -0.5 -0.25)
+		(stroke
+			(width 0.02)
+			(type solid)
+		)
+		(layer "User.9")
+		(uuid "ee33b61d-fee6-4222-978e-fbf152a14ad4")
+	)
+	(fp_line
+		(start 0.498 0.248)
+		(end 0.498 -0.25)
+		(stroke
+			(width 0.02)
+			(type solid)
+		)
+		(layer "User.9")
+		(uuid "3fc2cdae-9680-4867-ac0e-d5ece1a7c514")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 2.95 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "0e4c72a5-b05e-4166-8b1d-43132d90df55")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.15)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "Author: Antmicro"
+		(at 0 4.15 0)
+		(layer "F.Fab")
+		(uuid "f68e41b0-6039-4e07-8ad7-7801fe3f4ab6")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.15)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "License: Apache-2.0"
+		(at 0 5.35 0)
+		(layer "F.Fab")
+		(uuid "2281744d-76ca-4fee-8559-045beadd0b6b")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.15)
+			)
+			(justify left bottom)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -0.48 0)
+		(size 0.59 0.64)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "69474857-65be-4963-93fb-157320a1f37e")
+	)
+	(pad "2" smd roundrect
+		(at 0.48 0)
+		(size 0.59 0.64)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "dfbf0b87-1873-4ba5-b15c-5b809073ee24")
+	)
+	(embedded_fonts no)
+	(model "${ANT3DMDL}/LED_0402_1005Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

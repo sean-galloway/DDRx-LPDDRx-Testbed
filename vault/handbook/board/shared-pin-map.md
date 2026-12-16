@@ -23,6 +23,7 @@ generated artefact, never hand-edited:
 | DIMM VDD regulator sheet (TPS546B24A) under Antmicro's Supply sheet | `gen_vdd_sheet.py`, then `check_netlist.py` (every pin of the connection table on one net per name, distinct names apart, PWR.SCL/SDA, EN3 and VDC reaching Antmicro's U19/U20 nets; negative control) | `DramTester-KU5P/kicad/generated/dimm-vdd.kicad_sch`, sheet symbol in `supply.kicad_sch` |
 | VTT/VREF sheet (TPS51200 per socket) under Antmicro's Supply sheet; socket supply pins on per-socket global labels (VDD_/VTT_/VREF_/VPP_<gen>) | `gen_vtt_sheet.py` after `gen_socket_sheets.py`, then `check_netlist.py` (socket supply pins on their rail; every VTT sheet pin, global labels on the net of that name; negative control) | `DramTester-KU5P/kicad/generated/dimm-vtt.kicad_sch`, sheet symbol in `supply.kicad_sch`, labels in `ddr5-rdimm.kicad_sch` |
 | DIMM interlock sheet (TPS22990 per socket, TPS22918 VPP, TPS3700 windows, master switch, DDR5 gating) under Antmicro's Supply sheet; FPGA select labels; Q25/Q26 sources onto DDR5_EN_RTN | `gen_interlock_sheet.py` after `gen_vtt_sheet.py`, then `check_netlist.py` (every interlock pin; select balls; the enable logic evaluated from the netlist for all 4096 input combinations; negative control: master switch bypassed) | `DramTester-KU5P/kicad/generated/dimm-interlock.kicad_sch`, edits in `fpga-hd-banks`, `ddr5-rdimm`, `supply` |
+| Antmicro's `antmicro-footprints` library (global on their machines, absent from their repository) exported from their DDR5 tester PCB, for every footprint a placed symbol names | `/usr/bin/python3 gen_antmicro_footprints.py`, then `/usr/bin/python3 check_antmicro_footprints.py` (KiCad's Python: each footprint placed back at every board instance, pads to 1 nm and courtyard segments exact; negative controls: a pad and a courtyard line moved 0.05 mm) | `DramTester-KU5P/kicad/lib/antmicro-footprints.pretty/`, listed in `fp-lib-table` |
 | Drop blocks from Antmicro's hand-drawn sheets (Ethernet, HDMI + SD, HyperRAM) and retarget U20 output 4 | `drop_blocks.py` (idempotent), then `check_drop_blocks.py` (netlist diff against the base commit: dropped parts gone, every freed ball alone, every other node with the same neighbours; two negative controls) | edits in place; `hyperram-flash.kicad_sch` becomes `qspi-flash.kicad_sch` |
 
 Regenerate in this order: `gen_socket_sheets.py`, `gen_spd_sheet.py`,
@@ -106,7 +107,7 @@ way and leaves a broken socket sheet) and `check_netlist.py` checks every pin
 against the net that holds its FPGA ball, rather than trusting the label
 text (negative control: two swapped DQ balls must give exactly 2 errors).
 SPD pins cross sheets on global labels (`LSPD_SCL`, `LSPD_2V5_SDA`,
-`DDR4_EVENT_n`) and power symbols (VDDSPD and the SA straps), never sheet
+`DDR4_EVENT_n`, and DDR4's NVDIMM `DDR4_PRESENCE`, `DDR4_12V`) and power symbols (VDDSPD and the SA straps), never sheet
 pins. Module supplies leave the socket sheet as sheet pins; the check lists
 them as OPEN until they are wired.
 
@@ -142,3 +143,17 @@ Check any such edit with a netlist diff against the commit before it, not
 with ERC alone. ERC does not notice a kept net that lost a member, which is
 what happened to the HDMI control bus: it also served the SI5319.
 
+
+## pcbnew from Python: three traps
+
+KiCad's own interpreter (`/usr/bin/python3`, not the repo venv) has
+`pcbnew`. Outside the GUI, `pcbnew.FootprintLibCreate` finds no plugin
+(`'NoneType' object has no attribute 'CreateLibrary'`); use
+`pcbnew.PCB_IO_KICAD_SEXPR()` directly. A footprint copy with no parent
+board segfaults in `Flip()`, so add it to a scratch `pcbnew.BOARD()` first.
+`GetCourtyard()` returns a reference into its footprint, so a temporary
+footprint frees it under you, which is another segfault. Do not compare
+courtyards by the cached polygon's area: it differs by rotation (0.008% on a
+90-degree instance). Compare the segments, and for a rectangle turned off
+axis compare `GetCorners()`, because its start and end read 0 (calling
+`GetCorners()` on a line segment fails an assertion).
