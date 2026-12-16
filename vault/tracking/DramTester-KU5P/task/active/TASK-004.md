@@ -472,3 +472,22 @@ scope (spec chapter 1); these are hooks only.
   written for, 42e211b and e4f3125: PASS.
 - ERC: still only the MODE2 waiver.
 
+### 2026-12-16: step 4 review, footprints read by eye
+
+- **SLC1175** (`Coilcraft_SLC1175`) re-read against Document 838-2 (rev
+  03/12/26), rendered at 400 dpi. Recommended land pattern: pads 2.60 mm
+  (0.102 in) across by 3.35 mm (0.132 in) along the 10.8 mm axis, centres
+  7.95 mm (0.313 in). Footprint: pads 2.6 x 3.35 at y = +-3.975, body 7.5 x
+  10.8 on F.Fab, courtyard 0.25 mm clear of body and pads. Matches. The
+  terminal (2.11 wide, 2.40 nom long) lies inside each pad. Still not
+  machine-checked (outlined glyphs); this is the read-back.
+- **DIMM pin numbering** re-read from the callouts on sheet 3 of
+  ENG_CD_1932000 (H7) and ENG_CD_1489841 (B4), "viewed from connector
+  side" (top). Both drawings, rows top to bottom: PIN 121 (outer, x = 0),
+  PIN 122 (inner, x = 1.0), PIN 1 (inner, x = 0), PIN 2 (outer, x = 1.0);
+  PIN 240 and PIN 120 at the far end in the 122 and 2 rows. The footprints
+  have 121 at y -2.85, 122 at -0.95, 1 at +0.95, 2 at +2.85, and 240/120 at
+  x = 123. Match. The keys fit the modules: DDR3 47.00 + 2.50 = 49.5 mm
+  (48 pins before the key, 72 after), DDR2 63.00 + 2.50 = 65.5 mm (64
+  before, 56 after).
+
