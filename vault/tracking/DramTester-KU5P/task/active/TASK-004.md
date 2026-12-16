@@ -267,3 +267,39 @@ fetched TE's drawings).
 - `check_netlist.py`: VDD sheet 0 errors (all pins; PWR.SCL/SDA reach U19,
   EN3 and VDC reach U20); negative control caught. ERC: +28 footprint-link
   warnings (Antmicro library parts, baseline class); no new error.
+
+**2026-12-15, dropped blocks removed; U20 output 4 is +2V5_AUX.**
+
+- `drop_blocks.py` (with `sch_graph.py`) removed the Ethernet sheet (U15
+  KSZ9031, J6, 62 parts), the HDMI + SD Card sheet (U38 SN65DP159, J4, J5,
+  J11, 94 parts), the HyperRAM half of the flash sheet (U1, C1-C4, R1, R2;
+  the sheet is now "QSPI Flash", `qspi-flash.kicad_sch`; the W25Q128JW
+  configuration flash is untouched) and the 16 HDMI AC-coupling capacitors
+  on the MGT sheet. 827 -> 650 parts.
+- 62 FPGA balls freed, each with a no-connect flag: Ethernet RGMII 17 and
+  HyperRAM 13 (bank 67 / HP), microSD 7, HDMI I2C and GPIO 9 (HD), GTY 226
+  lanes 14 and refclk 1 (M6/M7). The GTY pins are left unconnected as
+  UG578 allows for unused transceivers. **Step 4: confirm against UG578.**
+- Kept on purpose: HDMI_CTL is also the SI5319's (U39) I2C bus. Its 2.2k
+  pull-ups were on the HDMI sheet, so R276/R277 (to +3V3) now sit beside
+  U39. The SI5319 paths (HDMI_REC_CLK_*, HDMI_SI5319_CLK_*) keep their names.
+- U20 output 4: labels `1V2_*` -> `2V5_*`, the +1V2 power symbol is now
+  `+2V5_AUX`, which joins the SPD sheet's rail. No part changes. Antmicro sets
+  all four U20 outputs by register with FB tied to VOUT (R168 0R fitted,
+  R169 DNP), so the change is the MTP value: reg 0x0B = 0x9C (Vout_Select4 =
+  1, V_Ref4 = 0.83 V, 2.49 V +-1.5 %). The note is on the DC-DC IO sheet. The
+  unprogrammed 1.5 V default is under-voltage only. C193 (22u 0603) is the
+  same part as on the 5 V output. **Bring-up: program U20 buck 4 before a
+  DDR4 module goes in.**
+- `check_drop_blocks.py` diffs the netlist against 42e211b: 0 errors.
+  Dropped parts gone, every freed ball alone, every other surviving node
+  with the same neighbours (+1V2 merged into +2V5_AUX), R276/R277 on U39
+  SCL/SDA and +3V3. Negative controls 81 (>= 2) and 1 (= 1). `drop_blocks.py`
+  re-run: no change. Socket/SPD/VDD generators re-run: stable.
+  `check_netlist.py` PASS.
+- ERC: `power_pin_not_driven` on +2V5_AUX is gone. Footprint-link
+  warnings 834 -> 657 (removed parts). Unchanged: 14 `pin_not_connected` and
+  6 `isolated_pin_label` (the open module-supply sheet pins), 1 MODE2
+  `same_local_global_label` (baseline).
+- The PCB still holds the removed footprints until layout updates from the
+  schematic.

@@ -17,7 +17,7 @@
 | Rail | For | Notes |
 |------|-----|-------|
 | VDD = VDDQ, programmable 1.2-1.8 V | DDR4, DDR3/DDR3L and DDR2 sockets | one TI TPS546B24A (20 A, set over PMBus, reads back voltage and current), reaching each socket through that socket's own load switch (Interlock, below); worst-case module 8.0 A (MT36JSZF DDR3 RDIMM, IDD7) |
-| 2.5 V auxiliary, always on | DDR4 VPP and DDR4 VDDSPD | output 4 of Antmicro's MPM54304 U20, freed by removing the Ethernet PHY it fed (chapter 5); feedback divider changed from 1.2 V to 2.5 V |
+| 2.5 V auxiliary, always on | DDR4 VPP and DDR4 VDDSPD | output 4 of Antmicro's MPM54304 U20, freed by removing the Ethernet PHY it fed (chapter 5). Antmicro sets every U20 output by register with FB tied to VOUT (R168 fitted, R169 DNP), so the change is the MTP value, not a divider: register 0x0B = 0x9C (Vout_Select4 = 1, V_Ref4 = 0.83 V) gives 2.49 V, 2.453-2.527 V at the data sheet's 1.5 %. An unprogrammed module starts at its 1.5 V default, below the rail, never above it; a divider would turn that default into 3.75 V |
 | VPP 2.5 V | DDR4 socket | the 2.5 V auxiliary rail through a load switch, on only for a DDR4 module |
 | VTT = VDD/2, sink and source | DDR3 and DDR4 sockets | TI TPS51200 tracking VDD; DDR2 modules have no VTT pin (they terminate on the module) |
 | VREFCA (DDR4 and DDR2), VREFCA and VREFDQ (DDR3) | DDR4, DDR3, DDR2 sockets | VDD/2 from the TPS51200's buffered REFOUT |

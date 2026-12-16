@@ -13,6 +13,220 @@
 		(comment 2 "Antmicro")
 	)
 	(lib_symbols
+		(symbol "antmicroResistors0402:R_2k2_0402"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 20.32 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "R_2k2_0402"
+				(at 20.32 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "antmicro-footprints:R_0402_1005Metric"
+				(at 20.32 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Datasheet" "https://www.bourns.com/docs/product-datasheets/cr.pdf"
+				(at 20.32 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Description" "SMD Chip Resistor, 2.2 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "CR0402-FX-2201GLF"
+				(at 20.32 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Manufacturer" "Bourns"
+				(at 20.32 -22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "License" "Apache-2.0"
+				(at 20.32 -25.4 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Author" "Antmicro"
+				(at 20.32 -27.94 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Val" "2k2"
+				(at 20.32 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Tolerance" "1%"
+				(at 20.32 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "ki_keywords" "0402, SMT, RESISTOR, PASSIVE"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_2k2_0402_0_1"
+				(rectangle
+					(start 0.635 0.889)
+					(end 4.445 -0.889)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_2k2_0402_1_1"
+				(pin passive line
+					(at 0 0 0)
+					(length 0.635)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 0.635)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "XCAU25P-2FFVB676I_2"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -29256,19 +29470,6 @@
 		)
 		(uuid "62852599-ca72-46a0-a750-3a26cf10c93a")
 	)
-	(text "HDMI"
-		(exclude_from_sim no)
-		(at 213.36 19.05 0)
-		(effects
-			(font
-				(size 2 2)
-				(thickness 0.4)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "6bbbc62a-211e-4754-9aca-c4782d742f1c")
-	)
 	(text "Clock multipler"
 		(exclude_from_sim no)
 		(at 213.36 147.32 0)
@@ -29385,15 +29586,6 @@
 		(uuid "e9b605cf-99ef-4d13-aed5-ccdae8f50aed")
 	)
 	(bus_entry
-		(at 358.14 86.36)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "05ef420c-e643-469e-9801-bc2b3dfa8f5f")
-	)
-	(bus_entry
 		(at 289.56 214.63)
 		(size 2.54 2.54)
 		(stroke
@@ -29401,15 +29593,6 @@
 			(type default)
 		)
 		(uuid "07059e16-b92d-4a8d-b8da-4c76c5e31733")
-	)
-	(bus_entry
-		(at 358.14 119.38)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "07557e1d-c471-40fe-9da5-f8e0122da687")
 	)
 	(bus_entry
 		(at 163.83 104.14)
@@ -29466,15 +29649,6 @@
 		(uuid "2d38c3ad-51cb-40f8-a1f7-fe5a9f067322")
 	)
 	(bus_entry
-		(at 358.14 57.15)
-		(size 2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2f2e08ce-69c3-4704-93c0-88f0ef270f88")
-	)
-	(bus_entry
 		(at 163.83 199.39)
 		(size 2.54 -2.54)
 		(stroke
@@ -29491,15 +29665,6 @@
 			(type default)
 		)
 		(uuid "3f04221f-2298-47d9-b68a-b7e8467f469c")
-	)
-	(bus_entry
-		(at 358.14 62.23)
-		(size 2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "427d88fa-8d5b-4087-81b2-2ddc2a45ab91")
 	)
 	(bus_entry
 		(at 163.83 170.18)
@@ -29529,15 +29694,6 @@
 		(uuid "4faf85d2-89fe-4d74-ad72-7a1bc552b852")
 	)
 	(bus_entry
-		(at 358.14 81.28)
-		(size 2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "53cbc942-b88e-4bac-ac4a-bfc0207dba29")
-	)
-	(bus_entry
 		(at 289.56 217.17)
 		(size 2.54 2.54)
 		(stroke
@@ -29547,33 +29703,6 @@
 		(uuid "587a697f-1772-4b42-b851-e57717dbcda8")
 	)
 	(bus_entry
-		(at 358.14 69.85)
-		(size 2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5a9168d8-90ab-4ab3-b66d-6d41862f8927")
-	)
-	(bus_entry
-		(at 358.14 78.74)
-		(size 2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5be392f1-aafb-40ed-8196-83d7034d4f0a")
-	)
-	(bus_entry
-		(at 358.14 97.79)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5cba4808-69c8-4e87-8d47-87ce537f7e7f")
-	)
-	(bus_entry
 		(at 163.83 106.68)
 		(size 2.54 -2.54)
 		(stroke
@@ -29581,15 +29710,6 @@
 			(type default)
 		)
 		(uuid "5dc65dfe-41fc-4cab-a9a4-0fe6441b2233")
-	)
-	(bus_entry
-		(at 358.14 106.68)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62fb001b-cde7-4563-bd6d-f7e0e42a8f0e")
 	)
 	(bus_entry
 		(at 163.83 134.62)
@@ -29655,15 +29775,6 @@
 		(uuid "729a7842-ec18-46a9-ac3a-56c56d9ed521")
 	)
 	(bus_entry
-		(at 358.14 64.77)
-		(size 2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "747ec77a-a946-46fa-9401-f6a140db7378")
-	)
-	(bus_entry
 		(at 163.83 186.69)
 		(size 2.54 -2.54)
 		(stroke
@@ -29700,24 +29811,6 @@
 		(uuid "8640bffe-3d86-461f-9f1b-0ee95eda900b")
 	)
 	(bus_entry
-		(at 358.14 72.39)
-		(size 2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8abfaf02-3458-4652-ad24-184146df98ee")
-	)
-	(bus_entry
-		(at 358.14 121.92)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8b9b241d-91cd-4756-8c83-96b05ec73220")
-	)
-	(bus_entry
 		(at 163.83 118.11)
 		(size 2.54 -2.54)
 		(stroke
@@ -29725,33 +29818,6 @@
 			(type default)
 		)
 		(uuid "9291ca75-91f6-46c5-97e0-9b3674dd0965")
-	)
-	(bus_entry
-		(at 358.14 88.9)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9688072f-78fc-41c9-92b7-b11b85de9a86")
-	)
-	(bus_entry
-		(at 358.14 54.61)
-		(size 2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "978aa8be-21e5-413a-97f3-fc672c440603")
-	)
-	(bus_entry
-		(at 358.14 95.25)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9fff5592-d070-4abc-b3dd-78ebdc5cdaff")
 	)
 	(bus_entry
 		(at 163.83 177.8)
@@ -29799,15 +29865,6 @@
 		(uuid "e1077ac9-7ea1-42ff-950d-cb22941e9a33")
 	)
 	(bus_entry
-		(at 358.14 104.14)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e168a011-c020-4719-9417-a70483a9ce33")
-	)
-	(bus_entry
 		(at 163.83 196.85)
 		(size 2.54 -2.54)
 		(stroke
@@ -29852,16 +29909,6 @@
 		)
 		(uuid "fb6dd619-d61a-451e-abfe-a107026ee6a3")
 	)
-	(bus
-		(pts
-			(xy 360.68 109.22) (xy 360.68 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "017e049e-e92a-4dab-9963-f566dfac539b")
-	)
 	(wire
 		(pts
 			(xy 137.16 124.46) (xy 133.35 124.46)
@@ -29871,16 +29918,6 @@
 			(type default)
 		)
 		(uuid "01952301-df93-434a-b168-9f197403cda3")
-	)
-	(wire
-		(pts
-			(xy 328.93 88.9) (xy 358.14 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "028af256-c7b5-4e11-8678-d983dcd33b23")
 	)
 	(wire
 		(pts
@@ -29901,26 +29938,6 @@
 			(type default)
 		)
 		(uuid "03fef786-c654-49c6-b11a-44bc8cf59d6f")
-	)
-	(wire
-		(pts
-			(xy 299.72 119.38) (xy 299.72 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0405033b-611a-46d5-8637-7c1e10647016")
-	)
-	(wire
-		(pts
-			(xy 309.88 72.39) (xy 323.85 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "04b76370-8918-47aa-be0c-139d4d2944b0")
 	)
 	(wire
 		(pts
@@ -29951,16 +29968,6 @@
 			(type default)
 		)
 		(uuid "06fba907-95cb-4a0e-8f4d-048983f3fed4")
-	)
-	(bus
-		(pts
-			(xy 360.68 46.99) (xy 360.68 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "083899ed-bd6d-4a90-9d92-11a71847a481")
 	)
 	(wire
 		(pts
@@ -30152,16 +30159,6 @@
 		)
 		(uuid "0f9a445c-09f4-41aa-a313-7c3b1c2b41db")
 	)
-	(wire
-		(pts
-			(xy 299.72 104.14) (xy 320.04 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0fce4520-68ea-4ba0-88fc-59edf1136a3c")
-	)
 	(bus
 		(pts
 			(xy 166.37 72.39) (xy 166.37 74.93)
@@ -30222,26 +30219,6 @@
 		)
 		(uuid "13eb9a93-a521-43b9-ad0d-03eb1a6b2d74")
 	)
-	(bus
-		(pts
-			(xy 360.68 91.44) (xy 360.68 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14495392-0c5d-4960-b984-c09193bce0cd")
-	)
-	(wire
-		(pts
-			(xy 304.8 95.25) (xy 320.04 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14f0378f-64a2-4083-9ba7-ddb264f103c9")
-	)
 	(wire
 		(pts
 			(xy 262.89 196.85) (xy 262.89 199.39)
@@ -30251,16 +30228,6 @@
 			(type default)
 		)
 		(uuid "156e848d-cd29-41e1-a704-9d13bc4ad762")
-	)
-	(wire
-		(pts
-			(xy 304.8 64.77) (xy 323.85 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1758ad70-bad4-47e1-bc72-54d402063988")
 	)
 	(wire
 		(pts
@@ -30291,16 +30258,6 @@
 			(type default)
 		)
 		(uuid "1859a349-d619-4fac-a137-73c0c749164d")
-	)
-	(bus
-		(pts
-			(xy 360.68 128.27) (xy 361.95 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "18da7f38-99f7-42c8-8471-2a461aaa2a3d")
 	)
 	(bus
 		(pts
@@ -30344,16 +30301,6 @@
 	)
 	(wire
 		(pts
-			(xy 278.13 96.52) (xy 299.72 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1b352d41-a1cc-4619-808c-78ab6b49d22c")
-	)
-	(wire
-		(pts
 			(xy 110.49 95.25) (xy 133.35 95.25)
 		)
 		(stroke
@@ -30361,36 +30308,6 @@
 			(type default)
 		)
 		(uuid "1b813366-3503-4e0c-b128-c4f3c6672f7d")
-	)
-	(wire
-		(pts
-			(xy 278.13 68.58) (xy 302.26 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1be28a25-fb83-4e79-a3d7-4c6b16eea749")
-	)
-	(wire
-		(pts
-			(xy 297.18 116.84) (xy 297.18 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1cca6d6d-2180-4f5a-87b2-f431f572445c")
-	)
-	(wire
-		(pts
-			(xy 299.72 66.04) (xy 299.72 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d912a5d-4383-4f67-8737-0165aaa4cab0")
 	)
 	(wire
 		(pts
@@ -30454,16 +30371,6 @@
 	)
 	(wire
 		(pts
-			(xy 278.13 78.74) (xy 320.04 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "24eaacbd-d387-4951-8e82-5f43e1acc1d3")
-	)
-	(wire
-		(pts
 			(xy 146.05 87.63) (xy 163.83 87.63)
 		)
 		(stroke
@@ -30494,16 +30401,6 @@
 	)
 	(wire
 		(pts
-			(xy 278.13 99.06) (xy 297.18 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "28a77e39-6920-4af4-a94c-4ecf6a778864")
-	)
-	(wire
-		(pts
 			(xy 110.49 196.85) (xy 163.83 196.85)
 		)
 		(stroke
@@ -30511,26 +30408,6 @@
 			(type default)
 		)
 		(uuid "290a3ada-d563-4d45-be23-9492354e48cd")
-	)
-	(bus
-		(pts
-			(xy 360.68 121.92) (xy 360.68 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "29360ec4-0dad-43ef-97a0-7f50b244488b")
-	)
-	(wire
-		(pts
-			(xy 278.13 63.5) (xy 297.18 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "29ca3ad3-2911-443a-bc1f-0ae32ceb68a9")
 	)
 	(wire
 		(pts
@@ -30584,36 +30461,6 @@
 	)
 	(wire
 		(pts
-			(xy 328.93 57.15) (xy 358.14 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ca251fe-cef1-4972-b15a-018aea83e2bb")
-	)
-	(wire
-		(pts
-			(xy 297.18 106.68) (xy 323.85 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2cf80158-8994-4ab7-9fc2-8194c2726fff")
-	)
-	(wire
-		(pts
-			(xy 299.72 57.15) (xy 323.85 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2d3b94ea-d402-4973-bffb-622772edd2f5")
-	)
-	(wire
-		(pts
 			(xy 303.53 207.01) (xy 311.15 207.01)
 		)
 		(stroke
@@ -30654,16 +30501,6 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 54.61) (xy 320.04 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e25100a-4455-426f-9eba-62a40785a9ed")
-	)
-	(wire
-		(pts
 			(xy 146.05 118.11) (xy 146.05 119.38)
 		)
 		(stroke
@@ -30671,16 +30508,6 @@
 			(type default)
 		)
 		(uuid "2e91aaee-9538-4b56-9eb5-3dbb30dbceee")
-	)
-	(bus
-		(pts
-			(xy 360.68 54.61) (xy 360.68 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2fbbc02b-bec9-443e-866c-d1caa790152f")
 	)
 	(wire
 		(pts
@@ -30701,16 +30528,6 @@
 			(type default)
 		)
 		(uuid "3035729a-dcb0-4298-8f27-ed7b4c6ce83b")
-	)
-	(bus
-		(pts
-			(xy 360.68 67.31) (xy 360.68 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "309b669b-4ec5-4057-b0fb-ad4a84cae752")
 	)
 	(wire
 		(pts
@@ -30762,16 +30579,6 @@
 		)
 		(uuid "3512c0b2-efbe-4210-bd47-483dbcd5a45e")
 	)
-	(bus
-		(pts
-			(xy 360.68 124.46) (xy 360.68 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "357cf4af-c074-4d26-bc86-63504bf34f79")
-	)
 	(wire
 		(pts
 			(xy 280.67 201.93) (xy 311.15 201.93)
@@ -30821,16 +30628,6 @@
 			(type default)
 		)
 		(uuid "39588225-3b74-404b-bd89-7b9b6df26bff")
-	)
-	(wire
-		(pts
-			(xy 278.13 91.44) (xy 304.8 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3b05515f-39ce-482e-8670-1bb543395f97")
 	)
 	(bus
 		(pts
@@ -31064,16 +30861,6 @@
 	)
 	(wire
 		(pts
-			(xy 278.13 93.98) (xy 302.26 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "485dde02-296d-474f-8685-0be3e39704cf")
-	)
-	(wire
-		(pts
 			(xy 228.6 179.07) (xy 228.6 184.15)
 		)
 		(stroke
@@ -31101,26 +30888,6 @@
 			(type default)
 		)
 		(uuid "494ed060-700e-4ad2-91fa-7172e0a140dd")
-	)
-	(bus
-		(pts
-			(xy 360.68 76.2) (xy 360.68 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4aeea6d4-de9e-400c-8e9a-1c17e48dafe0")
-	)
-	(wire
-		(pts
-			(xy 328.93 106.68) (xy 358.14 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4b5b242a-e491-4385-b4a7-717578ecdf04")
 	)
 	(wire
 		(pts
@@ -31181,26 +30948,6 @@
 			(type default)
 		)
 		(uuid "4ddc8166-7cf8-41e2-befd-1bfafac3250b")
-	)
-	(wire
-		(pts
-			(xy 325.12 86.36) (xy 358.14 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4e0f7729-1ce3-4f6c-b7c9-f58ac3db7795")
-	)
-	(wire
-		(pts
-			(xy 299.72 114.3) (xy 278.13 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4f1fc666-5d1f-4618-9514-8cad37d157a3")
 	)
 	(bus
 		(pts
@@ -31314,26 +31061,6 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 104.14) (xy 358.14 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "579851fd-007a-472d-9121-712a511c2ed2")
-	)
-	(wire
-		(pts
-			(xy 278.13 76.2) (xy 309.88 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5844c66b-922b-4a6b-820d-a8b9e4470c17")
-	)
-	(wire
-		(pts
 			(xy 76.2 170.18) (xy 92.71 170.18)
 		)
 		(stroke
@@ -31361,16 +31088,6 @@
 			(type default)
 		)
 		(uuid "5c138b68-ede6-4200-8337-05570431ca41")
-	)
-	(wire
-		(pts
-			(xy 328.93 81.28) (xy 358.14 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5d335496-079a-42e1-9525-0657213c933e")
 	)
 	(wire
 		(pts
@@ -31444,26 +31161,6 @@
 	)
 	(wire
 		(pts
-			(xy 278.13 88.9) (xy 323.85 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6265e970-4524-45d6-9395-de47b7d83bd2")
-	)
-	(bus
-		(pts
-			(xy 360.68 69.85) (xy 360.68 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62788a23-1ce5-4d82-b1bc-671aafbf179f")
-	)
-	(wire
-		(pts
 			(xy 133.35 209.55) (xy 133.35 208.28)
 		)
 		(stroke
@@ -31481,26 +31178,6 @@
 			(type default)
 		)
 		(uuid "649b4fc6-eb19-46d9-b67c-95f2900f9bb7")
-	)
-	(wire
-		(pts
-			(xy 328.93 97.79) (xy 358.14 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "664263cc-5826-419d-8d62-c73fa6764b0e")
-	)
-	(wire
-		(pts
-			(xy 278.13 73.66) (xy 307.34 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "666df64a-ca88-4ed0-8e8d-d0bff2d013cd")
 	)
 	(wire
 		(pts
@@ -31634,16 +31311,6 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 93.98) (xy 302.26 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "713a2967-65db-4e15-8319-663950b5f078")
-	)
-	(wire
-		(pts
 			(xy 146.05 104.14) (xy 163.83 104.14)
 		)
 		(stroke
@@ -31661,16 +31328,6 @@
 			(type default)
 		)
 		(uuid "74bf1b1d-a138-4a0b-a21b-5451f1ce1087")
-	)
-	(bus
-		(pts
-			(xy 360.68 59.69) (xy 360.68 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "74e0ac2d-b84b-4efb-a79d-31e5b7ca6b4c")
 	)
 	(wire
 		(pts
@@ -31691,16 +31348,6 @@
 			(type default)
 		)
 		(uuid "757a315a-8e34-473c-9ae2-24d9ae3f7374")
-	)
-	(wire
-		(pts
-			(xy 278.13 116.84) (xy 297.18 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "759caa28-c285-4d2e-9d2c-4314a3587a09")
 	)
 	(wire
 		(pts
@@ -31744,16 +31391,6 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 78.74) (xy 358.14 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "78125bbc-9f11-4dfa-8a57-11877ba70aed")
-	)
-	(wire
-		(pts
 			(xy 110.49 205.74) (xy 133.35 205.74)
 		)
 		(stroke
@@ -31784,16 +31421,6 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 62.23) (xy 358.14 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a36da91-5fa2-4091-9a2d-92faa7661983")
-	)
-	(wire
-		(pts
 			(xy 137.16 102.87) (xy 133.35 102.87)
 		)
 		(stroke
@@ -31811,16 +31438,6 @@
 			(type default)
 		)
 		(uuid "7c688f85-575a-4726-8f84-57526fe59442")
-	)
-	(wire
-		(pts
-			(xy 302.26 68.58) (xy 302.26 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7cc877fc-e24d-4d83-8c23-ab4392bd8c8e")
 	)
 	(wire
 		(pts
@@ -31882,16 +31499,6 @@
 		)
 		(uuid "837d6032-ff6a-4a5e-840d-09efc0eeb53f")
 	)
-	(bus
-		(pts
-			(xy 360.68 124.46) (xy 360.68 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "84959edb-ed55-4e70-881c-51dff4b87322")
-	)
 	(wire
 		(pts
 			(xy 76.2 182.88) (xy 92.71 182.88)
@@ -31901,16 +31508,6 @@
 			(type default)
 		)
 		(uuid "8495d791-eb31-4dd1-95b2-0ede96618f90")
-	)
-	(bus
-		(pts
-			(xy 360.68 52.07) (xy 360.68 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "858e1cb0-24a2-4c4c-87aa-0dc08109bdca")
 	)
 	(bus
 		(pts
@@ -31941,16 +31538,6 @@
 			(type default)
 		)
 		(uuid "8665b0e3-dfdf-46b6-84bc-7bd714feefc6")
-	)
-	(wire
-		(pts
-			(xy 278.13 71.12) (xy 304.8 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8709b034-ed1f-418a-863e-37e8d7fdf8a0")
 	)
 	(wire
 		(pts
@@ -32044,16 +31631,6 @@
 	)
 	(wire
 		(pts
-			(xy 304.8 91.44) (xy 304.8 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "91b48aa3-63ea-4130-b4aa-cacc02b55f6c")
-	)
-	(wire
-		(pts
 			(xy 110.49 208.28) (xy 133.35 208.28)
 		)
 		(stroke
@@ -32061,16 +31638,6 @@
 			(type default)
 		)
 		(uuid "92259a00-652f-494b-9565-704fd99fdafd")
-	)
-	(wire
-		(pts
-			(xy 325.12 95.25) (xy 358.14 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "926d825e-47b6-448b-9368-1629bed09284")
 	)
 	(wire
 		(pts
@@ -32111,46 +31678,6 @@
 			(type default)
 		)
 		(uuid "96379b6c-9949-468a-a658-b17e536aa9a2")
-	)
-	(wire
-		(pts
-			(xy 299.72 119.38) (xy 321.31 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9673923a-c727-477b-9dac-6eadf23128fd")
-	)
-	(wire
-		(pts
-			(xy 307.34 69.85) (xy 320.04 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "96bb3c2a-621e-4a20-b24d-d75b6c3863e1")
-	)
-	(wire
-		(pts
-			(xy 278.13 66.04) (xy 299.72 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "97471011-9696-430e-9c2e-410534caf5ff")
-	)
-	(wire
-		(pts
-			(xy 302.26 62.23) (xy 320.04 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "97f9df06-6e06-4ce1-ab40-2aa7e7f434c5")
 	)
 	(wire
 		(pts
@@ -32224,26 +31751,6 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 54.61) (xy 297.18 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9de04121-3313-4e44-930d-935d947a084b")
-	)
-	(bus
-		(pts
-			(xy 360.68 97.79) (xy 360.68 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9e80970d-1b0f-4ffe-8252-c521ce7265f5")
-	)
-	(wire
-		(pts
 			(xy 334.01 234.95) (xy 339.09 234.95)
 		)
 		(stroke
@@ -32271,16 +31778,6 @@
 			(type default)
 		)
 		(uuid "9ff33f01-b029-47e8-bbc4-041f7e45b235")
-	)
-	(bus
-		(pts
-			(xy 360.68 106.68) (xy 360.68 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a035be0c-2a38-4907-945b-b66d15b9e1dd")
 	)
 	(bus
 		(pts
@@ -32404,16 +31901,6 @@
 	)
 	(wire
 		(pts
-			(xy 328.93 72.39) (xy 358.14 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aad8687d-1ca8-47b2-bf29-30b26c7175c0")
-	)
-	(wire
-		(pts
 			(xy 133.35 119.38) (xy 133.35 118.11)
 		)
 		(stroke
@@ -32452,16 +31939,6 @@
 		)
 		(uuid "ad6b23ac-0d1a-4369-82aa-a93e49d5d244")
 	)
-	(wire
-		(pts
-			(xy 325.12 69.85) (xy 358.14 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "af866fba-a812-46b4-8837-75fa8015b746")
-	)
 	(bus
 		(pts
 			(xy 166.37 167.64) (xy 166.37 170.18)
@@ -32481,16 +31958,6 @@
 			(type default)
 		)
 		(uuid "b1e9a350-2aee-4688-af76-23b3181349e6")
-	)
-	(bus
-		(pts
-			(xy 360.68 100.33) (xy 360.68 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b35379af-d4c2-48aa-b718-5c3cb56652a6")
 	)
 	(wire
 		(pts
@@ -32584,26 +32051,6 @@
 	)
 	(wire
 		(pts
-			(xy 299.72 96.52) (xy 299.72 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bf7f6609-795e-408b-91ec-e62c6005f928")
-	)
-	(bus
-		(pts
-			(xy 360.68 62.23) (xy 360.68 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bf88869f-592c-4dcf-abdd-7f30fe25afbe")
-	)
-	(wire
-		(pts
 			(xy 137.16 138.43) (xy 133.35 138.43)
 		)
 		(stroke
@@ -32621,16 +32068,6 @@
 			(type default)
 		)
 		(uuid "c348bacb-2512-4f3f-9f6f-c3e53fd26d96")
-	)
-	(wire
-		(pts
-			(xy 278.13 81.28) (xy 323.85 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c4598604-fee3-4c01-bffc-a3908926aafb")
 	)
 	(wire
 		(pts
@@ -32661,26 +32098,6 @@
 			(type default)
 		)
 		(uuid "c62c8fa6-3b13-43c3-b4f6-2bd0fad03262")
-	)
-	(wire
-		(pts
-			(xy 326.39 119.38) (xy 358.14 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c738b292-f8f3-448c-8ae3-1b88d45a2be9")
-	)
-	(wire
-		(pts
-			(xy 307.34 73.66) (xy 307.34 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c7a386a6-07ce-44f4-9ed1-a03aab91c8c7")
 	)
 	(wire
 		(pts
@@ -32834,16 +32251,6 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 121.92) (xy 325.12 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d7c2cb86-3591-4d24-99b8-c9736a373a95")
-	)
-	(wire
-		(pts
 			(xy 146.05 143.51) (xy 146.05 144.78)
 		)
 		(stroke
@@ -32851,16 +32258,6 @@
 			(type default)
 		)
 		(uuid "d81141b6-3d61-40b3-957b-ee600df28848")
-	)
-	(wire
-		(pts
-			(xy 297.18 106.68) (xy 297.18 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d913abcd-bdd7-4e66-9ff0-16a90637ba59")
 	)
 	(wire
 		(pts
@@ -32964,16 +32361,6 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 97.79) (xy 323.85 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df9a6327-5c93-4f56-b261-d1309d664332")
-	)
-	(wire
-		(pts
 			(xy 270.51 204.47) (xy 274.32 204.47)
 		)
 		(stroke
@@ -32994,16 +32381,6 @@
 	)
 	(wire
 		(pts
-			(xy 304.8 71.12) (xy 304.8 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e3ff42dd-0349-422b-a57e-6803bd1fd0fc")
-	)
-	(wire
-		(pts
 			(xy 137.16 93.98) (xy 133.35 93.98)
 		)
 		(stroke
@@ -33011,16 +32388,6 @@
 			(type default)
 		)
 		(uuid "e4c651d0-0823-4674-9df9-be4728268e70")
-	)
-	(bus
-		(pts
-			(xy 361.95 45.72) (xy 365.76 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e79d61e1-eb58-49f1-8c79-9dcb2db21696")
 	)
 	(wire
 		(pts
@@ -33042,16 +32409,6 @@
 		)
 		(uuid "e8569ab0-f26d-4275-958e-fd5924ffdbc3")
 	)
-	(wire
-		(pts
-			(xy 309.88 72.39) (xy 309.88 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8f0808e-3fc4-41ba-99b3-fcc4f66b27d1")
-	)
 	(bus
 		(pts
 			(xy 166.37 123.19) (xy 166.37 125.73)
@@ -33061,16 +32418,6 @@
 			(type default)
 		)
 		(uuid "eab0a178-ae39-4b99-ab57-00f19b945e21")
-	)
-	(wire
-		(pts
-			(xy 328.93 64.77) (xy 358.14 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb2caa65-63ae-4f20-a7e8-a5bb9a87627e")
 	)
 	(bus
 		(pts
@@ -33134,16 +32481,6 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 54.61) (xy 358.14 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f0668ca4-3d51-488f-a84d-c83b5701dfca")
-	)
-	(wire
-		(pts
 			(xy 110.49 157.48) (xy 163.83 157.48)
 		)
 		(stroke
@@ -33181,16 +32518,6 @@
 			(type default)
 		)
 		(uuid "f240c3e4-7f51-4486-8d64-3e24ca2a09a3")
-	)
-	(wire
-		(pts
-			(xy 278.13 86.36) (xy 320.04 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4d2b259-5a5e-42f5-ab82-04db7df6ba9e")
 	)
 	(wire
 		(pts
@@ -33252,16 +32579,6 @@
 		)
 		(uuid "fa067078-079d-466a-821c-d23cae33a025")
 	)
-	(bus
-		(pts
-			(xy 360.68 46.99) (xy 361.95 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb9024ab-6cb4-4a08-a328-4661745f1c56")
-	)
 	(wire
 		(pts
 			(xy 146.05 204.47) (xy 146.05 205.74)
@@ -33271,16 +32588,6 @@
 			(type default)
 		)
 		(uuid "fcffac94-a997-40b7-8f42-b65b229661b4")
-	)
-	(wire
-		(pts
-			(xy 330.2 121.92) (xy 358.14 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd64d05c-2d29-414a-9061-9c2f678ead13")
 	)
 	(wire
 		(pts
@@ -33301,16 +32608,6 @@
 			(type default)
 		)
 		(uuid "febf2a2e-74b0-4662-9d7a-695d75abf28f")
-	)
-	(bus
-		(pts
-			(xy 365.76 129.54) (xy 361.95 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fef85162-af29-412d-b391-5a12b26da8ec")
 	)
 	(wire
 		(pts
@@ -33402,16 +32699,6 @@
 		)
 		(uuid "0f3372f3-0ee5-442a-a690-951c7a2aa99f")
 	)
-	(label "HDMI_FPGA.TX_CLK_N"
-		(at 298.45 81.28 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "11e37590-e986-4d25-82fb-d09372cb6333")
-	)
 	(label "PCIE.RXD2_N"
 		(at 163.83 186.69 180)
 		(effects
@@ -33442,26 +32729,6 @@
 		)
 		(uuid "175c26ff-0f67-4f75-a1ea-cfd4b184de61")
 	)
-	(label "HDMI_IN.D2_P"
-		(at 358.14 104.14 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "188c1bd0-6e5f-49f6-a6db-cc3929bdd62a")
-	)
-	(label "HDMI_IN.D1_N"
-		(at 358.14 97.79 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "19f13a3f-d451-48b4-9f96-8927354bac15")
-	)
 	(label "PCIE.RXD2_P"
 		(at 163.83 184.15 180)
 		(effects
@@ -33471,16 +32738,6 @@
 			(justify right bottom)
 		)
 		(uuid "1bc8ab7e-a9ff-46e1-82e1-b631b8f8d581")
-	)
-	(label "HDMI_FPGA.RX1_N"
-		(at 294.64 93.98 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1d9388db-1cd8-467c-8bf3-2e1938235b78")
 	)
 	(label "PCIE.TXD0_N"
 		(at 163.83 147.32 180)
@@ -33522,16 +32779,6 @@
 		)
 		(uuid "22ceade3-143e-4287-b366-c059788a6231")
 	)
-	(label "HDMI_IN.CLK_P"
-		(at 358.14 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "24f08206-d4c1-43c3-8f1b-6846c296ca74")
-	)
 	(label "PCIE.RXD3_N"
 		(at 163.83 180.34 180)
 		(effects
@@ -33552,16 +32799,6 @@
 		)
 		(uuid "2817deca-1012-47d4-8b24-4927254962c3")
 	)
-	(label "HDMI_IN.CLK_N"
-		(at 358.14 121.92 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "28efaccf-804f-4895-b80e-d27f3e327c53")
-	)
 	(label "HDMI_REC_CLK_C_N"
 		(at 285.75 201.93 0)
 		(effects
@@ -33571,16 +32808,6 @@
 			(justify left bottom)
 		)
 		(uuid "2a92045d-f9a3-45de-95e0-6867868fc8a8")
-	)
-	(label "HDMI_OUT.CLK_P"
-		(at 358.14 78.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2b056b2b-088a-40cf-9732-d0e0946c8db0")
 	)
 	(label "GTY_225_TX2_P"
 		(at 110.49 134.62 0)
@@ -33691,26 +32918,6 @@
 			(justify left bottom)
 		)
 		(uuid "40f565b1-4349-4989-9b08-ffc6be724c02")
-	)
-	(label "HDMI_OUT.D1_P"
-		(at 358.14 62.23 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "45f505b2-3895-4baf-823d-da19cff50cbe")
-	)
-	(label "HDMI_FPGA.TX_CLK_P"
-		(at 298.45 78.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "476bcf36-1737-4367-992b-b5db53c318e5")
 	)
 	(label "GTY_225_RX0_P"
 		(at 92.71 177.8 180)
@@ -33852,16 +33059,6 @@
 		)
 		(uuid "5e487ef0-0189-437a-bfb1-8f63eb65e746")
 	)
-	(label "HDMI_FPGA.RX1_P"
-		(at 294.64 91.44 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5f58d50b-6b2d-4a1c-b2bb-a94c45894a1b")
-	)
 	(label "HDMI_CTL.SCL"
 		(at 292.1 219.71 0)
 		(effects
@@ -33941,16 +33138,6 @@
 			(justify left bottom)
 		)
 		(uuid "7383e454-21e2-4d74-b25b-3a01d789f0b7")
-	)
-	(label "HDMI_OUT.D1_N"
-		(at 358.14 64.77 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "744fd8a9-c421-4150-a552-c75cdaa9cf9d")
 	)
 	(label "GTY_224_RX2_N"
 		(at 92.71 113.03 180)
@@ -34052,26 +33239,6 @@
 		)
 		(uuid "898116ee-d971-4292-bd85-640f643e2ae0")
 	)
-	(label "HDMI_FPGA.RX2_N"
-		(at 294.64 99.06 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8a0fffbd-5ed2-4b7a-be3e-41fb8d5f44a6")
-	)
-	(label "HDMI_FPGA.TX1_P"
-		(at 294.64 68.58 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8a1b1b29-be49-41a8-9fb3-9066c83a0f2f")
-	)
 	(label "GTY_225_RX3_P"
 		(at 92.71 193.04 180)
 		(effects
@@ -34092,16 +33259,6 @@
 		)
 		(uuid "8f2f8f2b-8f41-45db-a6e0-8c2560d9f5df")
 	)
-	(label "HDMI_OUT.D2_N"
-		(at 358.14 72.39 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "92f4d60c-54c5-45a2-b067-e4216255e807")
-	)
 	(label "PCIE.TXD4_N"
 		(at 163.83 106.68 180)
 		(effects
@@ -34111,16 +33268,6 @@
 			(justify right bottom)
 		)
 		(uuid "96904e5c-3c30-4a4b-9e91-2c033de973c8")
-	)
-	(label "HDMI_IN.D0_P"
-		(at 358.14 86.36 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "96cbff8e-c479-4526-a8c2-c81a56f38236")
 	)
 	(label "GTY_224_TX2_P"
 		(at 92.71 87.63 180)
@@ -34172,16 +33319,6 @@
 		)
 		(uuid "992f5785-a033-4a93-bc9b-96772d21cfb0")
 	)
-	(label "HDMI_IN.D2_N"
-		(at 358.14 106.68 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9a7ce591-cc6f-41ae-8e8f-681a7a984a27")
-	)
 	(label "GTY_225_RX0_P"
 		(at 110.49 177.8 0)
 		(effects
@@ -34222,16 +33359,6 @@
 		)
 		(uuid "9e7fb808-5419-4b25-8419-c0dbe648ed7c")
 	)
-	(label "HDMI_FPGA.TX2_P"
-		(at 294.64 73.66 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9e879ff3-92e5-49d8-bd92-a8b4f29947b6")
-	)
 	(label "GTY_225_TX1_N"
 		(at 92.71 162.56 180)
 		(effects
@@ -34261,26 +33388,6 @@
 			(justify left bottom)
 		)
 		(uuid "a826af6b-dfda-4b88-b72e-ff11d8729187")
-	)
-	(label "HDMI_FPGA.TX0_P"
-		(at 294.64 63.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a88b8c74-3e57-4df2-bdc3-5d5eec688a8b")
-	)
-	(label "HDMI_FPGA.TX1_N"
-		(at 294.64 71.12 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a96d13ec-dfcc-402f-9976-03e6d95ef372")
 	)
 	(label "XB"
 		(at 307.34 191.77 0)
@@ -34382,16 +33489,6 @@
 		)
 		(uuid "af3c4056-428c-4f0c-bfc0-aae383ed710a")
 	)
-	(label "HDMI_IN.D1_P"
-		(at 358.14 95.25 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b2f334b7-93d0-45b5-8ffd-c2323f9feae5")
-	)
 	(label "GTY_224_RX3_P"
 		(at 92.71 115.57 180)
 		(effects
@@ -34452,16 +33549,6 @@
 		)
 		(uuid "be79cb01-31b6-44ba-ab7e-30d7fecdf2b4")
 	)
-	(label "HDMI_OUT.D0_P"
-		(at 358.14 54.61 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bfeca1e1-ca93-47c4-95a1-a240b9960eb4")
-	)
 	(label "GTY_224_RX0_N"
 		(at 110.49 153.67 0)
 		(effects
@@ -34492,16 +33579,6 @@
 		)
 		(uuid "c4104ce2-38ee-43e3-9bb3-91b4bd3b0486")
 	)
-	(label "HDMI_FPGA.RX0_N"
-		(at 294.64 88.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c4825cab-8550-4ba7-bac9-7c5c38ce8af5")
-	)
 	(label "PCIE.TXD6_N"
 		(at 163.83 87.63 180)
 		(effects
@@ -34522,16 +33599,6 @@
 		)
 		(uuid "c8dff798-1cb1-40b9-be30-24d25fe17689")
 	)
-	(label "HDMI_IN_CLK_C_P"
-		(at 278.13 114.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ca2d2271-2160-4dea-970c-eea427ff378a")
-	)
 	(label "GTY_225_RX0_N"
 		(at 92.71 180.34 180)
 		(effects
@@ -34541,16 +33608,6 @@
 			(justify right bottom)
 		)
 		(uuid "ccd0e862-f013-4ca1-8c35-18aa87dc7390")
-	)
-	(label "HDMI_FPGA.TX0_N"
-		(at 294.64 66.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d07d71dc-2069-48ee-ae7f-f1a462ac693a")
 	)
 	(label "PCIE.TXD0_P"
 		(at 163.83 144.78 180)
@@ -34562,16 +33619,6 @@
 		)
 		(uuid "d118feb7-df54-4bfe-b274-d2de9fda444f")
 	)
-	(label "HDMI_OUT.D2_P"
-		(at 358.14 69.85 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d4a981cf-ccc6-41b4-813f-9a78b7dbd8bc")
-	)
 	(label "GTY_224_RX1_N"
 		(at 110.49 160.02 0)
 		(effects
@@ -34581,26 +33628,6 @@
 			(justify left bottom)
 		)
 		(uuid "d889b97b-9670-41f5-a273-97b4e78953f2")
-	)
-	(label "HDMI_FPGA.RX2_P"
-		(at 294.64 96.52 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "dcb8b3d2-bca9-4880-b1be-55e7cd8c4d68")
-	)
-	(label "HDMI_IN_CLK_C_N"
-		(at 278.13 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dd48a98b-5dbc-49b9-a6d1-64c8220ffef4")
 	)
 	(label "GTY_224_TX2_N"
 		(at 92.71 90.17 180)
@@ -34641,16 +33668,6 @@
 			(justify left bottom)
 		)
 		(uuid "e3a29251-d2d7-466c-ac59-92441d60a3ea")
-	)
-	(label "HDMI_IN.D0_N"
-		(at 358.14 88.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e40c092e-832f-4016-bf59-7a81db718b51")
 	)
 	(label "GTY_225_RX2_N"
 		(at 92.71 190.5 180)
@@ -34712,16 +33729,6 @@
 		)
 		(uuid "f0c7232c-3725-458c-a1ea-6c26cd980cde")
 	)
-	(label "HDMI_OUT.CLK_N"
-		(at 358.14 81.28 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f26e9be0-e54b-4141-a80e-653cadfe2452")
-	)
 	(label "PCIE.TXD7_N"
 		(at 163.83 77.47 180)
 		(effects
@@ -34731,16 +33738,6 @@
 			(justify right bottom)
 		)
 		(uuid "f889dc7f-cb7a-4e37-a04c-3d0bb821c7d7")
-	)
-	(label "HDMI_FPGA.RX0_P"
-		(at 294.64 86.36 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "fa694ee0-1555-4eec-83c3-ce0bfa51d4c4")
 	)
 	(label "PCIE.RXD5_P"
 		(at 163.83 163.83 180)
@@ -34761,26 +33758,6 @@
 			(justify left bottom)
 		)
 		(uuid "fbdf5828-e396-4ad3-9670-a6f87f1a59aa")
-	)
-	(label "HDMI_OUT.D0_N"
-		(at 358.14 57.15 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "fde63376-4129-43fc-b764-0243e0d58bb3")
-	)
-	(label "HDMI_FPGA.TX2_N"
-		(at 294.64 76.2 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ff213f16-b510-4db5-aa2f-8a15c6d9028b")
 	)
 	(label "GTY_224_TX1_P"
 		(at 92.71 82.55 180)
@@ -34928,375 +33905,6 @@
 			(justify right)
 		)
 		(uuid "aafda2f2-eb26-4e1a-a8e1-13dd3c156a31")
-	)
-	(hierarchical_label "HDMI_IN{TMDS}"
-		(shape bidirectional)
-		(at 365.76 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "cb9cc959-e464-4626-a3d5-9de169cd07e6")
-	)
-	(hierarchical_label "HDMI_OUT{TMDS}"
-		(shape bidirectional)
-		(at 365.76 45.72 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "fb1c8bf7-8532-4ef6-b450-0cf12383e552")
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 325.12 104.14 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "01635ba9-5e44-4fde-84d0-8481f67665ba")
-		(property "Reference" "C303"
-			(at 318.77 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 304.8 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 304.8 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 304.8 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 325.12 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 304.8 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 304.8 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 319.405 105.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 304.8 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 304.8 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 304.8 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 304.8 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "63606940-69d2-46a7-871d-a3f2155d49c0")
-		)
-		(pin "2"
-			(uuid "edb4e83a-e38f-466c-aaaf-e08a2a18f6b3")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C303")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 325.12 95.25 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "05d10f61-7f7b-40bf-b424-66d5f8e7e595")
-		(property "Reference" "C305"
-			(at 318.77 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 304.8 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 304.8 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 304.8 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 325.12 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 304.8 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 304.8 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 318.77 96.52 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 304.8 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 304.8 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 304.8 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 304.8 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "acf37ec1-b3e2-4735-81c4-3ecfd85279b0")
-		)
-		(pin "2"
-			(uuid "5fa6db24-9624-462f-ab44-23a1a0f90360")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C305")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "antmicropower:+3V3")
@@ -35753,180 +34361,6 @@
 			(project "data-center-rdimm-ddr5-tester"
 				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
 					(reference "C227")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 325.12 121.92 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "166dd7ed-ce18-4359-bfc4-83920518d395")
-		(property "Reference" "C291"
-			(at 331.47 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 345.44 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 345.44 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 345.44 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 325.12 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 345.44 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 345.44 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 331.47 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 345.44 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 345.44 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 345.44 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 345.44 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "13ad2a32-303f-4c3f-a18a-d16c722304f9")
-		)
-		(pin "2"
-			(uuid "f0f12284-4f9c-4fbc-a09f-faeaf4cb83ad")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C291")
 					(unit 1)
 				)
 			)
@@ -40539,180 +38973,6 @@
 		)
 	)
 	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 325.12 62.23 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "26277805-7fe7-4bb1-a2de-796f2f777bc0")
-		(property "Reference" "C279"
-			(at 318.77 60.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 304.8 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 304.8 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 304.8 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 325.12 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 304.8 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 304.8 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 318.77 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 304.8 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 304.8 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 304.8 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 304.8 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "e5b6c531-f0aa-4f6a-9ae9-4a13d2fe816a")
-		)
-		(pin "2"
-			(uuid "06555773-9558-4417-9fa2-3d235ff706d7")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C279")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "antmicroResistors0402:R_100R_0402")
 		(at 270.51 203.2 90)
 		(unit 1)
@@ -40871,179 +39131,6 @@
 			(project "data-center-rdimm-ddr5-tester"
 				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
 					(reference "R35")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 328.93 106.68 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "35160d6e-d2e8-4fca-b935-7df041bd21e5")
-		(property "Reference" "C302"
-			(at 330.2 105.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 308.61 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 308.61 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 308.61 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 328.93 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 308.61 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 308.61 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 330.2 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 308.61 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 308.61 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 308.61 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 308.61 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "fb382232-e885-4750-8352-5a5060c1b4bf")
-		)
-		(pin "2"
-			(uuid "e1bb017d-065f-4248-8f7c-1c965b512926")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C302")
 					(unit 1)
 				)
 			)
@@ -42022,180 +40109,6 @@
 	)
 	(symbol
 		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 325.12 78.74 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "43e07707-e96f-42f4-aec0-61496a8b5164")
-		(property "Reference" "C244"
-			(at 318.77 77.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 304.8 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 304.8 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 304.8 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 325.12 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 304.8 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 304.8 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 318.77 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 304.8 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 304.8 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 304.8 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 304.8 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "3265f08f-2928-4787-b4bd-16176425e8a5")
-		)
-		(pin "2"
-			(uuid "f70e38b5-356a-4230-a976-03165c8dfb49")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C244")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
 		(at 233.68 173.99 90)
 		(mirror x)
 		(unit 1)
@@ -42513,180 +40426,6 @@
 			(project "data-center-rdimm-ddr5-tester"
 				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
 					(reference "TP6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 328.93 81.28 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4e8f796c-0ca2-4d5e-bb45-424a5d4dc6ff")
-		(property "Reference" "C245"
-			(at 330.2 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 308.61 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 308.61 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 308.61 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 328.93 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 308.61 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 308.61 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 330.2 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 308.61 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 308.61 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 308.61 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 308.61 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "b61ddbaa-e5a2-4a83-95e2-5e0d368dba5e")
-		)
-		(pin "2"
-			(uuid "bc6b573c-8621-459d-aa5d-9201bc70b28c")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C245")
 					(unit 1)
 				)
 			)
@@ -43035,180 +40774,6 @@
 			(project "data-center-rdimm-ddr5-tester"
 				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
 					(reference "C258")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 328.93 57.15 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5b9ee029-0428-4c32-b2aa-a657364ce71c")
-		(property "Reference" "C276"
-			(at 330.2 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 308.61 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 308.61 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 308.61 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 328.93 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 308.61 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 308.61 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 330.2 58.42 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 308.61 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 308.61 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 308.61 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 308.61 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "90b42a6a-22af-46da-8d91-4c15bbae3962")
-		)
-		(pin "2"
-			(uuid "47b4cde2-4ef4-4cdb-8423-9b50884c5dd2")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C276")
 					(unit 1)
 				)
 			)
@@ -44370,179 +41935,6 @@
 		)
 	)
 	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 328.93 88.9 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8877c783-f6fc-4dca-b5cb-d780e837e88f")
-		(property "Reference" "C306"
-			(at 330.2 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 308.61 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 308.61 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 308.61 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 328.93 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 308.61 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 308.61 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 330.2 90.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 308.61 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 308.61 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 308.61 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 308.61 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "684f986f-6362-4dcb-b628-6b7371c78302")
-		)
-		(pin "2"
-			(uuid "b1047c3b-8759-4aa8-9f29-9f5e6d2be301")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C306")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "antmicropower:GND")
 		(at 308.61 241.3 0)
 		(unit 1)
@@ -44647,353 +42039,6 @@
 			(project "data-center-rdimm-ddr5-tester"
 				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
 					(reference "#PWR0425")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 325.12 69.85 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "936d4952-5612-4d6a-80ec-316fdfacaf94")
-		(property "Reference" "C292"
-			(at 318.77 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 304.8 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 304.8 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 304.8 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 325.12 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 304.8 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 304.8 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 318.77 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 304.8 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 304.8 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 304.8 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 304.8 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "4b536ef9-75ec-4761-bf8c-e3553ac27dd8")
-		)
-		(pin "2"
-			(uuid "36c7963f-01e2-4465-9fdf-c98de32a6475")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C292")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 325.12 86.36 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9545acdf-a379-46df-a1e2-b5db5f62b844")
-		(property "Reference" "C307"
-			(at 318.77 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 304.8 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 304.8 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 304.8 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 325.12 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 304.8 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 304.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 318.77 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 304.8 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 304.8 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 304.8 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 304.8 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "d6fd11b7-bb3e-4091-a227-bfbd1a513f44")
-		)
-		(pin "2"
-			(uuid "7f68d155-5b78-44f7-9ab5-607cc5805d48")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C307")
 					(unit 1)
 				)
 			)
@@ -45105,180 +42150,6 @@
 			(project "data-center-rdimm-ddr5-tester"
 				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
 					(reference "#PWR063")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 325.12 54.61 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9d8a4108-0abb-45eb-ada9-960338bf9e2b")
-		(property "Reference" "C275"
-			(at 318.77 53.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 304.8 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 304.8 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 304.8 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 325.12 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 304.8 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 304.8 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 318.77 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 304.8 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 304.8 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 304.8 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 304.8 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "651407b3-da49-482b-85a6-5f95b92c5687")
-		)
-		(pin "2"
-			(uuid "7e897ac0-82a3-4d15-b11c-1f226f5b9209")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C275")
 					(unit 1)
 				)
 			)
@@ -45521,180 +42392,6 @@
 			(project "data-center-rdimm-ddr5-tester"
 				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
 					(reference "U39")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 328.93 64.77 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9f652a6c-c389-467a-9e80-71ed7fd086d1")
-		(property "Reference" "C290"
-			(at 330.2 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 308.61 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 308.61 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 308.61 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 328.93 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 308.61 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 308.61 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 330.2 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 308.61 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 308.61 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 308.61 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 308.61 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "1ced3e8b-2e20-477a-bcdf-38cbb652b56b")
-		)
-		(pin "2"
-			(uuid "262decff-93e4-4ad2-8b6c-e038fe873522")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C290")
 					(unit 1)
 				)
 			)
@@ -46374,179 +43071,6 @@
 			(project "data-center-rdimm-ddr5-tester"
 				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
 					(reference "C251")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 328.93 97.79 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ba511efa-4899-4cad-a29d-d118a33c3906")
-		(property "Reference" "C304"
-			(at 330.2 96.52 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 308.61 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 308.61 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 308.61 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 328.93 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 308.61 77.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 308.61 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 330.2 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 308.61 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 308.61 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 308.61 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 308.61 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "1749dd79-10fe-4318-a8eb-b4df46f02a21")
-		)
-		(pin "2"
-			(uuid "1d65d9e5-949d-4727-b6d3-50684c9ff7b7")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C304")
 					(unit 1)
 				)
 			)
@@ -49736,180 +46260,6 @@
 	)
 	(symbol
 		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 328.93 72.39 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d7c17748-8881-43a6-be77-85115155120b")
-		(property "Reference" "C293"
-			(at 330.2 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 308.61 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 308.61 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 308.61 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 328.93 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 308.61 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 308.61 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 330.2 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 308.61 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 308.61 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 308.61 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 308.61 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "348609e1-b026-45e6-8bb1-1b2ea9c347fa")
-		)
-		(pin "2"
-			(uuid "7ab07367-8f88-4372-bc12-09194f6fffe1")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C293")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
 		(at 142.24 129.54 0)
 		(mirror y)
 		(unit 1)
@@ -50612,180 +46962,6 @@
 	)
 	(symbol
 		(lib_id "antmicroCapacitors0402:C_100n_0402")
-		(at 321.31 119.38 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ef6cc03b-d4cd-4f4a-a704-d9e45c46186f")
-		(property "Reference" "C289"
-			(at 320.04 118.11 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "C_100n_0402"
-			(at 341.63 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
-			(at 341.63 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R61H104KE14%23"
-			(at 341.63 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Description" ""
-			(at 321.31 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 341.63 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "GRM155R61H104KE14D"
-			(at 341.63 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Val" "100n"
-			(at 320.04 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "License" "Apache-2.0"
-			(at 341.63 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Author" "Antmicro"
-			(at 341.63 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 341.63 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Dielectric" "X5R"
-			(at 341.63 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(pin "1"
-			(uuid "4182a46d-36d6-44f9-8331-49de667675b5")
-		)
-		(pin "2"
-			(uuid "2aee625c-fe70-4e14-a014-642967ef50a3")
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830"
-					(reference "C289")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antmicroCapacitors0402:C_100n_0402")
 		(at 142.24 102.87 0)
 		(mirror y)
 		(unit 1)
@@ -50958,4 +47134,56 @@
 			)
 		)
 	)
+	(no_connect (at 278.13 63.5) (uuid "71815daa-21d5-5f3b-95f2-70c74c22d624"))
+	(no_connect (at 278.13 66.04) (uuid "139e0293-ebe2-5838-a75e-d23e3c2b4c3b"))
+	(no_connect (at 278.13 68.58) (uuid "68ba4444-b73e-5fd6-b046-3af7c19c7f42"))
+	(no_connect (at 278.13 71.12) (uuid "530389ae-d11e-5e67-a194-f748f83e5f67"))
+	(no_connect (at 278.13 73.66) (uuid "ce4ad99c-643f-5d65-a53f-b922c56b7f7d"))
+	(no_connect (at 278.13 76.2) (uuid "8e5e9bf6-b8a6-52ad-8bd2-364ebb34157b"))
+	(no_connect (at 278.13 78.74) (uuid "5b27d7d9-a595-5c3c-9b7d-bbb1c245de8d"))
+	(no_connect (at 278.13 81.28) (uuid "417d5bc3-ecd6-518d-b15d-75a43d39a047"))
+	(no_connect (at 278.13 86.36) (uuid "a6d5ff90-f4c9-50d4-b521-340b41fc318e"))
+	(no_connect (at 278.13 88.9) (uuid "7c229b8f-a791-5e4c-b6b2-75e61d161dbf"))
+	(no_connect (at 278.13 91.44) (uuid "7ed6ab27-3d26-56ad-b07d-7e4c2833bca0"))
+	(no_connect (at 278.13 93.98) (uuid "85951adf-b75b-58de-8aa6-418e9c7ecd0d"))
+	(no_connect (at 278.13 96.52) (uuid "827e9148-b554-5511-8e2d-1c1187775d19"))
+	(no_connect (at 278.13 99.06) (uuid "a1e37024-34ea-5c8f-b63e-47b3323a0403"))
+	(no_connect (at 278.13 114.3) (uuid "e12648e5-e7a0-53bf-86ce-b0ef0b74e0e9"))
+	(no_connect (at 278.13 116.84) (uuid "34e70f82-87e0-51ff-9e52-8c2dc58e04a7"))
+  (symbol (lib_id "antmicroResistors0402:R_2k2_0402") (at 261.62 226.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "79de57da-8606-5f0b-b885-63a30435b30b")
+    (property "Reference" "R276" (at 261.62 228.6 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R_2k2_0402" (at 261.62 222.25 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "antmicro-footprints:R_0402_1005Metric" (at 261.62 219.71 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "https://www.bourns.com/docs/product-datasheets/cr.pdf" (at 261.62 217.17 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "CR0402-FX-2201GLF" (at 261.62 214.63 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Manufacturer" "Bourns" (at 261.62 212.09 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "ca94bed7-b080-51dc-ba6b-5af9c8cda2a9"))
+    (pin "2" (uuid "9bf39fd7-97e5-5eeb-9171-c75cfc6b4d4a"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830" (reference "R276") (unit 1)))))
+  (label "HDMI_CTL.SCL" (at 261.62 226.06 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7793db2d-9542-5db5-b8ab-67315fa79bf3"))
+  (symbol (lib_id "antmicropower:+3V3") (at 266.7 226.06 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0e1e4a8b-5f13-5922-b9ca-3b8f62b66d60")
+    (property "Reference" "#PWR09600" (at 266.7 226.06 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Value" "+3V3" (at 266.7 226.06 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Footprint" "" (at 266.7 226.06 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "" (at 266.7 226.06 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "48515c8a-06bd-5ed7-8290-ca7637feeb72"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830" (reference "#PWR09600") (unit 1)))))
+  (symbol (lib_id "antmicroResistors0402:R_2k2_0402") (at 261.62 236.22 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0dabf386-4d52-57d0-aecc-09a72a86d3f1")
+    (property "Reference" "R277" (at 261.62 238.76 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R_2k2_0402" (at 261.62 232.41 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "antmicro-footprints:R_0402_1005Metric" (at 261.62 229.87 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "https://www.bourns.com/docs/product-datasheets/cr.pdf" (at 261.62 227.33 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "CR0402-FX-2201GLF" (at 261.62 224.79 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Manufacturer" "Bourns" (at 261.62 222.25 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "d274850a-2777-5d4a-bf93-8fdeeb5ddd0d"))
+    (pin "2" (uuid "36967e6b-16c0-5e4f-b0be-dc47cc2a15db"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830" (reference "R277") (unit 1)))))
+  (label "HDMI_CTL.SDA" (at 261.62 236.22 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "b2318d01-16bc-5421-aa57-924fc142ea9f"))
+  (symbol (lib_id "antmicropower:+3V3") (at 266.7 236.22 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f266eb1e-0844-573b-b56b-9e87cdb5dbef")
+    (property "Reference" "#PWR09601" (at 266.7 236.22 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Value" "+3V3" (at 266.7 236.22 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Footprint" "" (at 266.7 236.22 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "" (at 266.7 236.22 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "1219fa18-213e-58c0-a314-d3dad521822b"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/e98c799f-d02e-47b6-ad5c-871bd722b830" (reference "#PWR09601") (unit 1)))))
 )

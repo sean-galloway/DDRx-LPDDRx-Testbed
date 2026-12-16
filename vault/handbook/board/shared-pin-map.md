@@ -21,6 +21,7 @@ generated artefact, never hand-edited:
 | Power-IC footprints from TI land patterns (TPS546B24A RVF0040A, TPS51200 DRC0010J) | `gen_ic_footprints.py`, then `../../../.venv/bin/python check_ic_footprints.py` (copper and paste shapes from the drawing vectors, pad-number labels; negative control: side columns 0.1 mm apart must fail) | `DramTester-KU5P/kicad/lib/dramtester_ic.pretty/` |
 | Power-IC symbols from TI pin tables | `gen_ic_symbols.py`, then `check_ic_symbols.py` (every pin vs the data-sheet pin-table text and the footprint pads; negative control: two names swapped gives 2 errors) | `DramTester-KU5P/kicad/lib/dramtester_ic.kicad_sym` |
 | DIMM VDD regulator sheet (TPS546B24A) under Antmicro's Supply sheet | `gen_vdd_sheet.py`, then `check_netlist.py` (every pin of the connection table on one net per name, distinct names apart, PWR.SCL/SDA, EN3 and VDC reaching Antmicro's U19/U20 nets; negative control) | `DramTester-KU5P/kicad/generated/dimm-vdd.kicad_sch`, sheet symbol in `supply.kicad_sch` |
+| Drop blocks from Antmicro's hand-drawn sheets (Ethernet, HDMI + SD, HyperRAM) and retarget U20 output 4 | `drop_blocks.py` (idempotent), then `check_drop_blocks.py` (netlist diff against the base commit: dropped parts gone, every freed ball alone, every other node with the same neighbours; two negative controls) | edits in place; `hyperram-flash.kicad_sch` becomes `qspi-flash.kicad_sch` |
 
 ## Sources
 
@@ -102,3 +103,26 @@ share the legacy segment either: with HSA low it answers at 0x50, the same
 address as a legacy SPD at SA = 0, and its bus runs at 1.8 V. Check a
 supply's nominal in the module standard or a built design before sharing
 it across generations.
+
+## Editing Antmicro's hand-drawn sheets
+
+Removing a block from a hand-drawn sheet by deleting labels and parts leaves
+dangling wires, bus fragments and FPGA balls with nothing on them.
+`sch_graph.py` reads a sheet's connectivity (wires, buses, bus entries,
+labels, sheet pins, symbol pin points), and `drop_blocks.py` re-examines
+each wire or bus component a removal touched:
+
+- nothing live left: the component goes;
+- one symbol pin left: the component goes and the pin gets a no-connect;
+- two or more left: only the dead-end branches go.
+
+Pin points come from the file's own lib_symbols. KiCad rotates first and
+mirrors second, and an instance with a `lib_name` uses that edited copy, not
+its `lib_id`. `Sheet.orphans()` is the check: an ERC-clean sheet has no wire
+end touching nothing, so a wrong transform shows up at once. All 17 sheets
+had 0 orphans once both were right; mirror-first had left 27 behind.
+
+Check any such edit with a netlist diff against the commit before it, not
+with ERC alone. ERC does not notice a kept net that lost a member, which is
+what happened to the HDMI control bus: it also served the SI5319.
+

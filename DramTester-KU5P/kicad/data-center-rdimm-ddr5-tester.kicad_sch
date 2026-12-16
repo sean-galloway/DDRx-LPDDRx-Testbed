@@ -410,46 +410,10 @@
 		(uuid "f82ea12b-8c64-4a5b-ac57-b419a8621567")
 	)
 	(junction
-		(at 142.24 217.17)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "14722b4c-48e0-4b4e-a597-03d9c0969c37")
-	)
-	(junction
 		(at 134.62 195.58)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b549fccd-8797-48b7-a4a6-4d76485af31a")
-	)
-	(bus
-		(pts
-			(xy 288.29 93.98) (xy 288.29 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "03fb8192-4f71-49ba-9309-61cf83947bb3")
-	)
-	(bus
-		(pts
-			(xy 116.84 87.63) (xy 116.84 41.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "07499047-4b4a-4cd7-aadf-e857d2cbe784")
-	)
-	(bus
-		(pts
-			(xy 139.7 219.71) (xy 139.7 238.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "08aaad4b-7ece-4bbe-aee3-3fdecabe5eb5")
 	)
 	(bus
 		(pts
@@ -483,26 +447,6 @@
 	)
 	(bus
 		(pts
-			(xy 290.83 41.91) (xy 290.83 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "187db4d4-5ecb-48b6-8658-88020e6a1382")
-	)
-	(bus
-		(pts
-			(xy 273.05 152.4) (xy 288.29 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "19214a4f-1d83-4aee-ac94-0fc967287ef4")
-	)
-	(bus
-		(pts
 			(xy 142.24 111.76) (xy 142.24 217.17)
 		)
 		(stroke
@@ -520,26 +464,6 @@
 			(type default)
 		)
 		(uuid "1deddea3-2304-4f16-8c5e-93c1d976150e")
-	)
-	(bus
-		(pts
-			(xy 116.84 41.91) (xy 290.83 41.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1e846813-7356-464a-b9a5-533272bdfa70")
-	)
-	(bus
-		(pts
-			(xy 288.29 152.4) (xy 288.29 241.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "20052142-f1d3-46b6-9afc-35e892efa498")
 	)
 	(bus
 		(pts
@@ -563,16 +487,6 @@
 	)
 	(bus
 		(pts
-			(xy 119.38 44.45) (xy 119.38 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2275e43a-ab54-47b2-bf34-b132a16d62dc")
-	)
-	(bus
-		(pts
 			(xy 279.4 87.63) (xy 273.05 87.63)
 		)
 		(stroke
@@ -593,16 +507,6 @@
 	)
 	(bus
 		(pts
-			(xy 119.38 116.84) (xy 109.22 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "283034b5-b127-4337-81cc-c6779922afb4")
-	)
-	(bus
-		(pts
 			(xy 71.12 180.34) (xy 64.77 180.34)
 		)
 		(stroke
@@ -613,16 +517,6 @@
 	)
 	(bus
 		(pts
-			(xy 109.22 87.63) (xy 116.84 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2a7a0eed-3f2a-4c6f-8b09-763e141879c4")
-	)
-	(bus
-		(pts
 			(xy 142.24 217.17) (xy 142.24 236.22)
 		)
 		(stroke
@@ -630,16 +524,6 @@
 			(type default)
 		)
 		(uuid "2ac6ad6a-57e5-415d-b1d8-77e401c9e018")
-	)
-	(bus
-		(pts
-			(xy 139.7 238.76) (xy 285.75 238.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ada9067-e2e4-4a4b-af08-7c40605f99f3")
 	)
 	(bus
 		(pts
@@ -703,16 +587,6 @@
 	)
 	(bus
 		(pts
-			(xy 137.16 222.25) (xy 109.22 222.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4814cd3c-22d2-4a1a-b42f-d667bc7c7e36")
-	)
-	(bus
-		(pts
 			(xy 132.08 100.33) (xy 146.05 100.33)
 		)
 		(stroke
@@ -773,16 +647,6 @@
 	)
 	(bus
 		(pts
-			(xy 139.7 219.71) (xy 109.22 219.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "675dfad1-f2f4-4bdd-bec3-fb4b75062ee0")
-	)
-	(bus
-		(pts
 			(xy 134.62 195.58) (xy 146.05 195.58)
 		)
 		(stroke
@@ -790,16 +654,6 @@
 			(type default)
 		)
 		(uuid "67d21fd7-8d21-49cc-a345-09a5bb9425bf")
-	)
-	(bus
-		(pts
-			(xy 285.75 154.94) (xy 273.05 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6d68a8c4-b710-475e-93f5-421e3774552b")
 	)
 	(bus
 		(pts
@@ -840,36 +694,6 @@
 			(type default)
 		)
 		(uuid "80045600-a8ad-444f-8c92-f87484150916")
-	)
-	(bus
-		(pts
-			(xy 109.22 217.17) (xy 142.24 217.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "83330b30-472c-4be6-80ca-ed7d8929d00d")
-	)
-	(bus
-		(pts
-			(xy 137.16 222.25) (xy 137.16 241.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "83a57497-9603-4cb6-971c-71ccee33684f")
-	)
-	(bus
-		(pts
-			(xy 139.7 109.22) (xy 146.05 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8621321e-2517-4bfb-a420-f82f5c6ae221")
 	)
 	(bus
 		(pts
@@ -920,26 +744,6 @@
 			(type default)
 		)
 		(uuid "8e7b03c8-9438-484f-b546-013f1b881d41")
-	)
-	(bus
-		(pts
-			(xy 290.83 99.06) (xy 290.83 243.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "94555559-1507-40e6-a3b6-fb54bee1ad03")
-	)
-	(bus
-		(pts
-			(xy 288.29 241.3) (xy 137.16 241.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "97ec3746-be9e-4610-b883-3d3557d1f9f7")
 	)
 	(bus
 		(pts
@@ -1013,16 +817,6 @@
 	)
 	(bus
 		(pts
-			(xy 290.83 99.06) (xy 273.05 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "afac840a-532f-4fa8-ab02-dc66f05ffb6d")
-	)
-	(bus
-		(pts
 			(xy 109.22 153.67) (xy 124.46 153.67)
 		)
 		(stroke
@@ -1073,46 +867,6 @@
 	)
 	(bus
 		(pts
-			(xy 137.16 106.68) (xy 137.16 212.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c3f9c596-0bf8-4ae5-b89b-20f6b5476622")
-	)
-	(bus
-		(pts
-			(xy 288.29 44.45) (xy 119.38 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c70de188-759e-4812-befb-c1933d615948")
-	)
-	(bus
-		(pts
-			(xy 139.7 214.63) (xy 139.7 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c7616b82-cab9-4838-9cb8-5f0317eccceb")
-	)
-	(bus
-		(pts
-			(xy 134.62 243.84) (xy 134.62 226.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce4c83c0-7c40-4baf-8afe-15d8400e1ab1")
-	)
-	(bus
-		(pts
 			(xy 146.05 111.76) (xy 142.24 111.76)
 		)
 		(stroke
@@ -1120,16 +874,6 @@
 			(type default)
 		)
 		(uuid "cee82fd6-b781-4c68-ab59-df4e08df1b12")
-	)
-	(bus
-		(pts
-			(xy 290.83 96.52) (xy 273.05 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cf9e80d0-8faa-49d2-9228-7aa8f7b64eab")
 	)
 	(bus
 		(pts
@@ -1143,36 +887,6 @@
 	)
 	(bus
 		(pts
-			(xy 134.62 226.06) (xy 109.22 226.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d2466fd7-67ca-4528-a7e5-9ba23cda599c")
-	)
-	(bus
-		(pts
-			(xy 288.29 93.98) (xy 273.05 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d28a70af-eb65-4898-b74f-9f9fd0c35f83")
-	)
-	(bus
-		(pts
-			(xy 285.75 238.76) (xy 285.75 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d8c8d97c-d0a8-4005-bdeb-f82a80c34f87")
-	)
-	(bus
-		(pts
 			(xy 64.77 194.31) (xy 64.77 246.38)
 		)
 		(stroke
@@ -1180,26 +894,6 @@
 			(type default)
 		)
 		(uuid "d96b7c6e-a642-49b7-bc2b-5d6281888dc1")
-	)
-	(bus
-		(pts
-			(xy 134.62 243.84) (xy 290.83 243.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dbfe433d-0772-4034-9acc-04e9efd0a6f8")
-	)
-	(bus
-		(pts
-			(xy 146.05 106.68) (xy 137.16 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "debe196e-cfda-4ef3-bc8b-929187e479dc")
 	)
 	(polyline
 		(pts
@@ -1220,16 +914,6 @@
 			(type default)
 		)
 		(uuid "e1b1a1d6-95e7-4a3d-bc3a-777281bc163d")
-	)
-	(bus
-		(pts
-			(xy 109.22 212.09) (xy 137.16 212.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f48c201d-7fe0-4d25-99bc-381efeb3aa9c")
 	)
 	(bus
 		(pts
@@ -1260,16 +944,6 @@
 			(type default)
 		)
 		(uuid "fa9337a5-60a5-46d6-8983-76add5a8a2c1")
-	)
-	(bus
-		(pts
-			(xy 109.22 214.63) (xy 139.7 214.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fbb6dfa8-925c-4aca-aeee-67ea83b36b75")
 	)
 	(bus
 		(pts
@@ -3731,62 +3405,6 @@
 		)
 	)
 	(sheet
-		(at 71.12 82.55)
-		(size 38.1 19.05)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "00000000-0000-0000-0000-00005f982999")
-		(property "Sheetname" "Ethernet"
-			(at 71.12 81.8384 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "ethernet.kicad_sch"
-			(at 71.12 102.1846 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "ETH{RGMII}" bidirectional
-			(at 109.22 87.63 0)
-			(uuid "af9ccb9a-6053-40a5-994d-0efa33279ace")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f"
-					(page "8")
-				)
-			)
-		)
-	)
-	(sheet
 		(at 146.05 120.65)
 		(size 38.1 76.2)
 		(exclude_from_sim no)
@@ -3878,7 +3496,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "00000000-0000-0000-0000-00005fea2994")
-		(property "Sheetname" "HyperRAM + QSPI Flash"
+		(property "Sheetname" "QSPI Flash"
 			(at 71.12 113.5884 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3889,7 +3507,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "hyperram-flash.kicad_sch"
+		(property "Sheetfile" "qspi-flash.kicad_sch"
 			(at 71.12 133.9346 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3898,16 +3516,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
-			)
-		)
-		(pin "HyperRAM{HyperBus}" bidirectional
-			(at 109.22 116.84 0)
-			(uuid "1a383927-72d3-4a25-8c54-26c68f327d7d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 		(pin "FLASH{QSPI}" bidirectional
@@ -4280,36 +3888,6 @@
 				(justify right)
 			)
 		)
-		(pin "ETH{RGMII}" bidirectional
-			(at 273.05 96.52 0)
-			(uuid "97b26a62-b7ed-451e-afee-f7b6e1419ca1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "HyperRAM{HyperBus}" bidirectional
-			(at 273.05 93.98 0)
-			(uuid "a358daf5-56bb-425a-a860-231e5fa0b195")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "SD{SDIO}" bidirectional
-			(at 273.05 99.06 0)
-			(uuid "0bde8625-41b4-46d3-809e-5d3ceba2c464")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(instances
 			(project "data-center-rdimm-ddr5-tester"
 				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f"
@@ -4396,16 +3974,6 @@
 				(justify left)
 			)
 		)
-		(pin "HDMI_OUT_I2C{I^{2}C}" bidirectional
-			(at 146.05 109.22 180)
-			(uuid "8aee9b5b-29bf-4a1b-a1c4-1d7ddadbe6f2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "HDMI_CTL{I^{2}C}" bidirectional
 			(at 146.05 111.76 180)
 			(uuid "6b47a6ef-6ff6-4c28-bd59-6ebb7fe19d77")
@@ -4419,16 +3987,6 @@
 		(pin "UART0{UART}" bidirectional
 			(at 146.05 90.17 180)
 			(uuid "af0bfc45-f773-46a8-ba9f-f125ceb857c9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "HDMI_IN_I2C{I^{2}C}" bidirectional
-			(at 146.05 106.68 180)
-			(uuid "c5e894b7-ef92-400f-a861-2a6c4ed42ffd")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4561,112 +4119,6 @@
 		)
 	)
 	(sheet
-		(at 71.12 209.55)
-		(size 38.1 20.32)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "59a8849d-b77a-4f79-b7ae-cd57b3cb4d28")
-		(property "Sheetname" "HDMI + SD Card"
-			(at 71.12 208.8384 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "hdmi-sd-card.kicad_sch"
-			(at 71.12 230.4546 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "SD{SDIO}" bidirectional
-			(at 109.22 226.06 0)
-			(uuid "8999a397-546c-49a8-b938-64ca6288cca1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "HDMI_OUT{TMDS}" bidirectional
-			(at 109.22 219.71 0)
-			(uuid "52d59fd5-5439-4278-9971-a95537aee4b7")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "HDMI_IN{TMDS}" bidirectional
-			(at 109.22 222.25 0)
-			(uuid "5e2bd969-6aac-4b5b-b0a0-1fcb70a9a1a8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "HDMI_CTL{I^{2}C}" bidirectional
-			(at 109.22 217.17 0)
-			(uuid "f44f1266-e560-4b8d-aadf-b7152fa9953b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "HDMI_OUT_I2C{I^{2}C}" bidirectional
-			(at 109.22 214.63 0)
-			(uuid "772d86d8-6c78-4d8e-82c1-80905a86cdc8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "HDMI_IN_I2C{I^{2}C}" bidirectional
-			(at 109.22 212.09 0)
-			(uuid "042ff9b4-5fa5-4c6b-8d45-555c5d95c336")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(instances
-			(project "data-center-rdimm-ddr5-tester"
-				(path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f"
-					(page "18")
-				)
-			)
-		)
-	)
-	(sheet
 		(at 234.95 146.05)
 		(size 38.1 50.8)
 		(exclude_from_sim no)
@@ -4707,26 +4159,6 @@
 		(pin "PCIE{PCIe_x8}" bidirectional
 			(at 273.05 194.31 0)
 			(uuid "42c94e54-8daf-472b-b788-94861b04e07e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "HDMI_OUT{TMDS}" bidirectional
-			(at 273.05 154.94 0)
-			(uuid "df10ba64-a570-45d6-a642-1dface9a8243")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "HDMI_IN{TMDS}" bidirectional
-			(at 273.05 152.4 0)
-			(uuid "c679da32-8777-4f48-ad9e-66891c086393")
 			(effects
 				(font
 					(size 1.27 1.27)

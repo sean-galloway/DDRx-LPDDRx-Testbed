@@ -13,6 +13,21 @@
 		(comment 2 "Antmicro")
 	)
 	(lib_symbols
+		(symbol "dramtester:+2V5_AUX" (power) (pin_names (offset 0) hide) (in_bom yes) (on_board yes)
+    (property "Reference" "#PWR" (at 0 -3.81 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+2V5_AUX" (at 0 3.556 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Description" "Power symbol: 2.5 V auxiliary rail, always on (MPM54304 U20 output 4): DDR4 VPP and DDR4 VDDSPD" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (symbol "+2V5_AUX_0_1"
+      (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+      (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+      (polyline (pts (xy 0 2.54) (xy 0.762 1.27)) (stroke (width 0) (type default)) (fill (type none))))
+    (symbol "+2V5_AUX_1_1"
+      (pin power_in line (at 0 0 90) (length 0) hide
+        (name "+2V5_AUX" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27))))))
+  )
 		(symbol "antmicroCapacitors0402:C_100n_0402"
 			(pin_numbers
 				(hide yes)
@@ -3268,131 +3283,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "antmicropower:+1V2"
-			(power global)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "+1V2"
-				(at 0 3.556 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "+1V2_0_1"
-				(polyline
-					(pts
-						(xy -0.762 1.27) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "+1V2_1_1"
-				(pin power_in line
-					(at 0 0 90)
-					(length 0)
-					(hide yes)
-					(name "+1V2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
+
 		(symbol "antmicropower:+3V3"
 			(power global)
 			(pin_numbers
@@ -4329,7 +4220,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "+1V2"
+	(text "+2V5_AUX"
 		(exclude_from_sim no)
 		(at 153.67 138.43 0)
 		(effects
@@ -6757,7 +6648,7 @@
 		)
 		(uuid "11757e0d-99ef-4bd3-ae94-78511cc5a944")
 	)
-	(label "1V2_local"
+	(label "2V5_local"
 		(at 328.93 93.98 0)
 		(effects
 			(font
@@ -6797,7 +6688,7 @@
 		)
 		(uuid "3c1e9783-116d-47f9-9d38-29bb580ce584")
 	)
-	(label "1V2_SEN_+"
+	(label "2V5_SEN_+"
 		(at 198.12 229.87 180)
 		(effects
 			(font
@@ -6807,7 +6698,7 @@
 		)
 		(uuid "3c4d7728-472b-4cb4-820f-52d3aa095e43")
 	)
-	(label "1V2_SEN_-"
+	(label "2V5_SEN_-"
 		(at 250.19 118.11 180)
 		(effects
 			(font
@@ -6827,7 +6718,7 @@
 		)
 		(uuid "4ca2fbf9-6e57-4244-9a3e-13f6a94e19f6")
 	)
-	(label "1V2_SEN_-"
+	(label "2V5_SEN_-"
 		(at 198.12 232.41 180)
 		(effects
 			(font
@@ -6977,7 +6868,7 @@
 		)
 		(uuid "ba8632e7-70ad-4acf-9e0a-b1145d33d3a8")
 	)
-	(label "1V2_SEN_+"
+	(label "2V5_SEN_+"
 		(at 210.82 118.11 0)
 		(effects
 			(font
@@ -7057,7 +6948,7 @@
 		)
 		(uuid "fa3d1d47-db08-44d9-8155-dcb0007a7ddf")
 	)
-	(label "1V2_local"
+	(label "2V5_local"
 		(at 203.2 110.49 0)
 		(effects
 			(font
@@ -8840,7 +8731,7 @@
 		)
 	)
 	(symbol
-		(lib_id "antmicropower:+1V2")
+		(lib_id "dramtester:+2V5_AUX")
 		(at 250.19 109.22 0)
 		(unit 1)
 		(body_style 1)
@@ -8861,7 +8752,7 @@
 				)
 			)
 		)
-		(property "Value" "+1V2"
+		(property "Value" "+2V5_AUX"
 			(at 250.19 105.664 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16223,4 +16114,5 @@
 			)
 		)
 	)
+	(text "U20 buck 4 = +2V5_AUX (was +1V2, Ethernet PHY): program MTP reg 0x0B = 0x9C\n(Vout_Select4 = 1, V_Ref4 = 0.83 V: 2.49 V). FB4 tied to VOUT4 (R168), R169 DNP." (exclude_from_sim no) (at 153.67 146.05 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9f97f8da-79a4-5ca8-b0e4-a9a8b41fe83b"))
 )

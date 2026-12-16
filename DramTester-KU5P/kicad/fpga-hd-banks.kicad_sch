@@ -40980,15 +40980,6 @@
 		(uuid "f728ce0c-7ab5-41b0-8953-19b137de178f")
 	)
 	(bus_entry
-		(at 187.96 82.55)
-		(size -2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1a561e99-9c6d-48fc-a1fd-a777343e1186")
-	)
-	(bus_entry
 		(at 68.58 97.79)
 		(size -1.27 -1.27)
 		(stroke
@@ -40996,15 +40987,6 @@
 			(type default)
 		)
 		(uuid "22be1581-c3d9-417a-b8a2-31dc23e4a93c")
-	)
-	(bus_entry
-		(at 187.96 77.47)
-		(size -2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2751c4c2-05bf-47b2-953e-760db458f59c")
 	)
 	(bus_entry
 		(at 67.31 119.38)
@@ -41115,15 +41097,6 @@
 		(uuid "93aac057-451f-404c-827c-3ca216c30b09")
 	)
 	(bus_entry
-		(at 187.96 80.01)
-		(size -2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "97de5995-171e-46b0-bd9c-18555d7b71ae")
-	)
-	(bus_entry
 		(at 161.29 113.03)
 		(size -2.54 -2.54)
 		(stroke
@@ -41149,15 +41122,6 @@
 			(type default)
 		)
 		(uuid "c99578a3-86ca-4f03-87f3-83299cb31263")
-	)
-	(bus_entry
-		(at 187.96 85.09)
-		(size -2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc4624b3-91f5-4874-aa71-ebb1cd1a3f8c")
 	)
 	(bus_entry
 		(at 67.31 124.46)
@@ -41197,16 +41161,6 @@
 			(type default)
 		)
 		(uuid "03ef7a6c-5354-4f8d-8364-ecfd69348734")
-	)
-	(wire
-		(pts
-			(xy 193.04 133.35) (xy 205.74 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "08955378-55d9-41e5-9aa3-bca0636dae10")
 	)
 	(wire
 		(pts
@@ -41280,16 +41234,6 @@
 	)
 	(bus
 		(pts
-			(xy 184.15 72.39) (xy 185.42 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2a1e963c-ff03-4505-a46d-7629955ef854")
-	)
-	(bus
-		(pts
 			(xy 290.83 118.11) (xy 292.1 119.38)
 		)
 		(stroke
@@ -41317,16 +41261,6 @@
 			(type default)
 		)
 		(uuid "315174ca-3068-443f-a90a-daff2b1c0f51")
-	)
-	(wire
-		(pts
-			(xy 193.04 120.65) (xy 205.74 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "32441924-908d-41b8-89fa-7b7cc1509364")
 	)
 	(wire
 		(pts
@@ -41400,16 +41334,6 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 82.55) (xy 205.74 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "44f591f5-c944-45c7-9632-d968bfed2305")
-	)
-	(wire
-		(pts
 			(xy 193.04 105.41) (xy 205.74 105.41)
 		)
 		(stroke
@@ -41427,16 +41351,6 @@
 			(type default)
 		)
 		(uuid "461fe798-e0a4-412f-aa84-d835c635eab0")
-	)
-	(wire
-		(pts
-			(xy 187.96 77.47) (xy 205.74 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "492a5c94-6055-45ae-aa8a-bf8cb40bbecc")
 	)
 	(wire
 		(pts
@@ -41467,16 +41381,6 @@
 			(type default)
 		)
 		(uuid "5087f20e-b793-408a-bd42-63ea0093e65d")
-	)
-	(bus
-		(pts
-			(xy 185.42 74.93) (xy 185.42 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "510e80bd-45a3-4e32-8779-42d507867a64")
 	)
 	(wire
 		(pts
@@ -41517,16 +41421,6 @@
 			(type default)
 		)
 		(uuid "60b0ebf5-63b9-436f-976a-8ab4c91ff8f6")
-	)
-	(wire
-		(pts
-			(xy 187.96 80.01) (xy 205.74 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "614b3027-9aaa-4fb7-9ebd-b418f97cabe6")
 	)
 	(wire
 		(pts
@@ -41598,16 +41492,6 @@
 		)
 		(uuid "7041e852-9cfe-4107-9339-27fe847be4ba")
 	)
-	(bus
-		(pts
-			(xy 181.61 77.47) (xy 184.15 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7143c6ec-6bfb-441f-9a8f-e5f249489ba5")
-	)
 	(wire
 		(pts
 			(xy 124.46 226.06) (xy 124.46 229.87)
@@ -41627,16 +41511,6 @@
 			(type default)
 		)
 		(uuid "7a259f61-1b29-4a9d-b538-1e0cccfac2af")
-	)
-	(bus
-		(pts
-			(xy 185.42 78.74) (xy 185.42 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ce33783-4b60-4e07-9180-b4c854f8cf71")
 	)
 	(bus
 		(pts
@@ -41928,26 +41802,6 @@
 		)
 		(uuid "b8cf9a5d-2dce-465f-9f34-09cdcf5611d0")
 	)
-	(bus
-		(pts
-			(xy 185.42 80.01) (xy 185.42 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b92f09d9-1507-4f4d-bcdf-f5b29982c04d")
-	)
-	(wire
-		(pts
-			(xy 187.96 85.09) (xy 205.74 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b95e865f-5e30-4d7d-8d88-b50590d896ad")
-	)
 	(wire
 		(pts
 			(xy 292.1 110.49) (xy 318.77 110.49)
@@ -41957,16 +41811,6 @@
 			(type default)
 		)
 		(uuid "bc1d797d-849b-4163-974e-edf2ecc69815")
-	)
-	(wire
-		(pts
-			(xy 193.04 102.87) (xy 205.74 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc932a5b-e513-40fa-a572-f191373e09ac")
 	)
 	(bus
 		(pts
@@ -41988,16 +41832,6 @@
 		)
 		(uuid "bdb08e93-b79c-43ab-9721-34bfe1f7fabd")
 	)
-	(bus
-		(pts
-			(xy 184.15 77.47) (xy 185.42 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be4111f4-608e-477d-8c47-28cebd67a479")
-	)
 	(wire
 		(pts
 			(xy 227.33 233.68) (xy 227.33 236.22)
@@ -42007,16 +41841,6 @@
 			(type default)
 		)
 		(uuid "be4586e9-516b-437b-96ae-f48281df59af")
-	)
-	(wire
-		(pts
-			(xy 193.04 123.19) (xy 205.74 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bf2d7f8c-f51d-472e-abf9-5e1479fe4218")
 	)
 	(wire
 		(pts
@@ -42037,16 +41861,6 @@
 			(type default)
 		)
 		(uuid "c1bf759f-f15a-4a0c-bb00-a824a53cd4ce")
-	)
-	(bus
-		(pts
-			(xy 185.42 73.66) (xy 185.42 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c63f0ce6-4e25-4f8d-b1cf-36b5cb77e836")
 	)
 	(wire
 		(pts
@@ -42170,16 +41984,6 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 125.73) (xy 205.74 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "da09b495-2886-4be9-87f7-392f1b00d0b2")
-	)
-	(wire
-		(pts
 			(xy 124.46 248.92) (xy 124.46 250.19)
 		)
 		(stroke
@@ -42287,16 +42091,6 @@
 			(type default)
 		)
 		(uuid "ed3c51fb-55fa-47f2-a7cc-b3ed5a07ab85")
-	)
-	(bus
-		(pts
-			(xy 181.61 72.39) (xy 184.15 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ef153f2e-7d99-4fa1-8e18-2329d078adad")
 	)
 	(wire
 		(pts
@@ -42438,16 +42232,6 @@
 		)
 		(uuid "3626a597-88e4-4555-a432-c3f0905ce79f")
 	)
-	(label "HDMI_OUT_I2C.SDA"
-		(at 187.96 82.55 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4a0f829d-525d-4fb3-8e18-60fc77cca1d8")
-	)
 	(label "USR_LED1"
 		(at 68.58 245.11 0)
 		(effects
@@ -42528,16 +42312,6 @@
 		)
 		(uuid "887d3399-2411-4677-ac68-a608e9bb9d9f")
 	)
-	(label "HDMI_IN_I2C.SCL"
-		(at 187.96 80.01 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8990ff67-747a-4536-af31-90d7df506abe")
-	)
 	(label "HDMI_CTL.SDA"
 		(at 161.29 113.03 0)
 		(effects
@@ -42547,16 +42321,6 @@
 			(justify left bottom)
 		)
 		(uuid "8ed13303-2d49-4489-86ab-40ab05a2105a")
-	)
-	(label "HDMI_IN_I2C.SDA"
-		(at 187.96 77.47 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9ce41e7f-3a70-40cc-bf91-2f7d9d62669a")
 	)
 	(label "USR_LED3"
 		(at 68.58 82.55 0)
@@ -42577,16 +42341,6 @@
 			(justify left bottom)
 		)
 		(uuid "c447efc3-7694-4163-9a2f-8810eea4972c")
-	)
-	(label "HDMI_OUT_I2C.SCL"
-		(at 187.96 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c8a61213-f797-468a-86e4-10dfeada1cd6")
 	)
 	(label "USR_LED1"
 		(at 68.58 87.63 0)
@@ -42678,29 +42432,6 @@
 		)
 		(uuid "fe469bf1-5ffb-4c80-af0e-a75bee11fac8")
 	)
-	(global_label "HDMI_IN_HPD"
-		(shape output)
-		(at 193.04 125.73 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "06f4f1c4-7c99-4cf3-9aad-b5fe6ab6d2cf")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 178.3113 125.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "HOT_SWAP_RED"
 		(shape input)
 		(at 292.1 80.01 180)
@@ -42714,29 +42445,6 @@
 		(uuid "1d0c6bd4-1d56-494c-b239-2eeb94160bf8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 275.5034 79.9306 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "HDMI_OUT_HPD"
-		(shape input)
-		(at 193.04 120.65 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "26a00cf9-e3be-4353-af4f-68742bf602ce")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 176.618 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -42783,29 +42491,6 @@
 		(uuid "3dc3b7ca-9201-47e9-9e01-887d34df175b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 178.6744 128.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "SD_SEL"
-		(shape input)
-		(at 193.04 133.35 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "463fc0d4-064d-4950-aa34-6f16c3eefc07")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 183.2211 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -42885,29 +42570,6 @@
 			)
 		)
 	)
-	(global_label "HDMI_OE"
-		(shape output)
-		(at 193.04 123.19 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "83a56fb9-9e19-48d6-bd61-94b7797d388a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 182.6052 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "FAN_PWM"
 		(shape input)
 		(at 292.1 113.03 180)
@@ -42921,29 +42583,6 @@
 		(uuid "9968ac12-5399-4124-b230-a7d700fe026d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 281.1277 112.9506 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "HDMI_IN_CD"
-		(shape input)
-		(at 193.04 102.87 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9ad0fc48-f27b-49ec-a2fe-e7b899d096f5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 179.6418 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -43250,28 +42889,6 @@
 			(justify right)
 		)
 		(uuid "68ac3a99-0b97-44cb-bd62-570fafad862d")
-	)
-	(hierarchical_label "HDMI_OUT_I2C{I^{2}C}"
-		(shape bidirectional)
-		(at 181.61 77.47 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "77d11e66-f62b-4211-9af5-398f6e248449")
-	)
-	(hierarchical_label "HDMI_IN_I2C{I^{2}C}"
-		(shape bidirectional)
-		(at 181.61 72.39 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8fd18754-4c50-4d74-a7c3-3baf25491ebd")
 	)
 	(hierarchical_label "FPGA_I3C{I^{2}C}"
 		(shape bidirectional)
@@ -53495,6 +53112,15 @@
 			)
 		)
 	)
+	(no_connect (at 205.74 77.47) (uuid "1e3fd55c-d58e-5f26-b412-d3cdcd834f4d"))
+	(no_connect (at 205.74 80.01) (uuid "b053c76f-b1fa-51ff-b49b-4a06ab1a6165"))
+	(no_connect (at 205.74 82.55) (uuid "750d2e1a-5c4f-5483-b474-d209dcd79586"))
+	(no_connect (at 205.74 85.09) (uuid "cd38a179-0035-56cc-88dd-eabe120d4fa5"))
+	(no_connect (at 205.74 102.87) (uuid "390b2518-5bac-5e51-96b4-b627dc88dce7"))
+	(no_connect (at 205.74 120.65) (uuid "8485524b-515e-5a59-b44f-a11c00a4278b"))
+	(no_connect (at 205.74 123.19) (uuid "8dd34765-ab0f-5d6b-8723-16bfc6cfd82f"))
+	(no_connect (at 205.74 125.73) (uuid "cd6d0abd-86c4-5255-bdf2-a46a25c10cb3"))
+	(no_connect (at 205.74 133.35) (uuid "5155aebb-1ccb-503e-8f18-49b83d1ff014"))
 	(global_label "LSPD_SCL" (shape bidirectional) (at 318.77 120.65 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b699a560-7e65-53e8-b054-f4738678a17f")
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 318.77 120.65 0) (effects (font (size 1.27 1.27))) (hide yes)))
 	(global_label "LSPD_SDA" (shape bidirectional) (at 318.77 118.11 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "313947b8-bf61-5b5e-afe7-efcd77a9e5b0")

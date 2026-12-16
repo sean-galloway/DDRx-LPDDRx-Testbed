@@ -26,6 +26,12 @@
 
 : Blocks dropped
 
+The HDMI control bus (HDMI_CTL) stays: it is also the I2C bus of the SI5319
+clock multiplier (U39), which is kept. Its pull-ups were on the HDMI sheet and
+move beside U39 (R276, R277). The SI5319's input from the FPGA and its output
+to the GTY 226 reference clock keep their HDMI_ names. The freed GTY 226
+lanes and the second reference clock (M6/M7) are left unconnected.
+
 Dropping these leaves bank 67 holding only the 100 MHz clock input, so it can
 move to VDDQ and become memory reserve if TASK-009 needs it.
 
