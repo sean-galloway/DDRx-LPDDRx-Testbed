@@ -349,6 +349,9 @@ fetched TE's drawings).
   Antmicro's outline (165 x 98.25 mm, from the PCB's Edge.Cuts) if needed
   (spec chapter 7, choice 12). Layout uses that room only where the four
   sockets, the per-socket supplies and the interlock need it.
+- 2026-12-16: the Micro Architect clarified the limit as board area, and
+  widened it: the area may grow 10-30% (16,211 mm2 today; 17,833 to
+  21,075 mm2). Aim for the low end; the full 30% is the ceiling.
 
 ### 2026-12-16: the interlock
 
