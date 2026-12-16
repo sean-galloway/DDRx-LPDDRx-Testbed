@@ -49,16 +49,16 @@ PARTS = (
 )
 
 
-def placed(ref: str, lib_id: str, libsym: str, X: float, Y: float) -> str:
+def placed(ref: str, lib_id: str, libsym: str, X: float, Y: float, path: str = PATH, ns: str = "SPD") -> str:
     props = re.findall(r'\(property "(Value|Footprint|Datasheet|MPN|Manufacturer)" "([^"]*)"', libsym)
     ptxt = "".join(f'\n    (property "{k}" "{v}" (at {X:g} {Y - 3.81 - 2.54 * i:g} 0) {_eff()}'
                    f'{"" if k == "Value" else " (hide yes)"})' for i, (k, v) in enumerate(props))
-    pins = "".join(f'\n    (pin "{n}" (uuid "{U("SPD", ref, "pin", n)}"))'
-                   for n, *_ in lib_pins(libsym)[1])
+    pins = "".join(f'\n    (pin "{n}" (uuid "{U(ns, ref, "pin", n)}"))'
+                   for n in dict.fromkeys(p[0] for u in sorted(lib_pins(libsym)) for p in lib_pins(libsym)[u]))
     return (f'  (symbol (lib_id "{lib_id}") (at {X:g} {Y:g} 0) (unit 1) (exclude_from_sim no) (in_bom yes)'
-            f' (on_board yes) (dnp no) (uuid "{U("SPD", ref)}")'
-            f'\n    (property "Reference" "{ref}" (at {X:g} {Y - 1.27:g} 0) {_eff()}){ptxt}{pins}'
-            f'\n    (instances (project "{PROJECT}" (path "{PATH}" (reference "{ref}") (unit 1)))))')
+            f' (on_board yes) (dnp no) (uuid "{U(ns, ref)}")'
+            f'\n    (property "Reference" "{ref}" (at {X:g} {Y + 2.54:g} 0) {_eff()}){ptxt}{pins}'
+            f'\n    (instances (project "{PROJECT}" (path "{path}" (reference "{ref}") (unit 1)))))')
 
 
 def sheet() -> str:

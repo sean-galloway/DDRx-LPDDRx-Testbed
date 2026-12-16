@@ -239,3 +239,31 @@ fetched TE's drawings).
   with EN low ("REFOUT is independent of the EN pin state", SLUS812E
   6.3.3 and 6.3.5), and switches off and discharges when REFIN falls below
   0.375 V, so an unselected socket gets no VREF either. VIN from +3V3.
+
+**2026-12-15, DIMM VDD regulator sheet.**
+
+- Coilcraft SLC1175 data sheet fetched by the Micro Architect (Document
+  838-1/838-2, rev 03/12/26). SLC1175-301ME: 300 nH, Isat 27 A at 10 % drop,
+  Irms 58 A at 20 C rise. Footprint `Coilcraft_SLC1175` from the recommended
+  land pattern (2.60 x 3.35 mm pads, 7.95 mm centres); the drawing is not to
+  scale and its numbers are outlined glyphs, so `check_ic_footprints.py`
+  prints it NOT CHECKED. **Step 4 review: re-read it against Document 838-2.**
+- Compensation resolved: the data sheet's voltage-loop target (equation 30)
+  scales with 1/VOUT_SCALE_LOOP; with our output bank (T520B ESR 40 mohm
+  against TI's 6 mohm, 0805 ceramics derated at 1.8 V) it comes to about 8
+  at scale 0.25. TI's bench halved its own computed gain for margin, so
+  setting 9 (current loop 3, voltage loop 4; TI's 17.8k/26.1k) is used.
+  Loop gain does not depend on VOUT within the range, so one setting covers
+  1.2-1.8 V; raise it over PMBus (COMPENSATION_CONFIG) on the bench if the
+  transient response needs it.
+- `gen_vdd_sheet.py` writes `generated/dimm-vdd.kicad_sch` (page 23, under
+  Supply; U51, L11, C339-C357, R267-R275, a PWR_FLAG on AVIN): PVIN from
+  VDC, EN/UVLO on the sequencer's EN3, PMBus on PWR.SCL/SDA (0x14), output
+  `VDD_DIMM` sensed at the regulator (sense moves to the switch common point
+  in layout), `VDD_DIMM_PG` and `VDD_DIMM_ALERT_n` pulled up to +3V3 for the
+  interlock. New strap resistors `R_7k15/4k64/17k8/26k1_0402` in
+  `dramtester_ic`, cloned from Antmicro's R_10k_0402 with Bourns
+  CR0402-FX part numbers by Antmicro's own code scheme.
+- `check_netlist.py`: VDD sheet 0 errors (all pins; PWR.SCL/SDA reach U19,
+  EN3 and VDC reach U20); negative control caught. ERC: +28 footprint-link
+  warnings (Antmicro library parts, baseline class); no new error.

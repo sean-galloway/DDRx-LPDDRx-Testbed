@@ -102,6 +102,42 @@ def check(nets: dict, rows: list[dict], pin_map: list[dict], sa: dict = SPD_SA) 
     return errs, open_
 
 
+# The VDD sheet's external nets: the name the sheet uses -> a node already on that net in
+# Antmicro's design (U19/U20 are the MPM54304s; U20's SCL is behind a DIP switch, so the bus is read at U19).
+VDD_EXTERNAL = {"PWR.SCL": ("U19", "4"), "PWR.SDA": ("U19", "3"), "EN3": ("U20", "19"), "VDC": ("U20", "28")}
+
+
+def check_vdd(nets: dict, parts: list) -> list[str]:
+    """Every pin of the VDD sheet's connection table: one net per name, distinct names on
+    distinct nets, no-connect pins alone, external names on Antmicro's existing net."""
+    where = {node: name for name, nodes in nets.items() for node in nodes}
+    errs, net_of = [], {}
+    for ref, _, _, conn in parts:
+        if ref.startswith("#"):       # PWR_FLAG and other virtual symbols are not in the netlist
+            continue
+        for pin, (kind, name) in conn.items():
+            net = where.get((ref, pin))
+            if kind == "nc":
+                if net is not None and len(nets[net]) > 1:
+                    errs.append(f"{ref}.{pin}: no-connect pin on {net}")
+                continue
+            if net is None:
+                errs.append(f"{ref}.{pin} ({name}): on no net")
+                continue
+            if net_of.setdefault(name, net) != net:
+                errs.append(f"{ref}.{pin} ({name}): on {net}, other {name} pins on {net_of[name]}")
+    for a, na in net_of.items():
+        for b, nb in net_of.items():
+            if a < b and na == nb:
+                errs.append(f"{a} and {b} share net {na}")
+    for name, node in VDD_EXTERNAL.items():
+        if name in net_of and node not in nets.get(net_of[name], set()):
+            errs.append(f"{name}: net {net_of[name]} does not reach {node[0]}.{node[1]}")
+    if net_of.get("GND") != "GND":
+        errs.append(f"GND pins on {net_of.get('GND')}")
+    return errs
+
+
 def main() -> int:
     nets = netlist()
     rows = list(csv.DictReader(open(HERE / "socket_nets.csv")))
@@ -120,7 +156,16 @@ def main() -> int:
     print(f"NEGATIVE-CONTROL (DDR3 DQ0/DQ1 balls swapped): {len(ctl) - len(errs)} new errors (must be 2)")
     ctl2, _ = check(nets, rows, pin_map, {**SPD_SA, "DDR4": 1})
     print(f"NEGATIVE-CONTROL (DDR4 strap expected SA=1): {len(ctl2) - len(errs)} new errors (must be 1)")
-    ok = not errs and len(ctl) - len(errs) == 2 and len(ctl2) - len(errs) == 1
+    import gen_vdd_sheet
+    parts = gen_vdd_sheet.parts()
+    verrs = check_vdd(nets, parts)
+    print(f"VDD sheet: {sum(len(p[3]) for p in parts)} pins of {len(parts)} parts checked; {len(verrs)} errors"
+          + "".join(f"\n  ERROR {e}" for e in verrs[:20]))
+    bad_parts = [(r, l, xy, {**c, "1": c["2"]} if r == "R269" else c) for r, l, xy, c in parts]   # VSEL bottom to GND twice
+    vctl = check_vdd(nets, bad_parts)
+    print(f"NEGATIVE-CONTROL (R269 expected GND-GND): {len(vctl) - len(verrs)} new errors (must be >= 1)")
+    ok = (not errs and len(ctl) - len(errs) == 2 and len(ctl2) - len(errs) == 1
+          and not verrs and len(vctl) > len(verrs))
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 

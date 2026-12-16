@@ -20,6 +20,7 @@ generated artefact, never hand-edited:
 | Legacy SPD bus sheet (PCA9517 for DDR4, pull-ups, FPGA bank 84 labels) | `gen_spd_sheet.py` after `gen_socket_sheets.py`, then `check_netlist.py` (SPD rails, straps, bus nodes; second negative control: a wrong strap must give 1 error) | `DramTester-KU5P/kicad/generated/legacy-spd.kicad_sch`, global labels in `fpga-hd-banks.kicad_sch` |
 | Power-IC footprints from TI land patterns (TPS546B24A RVF0040A, TPS51200 DRC0010J) | `gen_ic_footprints.py`, then `../../../.venv/bin/python check_ic_footprints.py` (copper and paste shapes from the drawing vectors, pad-number labels; negative control: side columns 0.1 mm apart must fail) | `DramTester-KU5P/kicad/lib/dramtester_ic.pretty/` |
 | Power-IC symbols from TI pin tables | `gen_ic_symbols.py`, then `check_ic_symbols.py` (every pin vs the data-sheet pin-table text and the footprint pads; negative control: two names swapped gives 2 errors) | `DramTester-KU5P/kicad/lib/dramtester_ic.kicad_sym` |
+| DIMM VDD regulator sheet (TPS546B24A) under Antmicro's Supply sheet | `gen_vdd_sheet.py`, then `check_netlist.py` (every pin of the connection table on one net per name, distinct names apart, PWR.SCL/SDA, EN3 and VDC reaching Antmicro's U19/U20 nets; negative control) | `DramTester-KU5P/kicad/generated/dimm-vdd.kicad_sch`, sheet symbol in `supply.kicad_sch` |
 
 ## Sources
 
@@ -58,6 +59,15 @@ again and the clean results mean nothing.
   C-1932000 and 4 Bezier arcs on C-1489841), fits one scale, and reports the
   worst hole error (0.006 mm DDR3, 0.001 mm DDR2). A footprint built with the
   DDR3 key split on the DDR2 drawing fails it at 2.5 mm, so the check is armed.
+
+## Vendor drawings a checker cannot read
+
+TI's land patterns are vector shapes on a fixed scale, so `check_ic_footprints.py`
+measures them. Coilcraft's SLC1175 drawing is neither: not to scale (about
+22 px/mm on one axis, 24 on the other) and its dimensions are outlined
+glyphs, not text. Such a footprint is read by eye, the checker prints it as
+NOT CHECKED, and the step 4 review re-reads it. Do not fake a check by
+re-asserting the transcribed numbers.
 
 ## The tail-length trap
 

@@ -76,7 +76,8 @@ SOCKS = (
 SPD_SA = {"DDR4": 0, "DDR3": 1, "DDR2": 2}
 SPD_RAIL = {"DDR4": "+2V5_AUX", "DDR3": "+3V3", "DDR2": "+3V3"}
 SPD_BUS = {"DDR4": "LSPD_2V5", "DDR3": "LSPD", "DDR2": "LSPD"}
-POWER_LIB = {"GND": "antmicropower:GND", "+3V3": "antmicropower:+3V3", "+2V5_AUX": "dramtester:+2V5_AUX"}
+POWER_LIB = {"GND": "antmicropower:GND", "+3V3": "antmicropower:+3V3", "+2V5_AUX": "dramtester:+2V5_AUX",
+             "VDC": "antmicropower:VDC"}
 
 
 def U(*parts: str) -> str:
@@ -95,8 +96,8 @@ def block(text: str, start: int) -> str:
 
 def dramtester_symbol(lib_id: str) -> str:
     """A dramtester library symbol as a lib_symbols entry, named by lib_id."""
-    text = (KICAD / "lib" / "dramtester.kicad_sym").read_text()
-    name = lib_id.split(":")[1]
+    nick, name = lib_id.split(":")
+    text = (KICAD / "lib" / f"{nick}.kicad_sym").read_text()
     body = block(text, text.index(f'(symbol "{name}"'))
     return body.replace(f'(symbol "{name}"', f'(symbol "{lib_id}"', 1)
 
@@ -112,7 +113,7 @@ def board_symbol(lib_id: str) -> str:
 
 
 def any_symbol(lib_id: str) -> str:
-    return dramtester_symbol(lib_id) if lib_id.startswith("dramtester:") else board_symbol(lib_id)
+    return dramtester_symbol(lib_id) if lib_id.split(":")[0] in ("dramtester", "dramtester_ic") else board_symbol(lib_id)
 
 
 def lib_symbol(s: Sock) -> str:

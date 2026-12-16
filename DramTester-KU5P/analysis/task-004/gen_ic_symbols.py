@@ -30,6 +30,7 @@ class Ic:
     right: tuple[tuple[str, str, str], ...]
     manufacturer: str = "Texas Instruments"
     ref: str = "U"
+    width: float = 30.48
 
 
 def _stack(name: str, nums, etype: str) -> list[tuple[str, str, str]]:
@@ -65,7 +66,7 @@ TPS51200 = Ic(
 SLC1175_301 = Ic(
     "SLC1175-301ME", "dramtester_ic:Coilcraft_SLC1175", "https://www.coilcraft.com/en-us/products/power/shielded-inductors/ferrite-drum/slc/slc1175/",
     "SLC1175-301MEC", "300 nH 0.24 mOhm shielded power inductor, Isat 27 A (10 % drop), Irms 58 A (20 C rise) (Document 838-1)",
-    left=(("1", "1", "passive"),), right=(("2", "2", "passive"),), manufacturer="Coilcraft", ref="L")
+    left=(("1", "1", "passive"),), right=(("2", "2", "passive"),), manufacturer="Coilcraft", ref="L", width=7.62)
 
 ICS = (TPS546B24A, TPS51200, SLC1175_301)
 
@@ -96,7 +97,7 @@ def layout(col: tuple) -> list[tuple[str, str, str, float]]:
 
 def symbol(ic: Ic) -> str:
     left, right = layout(ic.left), layout(ic.right)
-    w = 30.48
+    w = ic.width
     top, bottom = G, min(p[3] for p in left + right) - G
     eff = "(effects (font (size 1.27 1.27)) hide)"
     out = [f'  (symbol "{ic.name}" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)',
@@ -116,9 +117,29 @@ def symbol(ic: Ic) -> str:
     return "\n".join(out)
 
 
+# 1 % 0402 resistors not in Antmicro's library: their R_10k_0402 symbol (Apache-2.0) with the value
+# and the Bourns CR0402-FX part number changed. Part-number code = 3 significant digits + multiplier,
+# as Antmicro's own entries use it (4k99 = 4991, 12k1 = 1212, 60k4 = 6042).
+RESISTORS = {"7k15": ("7.15 kohm", "7151"), "4k64": ("4.64 kohm", "4641"),
+             "17k8": ("17.8 kohm", "1782"), "26k1": ("26.1 kohm", "2612")}
+
+
+def resistor(name: str, text: str, code: str) -> str:
+    import re
+    from gen_socket_sheets import board_symbol
+    b = board_symbol("antmicroResistors0402:R_10k_0402")
+    new = f"R_{name}_0402"
+    b = b.replace('(symbol "antmicroResistors0402:R_10k_0402"', f'(symbol "{new}"', 1)
+    b = b.replace("R_10k_0402_", f"{new}_").replace('"R_10k_0402"', f'"{new}"')
+    b = b.replace("10 kohm", text).replace("CR0402-FX-1002GLF", f"CR0402-FX-{code}GLF")
+    b = re.sub(r'\(property "Val" "10k"', f'(property "Val" "{name}"', b)
+    return "  " + b
+
+
 def main() -> None:
     lib = ['(kicad_symbol_lib (version 20231120) (generator "gen_ic_symbols.py")']
     lib += [symbol(ic) for ic in ICS]
+    lib += [resistor(n, txt, code) for n, (txt, code) in RESISTORS.items()]
     OUT.write_text("\n".join(lib + [")"]) + "\n")
     for ic in ICS:
         print(f"{ic.name}: {sum(1 for p in ic.left + ic.right if p[0])} pins")
