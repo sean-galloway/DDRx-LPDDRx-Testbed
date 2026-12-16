@@ -1475,4 +1475,19 @@
         (number "237" (effects (font (size 1.27 1.27)))))
     )
   )
+  (symbol "+2V5_AUX" (power) (pin_names (offset 0) hide) (in_bom yes) (on_board yes)
+    (property "Reference" "#PWR" (at 0 -3.81 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+2V5_AUX" (at 0 3.556 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Description" "Power symbol: 2.5 V auxiliary rail, always on (MPM54304 U20 output 4): DDR4 VPP and DDR4 VDDSPD" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (symbol "+2V5_AUX_0_1"
+      (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+      (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))
+      (polyline (pts (xy 0 2.54) (xy 0.762 1.27)) (stroke (width 0) (type default)) (fill (type none))))
+    (symbol "+2V5_AUX_1_1"
+      (pin power_in line (at 0 0 90) (length 0) hide
+        (name "+2V5_AUX" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27))))))
+  )
 )

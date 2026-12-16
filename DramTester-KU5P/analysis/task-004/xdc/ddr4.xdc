@@ -153,3 +153,9 @@ set_property -dict {PACKAGE_PIN B26 IOSTANDARD POD12_DCI} [get_ports {mem_dq[60]
 
 set_property INTERNAL_VREF 0.84 [get_iobanks {64 65 66}]
 set_property DCI_CASCADE {64 66} [get_iobanks 65]
+
+# legacy SPD bus and EVENT_n, bank 84 (3.3 V)
+set_property -dict {PACKAGE_PIN Y16 IOSTANDARD LVCMOS33} [get_ports {lspd_scl}]
+set_property -dict {PACKAGE_PIN W16 IOSTANDARD LVCMOS33} [get_ports {lspd_sda}]
+set_property -dict {PACKAGE_PIN Y13 IOSTANDARD LVCMOS33} [get_ports {ddr4_event_n}]
+set_property -dict {PACKAGE_PIN AA13 IOSTANDARD LVCMOS33} [get_ports {ddr3_event_n}]

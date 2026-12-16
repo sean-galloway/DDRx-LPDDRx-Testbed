@@ -61,6 +61,24 @@ def kind(sig: str) -> str:
     return "ca"
 
 
+# Legacy SPD bus and module thermal events, bank 84 at 3.3 V (gen_spd_sheet.py):
+# in every generation's XDC, since software reads every socket's SPD first.
+SPD_PORTS = {"LSPD_SCL": ("lspd_scl", "INOUT"), "LSPD_SDA": ("lspd_sda", "INOUT"),
+             "DDR4_EVENT_n": ("ddr4_event_n", "IN"), "DDR3_EVENT_n": ("ddr3_event_n", "IN")}
+
+
+def spd_lines() -> tuple[list[str], list[str]]:
+    """(XDC lines, io_drc create_port lines) for the SPD bus balls."""
+    from gen_spd_sheet import FPGA_BALLS
+    xdc = ["", "# legacy SPD bus and EVENT_n, bank 84 (3.3 V)"]
+    ports = []
+    for ball, net in FPGA_BALLS.items():
+        name, d = SPD_PORTS[net]
+        xdc.append(f"set_property -dict {{PACKAGE_PIN {ball} IOSTANDARD LVCMOS33}} [get_ports {{{name}}}]")
+        ports.append(f"create_port -direction {d} {{{name}}} -quiet")
+    return xdc, ports
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     rows = list(csv.DictReader(open(HERE / "pin_map.csv")))
@@ -81,7 +99,7 @@ def main() -> None:
             lines.append(f"set_property -dict {{PACKAGE_PIN {r['ball']} IOSTANDARD {std}}} "
                          f"[get_ports {{{p}}}]")
         lines += ["", f"set_property INTERNAL_VREF {vref} [get_iobanks {{64 65 66}}]",
-                  "set_property DCI_CASCADE {64 66} [get_iobanks 65]"]
+                  "set_property DCI_CASCADE {64 66} [get_iobanks 65]"] + spd_lines()[0]
         (OUT / f"{gen.lower()}.xdc").write_text("\n".join(lines) + "\n")
         tcl.append(f"create_project -in_memory -part {PART} -force")
         tcl.append("set_property design_mode PinPlanning [current_fileset]")
@@ -101,6 +119,7 @@ def main() -> None:
             if p == "mem_alert_n":
                 d = "IN"
             tcl.append(f"create_port -direction {d} {{{p}}} -quiet")
+        tcl += spd_lines()[1]
         if gen == "DDR4":
             start = max(i for i, l in enumerate(tcl) if l.startswith("open_io_design")) + 1
             tcl_ports_ddr4 = tcl[start:]

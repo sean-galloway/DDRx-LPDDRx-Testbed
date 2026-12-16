@@ -137,9 +137,36 @@ def symbol(gen: str) -> str:
     return "\n".join(out + ["  )"])
 
 
+# Board rails the Antmicro power library has no symbol for: name -> description
+POWER = {"+2V5_AUX": "2.5 V auxiliary rail, always on (MPM54304 U20 output 4): DDR4 VPP and DDR4 VDDSPD"}
+
+
+def power_symbol(name: str, desc: str) -> str:
+    """A global power-net symbol drawn like Antmicro's +3V3 (arrow up, pin at the origin)."""
+    eff = "(effects (font (size 1.27 1.27)) hide)"
+    line = "(stroke (width 0) (type default)) (fill (type none))"
+    return "\n".join([
+        f'  (symbol "{name}" (power) (pin_names (offset 0) hide) (in_bom yes) (on_board yes)',
+        f'    (property "Reference" "#PWR" (at 0 -3.81 0) {eff})',
+        f'    (property "Value" "{name}" (at 0 3.556 0) (effects (font (size 1.27 1.27))))',
+        f'    (property "Footprint" "" (at 0 0 0) {eff})',
+        f'    (property "Datasheet" "" (at 0 0 0) {eff})',
+        f'    (property "Description" "Power symbol: {desc}" (at 0 0 0) {eff})',
+        f'    (symbol "{name}_0_1"',
+        f'      (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) {line})',
+        f'      (polyline (pts (xy 0 0) (xy 0 2.54)) {line})',
+        f'      (polyline (pts (xy 0 2.54) (xy 0.762 1.27)) {line}))',
+        f'    (symbol "{name}_1_1"',
+        f'      (pin power_in line (at 0 0 90) (length 0) hide',
+        f'        (name "{name}" (effects (font (size 1.27 1.27))))',
+        '        (number "1" (effects (font (size 1.27 1.27))))))',
+        '  )'])
+
+
 def main() -> None:
     lib = ['(kicad_symbol_lib (version 20231120) (generator "gen_dimm_symbols.py")']
     lib += [symbol(g) for g in FOOTPRINT]
+    lib += [power_symbol(n, d) for n, d in POWER.items()]
     OUT.write_text("\n".join(lib + [")"]) + "\n")
     for g in FOOTPRINT:
         u = split_units(socket_pins(g))

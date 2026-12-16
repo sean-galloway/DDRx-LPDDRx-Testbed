@@ -168,3 +168,33 @@ fetched TE's drawings).
   telemetry, margining). The PMBus setting replaces the MCP4726 trim.
   Symbol and footprint wait on the full TI data sheet: ti.com serves
   automated downloads a 10-page preview without the mechanical section.
+
+**2026-12-15, SPD bus wired; spec chapter 4 updated.**
+
+- Spec chapter 4 now carries the rulings: per-socket VDD (and DDR4 VPP)
+  switches with non-overlapping fixed windows (DDR5 VCCO 1.06-1.13 V added
+  so the DDR4 window does not overlap it), TPS546B24A for VDD, TPS51200 for
+  VTT/VREF, and a 2.5 V always-on auxiliary rail from MPM54304 U20 output 4
+  (today 1.2 V for the Ethernet PHY only, freed by its removal) for DDR4 VPP
+  and DDR4 VDDSPD.
+- Finding: DDR4 VDDSPD is 2.5 V nominal (Antmicro's DDR4 tester ties it to
+  VPP and runs its SPD bus at 2.5 V through a translator); the spec's single
+  3.3 V VDDSPD was wrong for DDR4. The DDR5 segment (1.8 V, hub at 0x50
+  with HSA low) cannot be shared with the legacy SPDs.
+- Legacy SPD segment: bank 84 balls Y16 (SCL), W16 (SDA), 3.3 V, 4.7k
+  pull-ups; DDR3/DDR2 SPDs on it directly, DDR4 behind PCA9517 U50 (A side
+  2.5 V, EN tied to VCC(A)); EVENT_n: DDR4 on Y13 (10k to 2.5 V), DDR3 on
+  AA13 (10k to 3.3 V). Straps DDR4 SA=0, DDR3 SA=1, DDR2 SA=2, tied
+  directly. `gen_spd_sheet.py` writes `generated/legacy-spd.kicad_sch`
+  (U50, R261-R266, C337-C338); `+2V5_AUX` power symbol added to the
+  `dramtester` library.
+- `check_netlist.py`: 0 errors; SPD pins now checked (rails, straps, bus
+  nodes, buffer B side on the balls); negative controls 2/2 (swapped DQ)
+  and 1/1 (wrong strap). OPEN: VDD, VDDQ, VPP, VTT, VREFCA/DQ, and DDR4
+  12V, Presence, SAVE_n.
+- XDCs gain `lspd_scl/sda`, `ddr4_event_n`, `ddr3_event_n` (LVCMOS33);
+  Vivado I/O DRC 0 violations on all four (153/149/149/149 ports),
+  negative control 4.
+- ERC: +9 footprint-link warnings (the new Antmicro-library parts, same
+  class as the baseline), 1 power_pin_not_driven on +2V5_AUX until U20
+  output 4 is reworked, open sheet pins down to the module supplies.

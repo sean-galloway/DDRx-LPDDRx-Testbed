@@ -17,6 +17,7 @@ generated artefact, never hand-edited:
 | DDR3/DDR2 socket footprints from TE drawings | `gen_dimm_footprints.py`, then `../../../.venv/bin/python check_dimm_footprints.py` | `DramTester-KU5P/kicad/lib/dramtester.pretty/` |
 | DDR3/DDR2 socket symbols from `socket_nets.csv` | `gen_dimm_symbols.py`, then `check_dimm_symbols.py` (pins vs CSV and footprint pads) | `DramTester-KU5P/kicad/lib/dramtester.kicad_sym` |
 | DDR4/DDR3/DDR2 socket sheets inside the DDR5 sheet, A17/C2 on the CTRL bus | `gen_socket_sheets.py`, then `check_netlist.py` (kicad-cli netlist vs `pin_map.csv`/`socket_nets.csv`) | `DramTester-KU5P/kicad/generated/*-socket.kicad_sch`, sheet symbols in `ddr5-rdimm.kicad_sch`, labels in `fpga-hp-banks.kicad_sch` |
+| Legacy SPD bus sheet (PCA9517 for DDR4, pull-ups, FPGA bank 84 labels) | `gen_spd_sheet.py` after `gen_socket_sheets.py`, then `check_netlist.py` (SPD rails, straps, bus nodes; second negative control: a wrong strap must give 1 error) | `DramTester-KU5P/kicad/generated/legacy-spd.kicad_sch`, global labels in `fpga-hd-banks.kicad_sch` |
 
 ## Sources
 
@@ -75,5 +76,17 @@ separate net, which is why `gen_socket_sheets.py` refuses a board net
 missing from the `DDR5_RDIMM` alias and `check_netlist.py` checks every pin
 against the net that holds its FPGA ball, rather than trusting the label
 text (negative control: two swapped DQ balls must give exactly 2 errors).
-Pins with no FPGA ball (supplies, SPD, EVENT_n) leave the socket sheet as
-sheet pins; the check lists them as OPEN until they are wired.
+SPD pins cross sheets on global labels (`LSPD_SCL`, `LSPD_2V5_SDA`,
+`DDR4_EVENT_n`) and power symbols (VDDSPD and the SA straps), never sheet
+pins. Module supplies leave the socket sheet as sheet pins; the check lists
+them as OPEN until they are wired.
+
+## SPD voltages differ by generation
+
+DDR4's VDDSPD is 2.5 V nominal (Antmicro's DDR4 tester feeds it from VPP);
+DDR3 needs 3.0-3.6 V. One 3.3 V segment for all three, as the first spec
+draft had it, would have put 3.3 V on DDR4 SPDs. The DDR5 SPD hub cannot
+share the legacy segment either: with HSA low it answers at 0x50, the same
+address as a legacy SPD at SA = 0, and its bus runs at 1.8 V. Check a
+supply's nominal in the module standard or a built design before sharing
+it across generations.

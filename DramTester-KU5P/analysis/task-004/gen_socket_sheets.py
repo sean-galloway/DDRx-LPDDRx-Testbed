@@ -9,10 +9,14 @@ Every socket pin gets the board net socket_nets.csv names for it:
                          DDR5 socket and the FPGA ball)
     VSS                  GND power symbol
     NC, RFU, MP          no-connect flag
+    VDDSPD, SA0-SA2      power symbols: the socket's SPD rail (SPD_RAIL) and
+                         its address strap (SPD_SA; a 1 bit ties to VDDSPD)
+    SCL, SDA, EVENT_n    global labels, joined to the legacy SPD sheet
+                         (gen_spd_sheet.py) and the FPGA balls there
     anything else        hierarchical label = a sheet pin on the DDR5 sheet:
-                         module supplies, SPD, EVENT_n for now. Those pins
-                         are left open in the parent until the supply and
-                         SPD work lands; ERC lists them.
+                         module supplies for now. Those pins are left open
+                         in the parent until the supply work lands; ERC
+                         lists them.
 
 DDR4-only lines on free balls (A17, C2) are CTRL.MEM_* members: this script
 adds them to the DDR5_RDIMM alias in the .kicad_pro and puts a CTRL.MEM_*
@@ -67,6 +71,14 @@ SOCKS = (
 )
 
 
+# Legacy SPD bus (spec chapter 4): DDR3/DDR2 on the 3.3 V segment, DDR4 behind
+# a PCA9517 at its 2.5 V VDDSPD. SA = 6/7 avoided (DDR4 page-select 0x36/0x37).
+SPD_SA = {"DDR4": 0, "DDR3": 1, "DDR2": 2}
+SPD_RAIL = {"DDR4": "+2V5_AUX", "DDR3": "+3V3", "DDR2": "+3V3"}
+SPD_BUS = {"DDR4": "LSPD_2V5", "DDR3": "LSPD", "DDR2": "LSPD"}
+POWER_LIB = {"GND": "antmicropower:GND", "+3V3": "antmicropower:+3V3", "+2V5_AUX": "dramtester:+2V5_AUX"}
+
+
 def U(*parts: str) -> str:
     """Deterministic uuid, so regeneration gives no diff."""
     return str(uuid.uuid5(uuid.NAMESPACE_URL, "dramtester/sheets/" + "/".join(parts)))
@@ -81,21 +93,35 @@ def block(text: str, start: int) -> str:
     raise ValueError("unbalanced s-expression")
 
 
+def dramtester_symbol(lib_id: str) -> str:
+    """A dramtester library symbol as a lib_symbols entry, named by lib_id."""
+    text = (KICAD / "lib" / "dramtester.kicad_sym").read_text()
+    name = lib_id.split(":")[1]
+    body = block(text, text.index(f'(symbol "{name}"'))
+    return body.replace(f'(symbol "{name}"', f'(symbol "{lib_id}"', 1)
+
+
+def board_symbol(lib_id: str) -> str:
+    """A symbol embedded in one of Antmicro's board sheets (the first sheet that has it)."""
+    for f in sorted(KICAD.glob("*.kicad_sch")):
+        text = f.read_text()
+        i = text.find(f'(symbol "{lib_id}"')
+        if i >= 0:
+            return block(text, i)
+    raise SystemExit(f"{lib_id}: in no board sheet")
+
+
+def any_symbol(lib_id: str) -> str:
+    return dramtester_symbol(lib_id) if lib_id.startswith("dramtester:") else board_symbol(lib_id)
+
+
 def lib_symbol(s: Sock) -> str:
     """The lib_symbols entry, named by lib_id."""
     if s.lib_id.startswith("dramtester:"):
-        text = (KICAD / "lib" / "dramtester.kicad_sym").read_text()
-        name = s.lib_id.split(":")[1]
-        body = block(text, text.index(f'(symbol "{name}"'))
-        return body.replace(f'(symbol "{name}"', f'(symbol "{s.lib_id}"', 1)
+        return dramtester_symbol(s.lib_id)
     text = (REF / "DDR4.kicad_sch").read_text()
     body = block(text, text.index(f'(symbol "{s.lib_id}"'))
     return re.sub(r"\(id \d+\) ", "", body)
-
-
-def gnd_symbol() -> str:
-    text = PARENT.read_text()
-    return block(text, text.index('(symbol "antmicropower:GND"'))
 
 
 def lib_pins(libsym: str) -> dict[int, list[tuple[str, str, float, float, int]]]:
@@ -125,6 +151,20 @@ def socket_nets(gen: str) -> dict[str, str]:
             if r["socket"] == gen}
 
 
+def spd_pin(gen: str, net: str) -> tuple[str, str] | None:
+    """(kind, name) for an SPD-side socket pin: ("pwr", rail) or ("glabel", net); else None."""
+    if net == "VDDSPD":
+        return "pwr", SPD_RAIL[gen]
+    m = re.fullmatch(r"SA([0-2])", net)
+    if m:
+        return ("pwr", SPD_RAIL[gen]) if SPD_SA[gen] >> int(m.group(1)) & 1 else ("pwr", "GND")
+    if net in ("SCL", "SDA"):
+        return "glabel", f"{SPD_BUS[gen]}_{net}"
+    if net == "EVENT_n":
+        return "glabel", f"{gen}_EVENT_n"
+    return None
+
+
 def classify(net: str, members: set[str]) -> str:
     grp, _, mem = net.partition(".")
     if grp in BUS_GROUPS and mem:
@@ -145,6 +185,28 @@ def _eff(justify: str = "") -> str:
 
 LABEL_ROT = {0: (180, "right"), 180: (0, "left"), 90: (270, "right"), 270: (90, "left")}
 GND_ROT = {0: 270, 180: 90, 90: 180, 270: 0}   # GND symbol points away from the body
+UP_ROT = {k: (v + 180) % 360 for k, v in GND_ROT.items()}   # arrow-up rails (+3V3) likewise
+
+
+def power_sym(rail: str, x: float, y: float, rot: int, ref: str, uid: str, path: str) -> str:
+    """A power symbol whose pin sits on (x, y), pointing away from a pin of library angle rot."""
+    srot = (GND_ROT if rail == "GND" else UP_ROT)[rot]
+    return (f'  (symbol (lib_id "{POWER_LIB[rail]}") (at {x:g} {y:g} {srot}) (unit 1)'
+            f' (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "{U(uid)}")'
+            f'\n    (property "Reference" "{ref}" (at {x:g} {y:g} 0) {_eff()} (hide yes))'
+            f'\n    (property "Value" "{rail}" (at {x:g} {y:g} 0) {_eff()} (hide yes))'
+            f'\n    (property "Footprint" "" (at {x:g} {y:g} 0) {_eff()} (hide yes))'
+            f'\n    (property "Datasheet" "" (at {x:g} {y:g} 0) {_eff()} (hide yes))'
+            f'\n    (pin "1" (uuid "{U(uid, "pin")}"))'
+            f'\n    (instances (project "{PROJECT}" (path "{path}" (reference "{ref}") (unit 1)))))')
+
+
+def global_label(name: str, x: float, y: float, rot: int, uid: str) -> str:
+    """A global label whose connection point sits on a pin end of library angle rot."""
+    lrot, just = LABEL_ROT[rot]
+    return (f'  (global_label "{name}" (shape bidirectional) (at {x:g} {y:g} {lrot}) (fields_autoplaced yes)'
+            f' {_eff(just)} (uuid "{U(uid)}")'
+            f'\n    (property "Intersheetrefs" "${{INTERSHEET_REFS}}" (at {x:g} {y:g} 0) {_eff()} (hide yes)))')
 
 
 def sheet(s: Sock, members: set[str]) -> tuple[str, list[str]]:
@@ -154,7 +216,7 @@ def sheet(s: Sock, members: set[str]) -> tuple[str, list[str]]:
     nets = socket_nets(s.gen)
     sheet_uuid = U(s.gen, "sheet")
     path = f"/{ROOT_UUID}/{DDR5_SHEET_UUID}/{sheet_uuid}"
-    items, hier, buses_used, pwr = [], [], set(), 0
+    items, hier, buses_used, pwr, rails = [], [], set(), 0, set()
     x0 = 40.64
     for unit in sorted(units):
         pins = units[unit]
@@ -180,7 +242,16 @@ def sheet(s: Sock, members: set[str]) -> tuple[str, list[str]]:
                 raise SystemExit(f"{s.gen} pin {num} ({name}) has no row in socket_nets.csv")
             kind = classify(net, members)
             lrot, just = LABEL_ROT[rot]
-            if kind == "bus":
+            spd = spd_pin(s.gen, net)
+            if spd and spd[0] == "glabel":
+                items.append(global_label(spd[1], x, y, rot, f"{s.gen}/glbl/{num}"))
+            elif spd or kind == "gnd":
+                pwr += 1
+                rails.add(spd[1] if spd else "GND")
+                items.append(power_sym(spd[1] if spd else "GND", x, y, rot,
+                                       f"#PWR{9000 + 100 * SOCKS.index(s) + pwr:05d}",
+                                       f"{s.gen}/{'pwr' if spd else 'gnd'}/{num}", path))
+            elif kind == "bus":
                 buses_used.add(net.split(".")[0])
                 items.append(f'  (label "{net}" (at {x:g} {y:g} {lrot}) {_eff(just + " bottom")}'
                              f' (uuid "{U(s.gen, "lbl", num)}"))')
@@ -188,18 +259,6 @@ def sheet(s: Sock, members: set[str]) -> tuple[str, list[str]]:
                 hier.append(net)
                 items.append(f'  (hierarchical_label "{net}" (shape passive) (at {x:g} {y:g} {lrot})'
                              f' {_eff(just)} (uuid "{U(s.gen, "hl", num)}"))')
-            elif kind == "gnd":
-                pwr += 1
-                ref = f"#PWR{9000 + 100 * SOCKS.index(s) + pwr:05d}"
-                items.append(f'  (symbol (lib_id "antmicropower:GND") (at {x:g} {y:g} {GND_ROT[rot]}) (unit 1)'
-                             f' (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)'
-                             f' (uuid "{U(s.gen, "gnd", num)}")'
-                             f'\n    (property "Reference" "{ref}" (at {x:g} {y:g} 0) {_eff()} (hide yes))'
-                             f'\n    (property "Value" "GND" (at {x:g} {y:g} 0) {_eff()} (hide yes))'
-                             f'\n    (property "Footprint" "" (at {x:g} {y:g} 0) {_eff()} (hide yes))'
-                             f'\n    (property "Datasheet" "" (at {x:g} {y:g} 0) {_eff()} (hide yes))'
-                             f'\n    (pin "1" (uuid "{U(s.gen, "gndpin", num)}"))'
-                             f'\n    (instances (project "{PROJECT}" (path "{path}" (reference "{ref}") (unit 1)))))')
             else:
                 items.append(f'  (no_connect (at {x:g} {y:g}) (uuid "{U(s.gen, "nc", num)}"))')
     # one hierarchical bus label per group, on a short bus stub, top left
@@ -214,7 +273,7 @@ def sheet(s: Sock, members: set[str]) -> tuple[str, list[str]]:
             f'  (uuid "{U(s.gen, "file")}")', '  (paper "A3")',
             f'  (title_block (title "{s.gen} socket") (comment 1 "Generated by '
             f'analysis/task-004/gen_socket_sheets.py; do not hand-edit"))',
-            '  (lib_symbols', "    " + libsym, "    " + gnd_symbol(), "  )"]
+            '  (lib_symbols', "    " + libsym, *("    " + any_symbol(POWER_LIB[r]) for r in sorted(rails)), "  )"]
     return "\n".join(head + items + [")"]) + "\n", pins
 
 

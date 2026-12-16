@@ -131,6 +131,10 @@ create_port -direction INOUT {mem_dq[63]} -quiet
 create_port -direction INOUT {mem_dq[62]} -quiet
 create_port -direction INOUT {mem_dq[61]} -quiet
 create_port -direction INOUT {mem_dq[60]} -quiet
+create_port -direction INOUT {lspd_scl} -quiet
+create_port -direction INOUT {lspd_sda} -quiet
+create_port -direction IN {ddr4_event_n} -quiet
+create_port -direction IN {ddr3_event_n} -quiet
 source {/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/analysis/task-004/xdc/ddr4.xdc}
 report_drc -file {/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/analysis/task-004/xdc/drc_ddr4.txt}
 puts "DRC DDR4: [llength [get_ports]] ports, [llength [get_drc_violations -quiet]] violations"
@@ -263,6 +267,10 @@ create_port -direction INOUT {mem_dq[63]} -quiet
 create_port -direction INOUT {mem_dq[62]} -quiet
 create_port -direction INOUT {mem_dq[61]} -quiet
 create_port -direction INOUT {mem_dq[60]} -quiet
+create_port -direction INOUT {lspd_scl} -quiet
+create_port -direction INOUT {lspd_sda} -quiet
+create_port -direction IN {ddr4_event_n} -quiet
+create_port -direction IN {ddr3_event_n} -quiet
 source {/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/analysis/task-004/xdc/ddr3.xdc}
 report_drc -file {/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/analysis/task-004/xdc/drc_ddr3.txt}
 puts "DRC DDR3: [llength [get_ports]] ports, [llength [get_drc_violations -quiet]] violations"
@@ -395,6 +403,10 @@ create_port -direction INOUT {mem_dq[63]} -quiet
 create_port -direction INOUT {mem_dq[62]} -quiet
 create_port -direction INOUT {mem_dq[61]} -quiet
 create_port -direction INOUT {mem_dq[60]} -quiet
+create_port -direction INOUT {lspd_scl} -quiet
+create_port -direction INOUT {lspd_sda} -quiet
+create_port -direction IN {ddr4_event_n} -quiet
+create_port -direction IN {ddr3_event_n} -quiet
 source {/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/analysis/task-004/xdc/ddr3l.xdc}
 report_drc -file {/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/analysis/task-004/xdc/drc_ddr3l.txt}
 puts "DRC DDR3L: [llength [get_ports]] ports, [llength [get_drc_violations -quiet]] violations"
@@ -526,6 +538,10 @@ create_port -direction INOUT {mem_dq[63]} -quiet
 create_port -direction INOUT {mem_dq[62]} -quiet
 create_port -direction INOUT {mem_dq[61]} -quiet
 create_port -direction INOUT {mem_dq[60]} -quiet
+create_port -direction INOUT {lspd_scl} -quiet
+create_port -direction INOUT {lspd_sda} -quiet
+create_port -direction IN {ddr4_event_n} -quiet
+create_port -direction IN {ddr3_event_n} -quiet
 source {/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/analysis/task-004/xdc/ddr2.xdc}
 report_drc -file {/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/analysis/task-004/xdc/drc_ddr2.txt}
 puts "DRC DDR2: [llength [get_ports]] ports, [llength [get_drc_violations -quiet]] violations"
@@ -661,6 +677,10 @@ create_port -direction INOUT {mem_dq[63]} -quiet
 create_port -direction INOUT {mem_dq[62]} -quiet
 create_port -direction INOUT {mem_dq[61]} -quiet
 create_port -direction INOUT {mem_dq[60]} -quiet
+create_port -direction INOUT {lspd_scl} -quiet
+create_port -direction INOUT {lspd_sda} -quiet
+create_port -direction IN {ddr4_event_n} -quiet
+create_port -direction IN {ddr3_event_n} -quiet
 source {/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/analysis/task-004/xdc/ddr4.xdc}
 set_property IOSTANDARD SSTL15 [get_ports {mem_dq[0]}]
 report_drc -file {/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/analysis/task-004/xdc/drc_negative_control.txt}
