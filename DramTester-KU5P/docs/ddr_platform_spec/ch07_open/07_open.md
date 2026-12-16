@@ -19,6 +19,7 @@ defaults until the named task confirms or changes them.
 | 9 | Gateware per generation | one bitstream per generation / one with all four PHYs | one per generation to start | gateware, not the board |
 | 10 | Module set to buy | per generation: 1R and 2R RDIMM with ECC, a 4R RDIMM (DDR3/DDR4), a UDIMM; DDR5 EC8 x4 for Reed-Solomon | as listed | settled 2026-12-12: as listed |
 | 11 | Configuration flash size | keep 128 Mb (one image) / 256 Mb (a fallback image beside the working one) | 256 Mb in the same 1.8 V family, if its footprint fits Antmicro's pad; a bad flash write then cannot leave the board unbootable | Micro Architect |
+| 12 | Board size | Antmicro's outline (165 x 98.25 mm) / larger | grow only where the four sockets, the per-socket supplies and the interlock need it | settled 2026-12-15: up to 10% larger than Antmicro's outline, if needed |
 
 : Open choices
 

@@ -342,3 +342,10 @@ fetched TE's drawings).
   - TPS22918: DDR4 VPP switch;
   - TPS3700: window comparator, two per legacy socket (VDD and VCCO), one
     for DDR5 VCCO.
+
+### 2026-12-15: board size
+
+- The Micro Architect ruled that the board may grow up to 10% beyond
+  Antmicro's outline (165 x 98.25 mm, from the PCB's Edge.Cuts) if needed
+  (spec chapter 7, choice 12). Layout uses that room only where the four
+  sockets, the per-socket supplies and the interlock need it.
