@@ -236,4 +236,6 @@ fetched TE's drawings).
   (VLDOIN, and REFIN = VDD/2 by two equal resistors). A single TPS51200 on
   the shared VDD would put VTT on an idle module's termination. DDR2 (no
   VTT pin) uses only REFOUT for VREF, with EN held low: REFOUT stays on
-  with EN low (S3 behaviour, SLUS812E).
+  with EN low ("REFOUT is independent of the EN pin state", SLUS812E
+  6.3.3 and 6.3.5), and switches off and discharges when REFIN falls below
+  0.375 V, so an unselected socket gets no VREF either. VIN from +3V3.
