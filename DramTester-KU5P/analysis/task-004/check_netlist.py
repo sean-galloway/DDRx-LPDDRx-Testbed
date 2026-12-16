@@ -28,7 +28,7 @@ import tempfile
 from collections import defaultdict
 from pathlib import Path
 
-from gen_socket_sheets import KICAD, PROJECT, SOCKS, SPD_BUS, SPD_RAIL, SPD_SA
+from gen_socket_sheets import KICAD, PROJECT, SOCKS, SPD_BUS, SPD_RAIL, SPD_SA, supply_label
 from gen_spd_sheet import FPGA_BALLS
 
 HERE = Path(__file__).resolve().parent
@@ -90,6 +90,10 @@ def check(nets: dict, rows: list[dict], pin_map: list[dict], sa: dict = SPD_SA) 
             kind, want = spd_expect(r["socket"], r["board_net"], sa)
             if (kind == "net" and net != want) or (kind == "node" and (net is None or want not in nets[net])):
                 errs.append(f"{tag}: on {net}, expect {want}")
+        elif supply_label(r["socket"], r["board_net"]):
+            want = supply_label(r["socket"], r["board_net"])
+            if net != want:
+                errs.append(f"{tag}: on {net}, expect {want}")
         elif r["board_net"] in ("NC", "RFU"):
             if net is not None and len(nets[net]) > 1:
                 errs.append(f"{tag}: no-connect pin shares {net}")
@@ -107,9 +111,10 @@ def check(nets: dict, rows: list[dict], pin_map: list[dict], sa: dict = SPD_SA) 
 VDD_EXTERNAL = {"PWR.SCL": ("U19", "4"), "PWR.SDA": ("U19", "3"), "EN3": ("U20", "19"), "VDC": ("U20", "28")}
 
 
-def check_vdd(nets: dict, parts: list) -> list[str]:
-    """Every pin of the VDD sheet's connection table: one net per name, distinct names on
-    distinct nets, no-connect pins alone, external names on Antmicro's existing net."""
+def check_vdd(nets: dict, parts: list, external: dict = VDD_EXTERNAL) -> list[str]:
+    """Every pin of a generated sheet's connection table (VDD, VTT): one net per name, distinct
+    names on distinct nets, no-connect pins alone, global labels and power pins on the net of
+    that name, external names on Antmicro's existing net."""
     where = {node: name for name, nodes in nets.items() for node in nodes}
     errs, net_of = [], {}
     for ref, _, _, conn in parts:
@@ -126,11 +131,13 @@ def check_vdd(nets: dict, parts: list) -> list[str]:
                 continue
             if net_of.setdefault(name, net) != net:
                 errs.append(f"{ref}.{pin} ({name}): on {net}, other {name} pins on {net_of[name]}")
+            if kind in ("glabel", "pwr") and net != name:
+                errs.append(f"{ref}.{pin}: on {net}, expect the global net {name}")
     for a, na in net_of.items():
         for b, nb in net_of.items():
             if a < b and na == nb:
                 errs.append(f"{a} and {b} share net {na}")
-    for name, node in VDD_EXTERNAL.items():
+    for name, node in external.items():
         if name in net_of and node not in nets.get(net_of[name], set()):
             errs.append(f"{name}: net {net_of[name]} does not reach {node[0]}.{node[1]}")
     if net_of.get("GND") != "GND":
@@ -164,8 +171,16 @@ def main() -> int:
     bad_parts = [(r, l, xy, {**c, "1": c["2"]} if r == "R269" else c) for r, l, xy, c in parts]   # VSEL bottom to GND twice
     vctl = check_vdd(nets, bad_parts)
     print(f"NEGATIVE-CONTROL (R269 expected GND-GND): {len(vctl) - len(verrs)} new errors (must be >= 1)")
+    import gen_vtt_sheet
+    tparts = gen_vtt_sheet.parts()
+    terrs = check_vdd(nets, tparts, {})
+    print(f"VTT sheet: {sum(len(p[3]) for p in tparts)} pins of {len(tparts)} parts checked; {len(terrs)} errors"
+          + "".join(f"\n  ERROR {e}" for e in terrs[:20]))
+    bad_t = [(r, l, xy, {**c, "6": ("glabel", "VTT_DDR4")} if r == "U52" else c) for r, l, xy, c in tparts]
+    tctl = check_vdd(nets, bad_t, {})
+    print(f"NEGATIVE-CONTROL (U52 REFOUT expected on VTT_DDR4): {len(tctl) - len(terrs)} new errors (must be >= 1)")
     ok = (not errs and len(ctl) - len(errs) == 2 and len(ctl2) - len(errs) == 1
-          and not verrs and len(vctl) > len(verrs))
+          and not verrs and len(vctl) > len(verrs) and not terrs and len(tctl) > len(terrs))
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 

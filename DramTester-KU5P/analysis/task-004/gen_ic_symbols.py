@@ -136,10 +136,29 @@ def resistor(name: str, text: str, code: str) -> str:
     return "  " + b
 
 
+# Ceramic capacitors not in Antmicro's library: their C_100n_0402 symbol (Apache-2.0, Murata
+# GRM155R61H104KE14D) with value, dielectric and Murata part number changed.
+CAPACITORS = {"1n": ("1000 pF", "1n", "X7R", "GRM155R71H102KA01D")}
+
+
+def capacitor(name: str, text: str, val: str, diel: str, mpn: str) -> str:
+    import re
+    from gen_socket_sheets import board_symbol
+    b = board_symbol("antmicroCapacitors0402:C_100n_0402")
+    new = f"C_{name}_0402"
+    b = b.replace('(symbol "antmicroCapacitors0402:C_100n_0402"', f'(symbol "{new}"', 1)
+    b = b.replace("C_100n_0402_", f"{new}_").replace('"C_100n_0402"', f'"{new}"')
+    b = b.replace("GRM155R61H104KE14", mpn[:-1]).replace("0.1 µF", text).replace(", X5R,", f", {diel},")
+    b = re.sub(r'\(property "Val" "100n"', f'(property "Val" "{val}"', b)
+    b = re.sub(r'\(property "Dielectric" "X5R"', f'(property "Dielectric" "{diel}"', b)
+    return "  " + b
+
+
 def main() -> None:
     lib = ['(kicad_symbol_lib (version 20231120) (generator "gen_ic_symbols.py")']
     lib += [symbol(ic) for ic in ICS]
     lib += [resistor(n, txt, code) for n, (txt, code) in RESISTORS.items()]
+    lib += [capacitor(n, *v) for n, v in CAPACITORS.items()]
     OUT.write_text("\n".join(lib + [")"]) + "\n")
     for ic in ICS:
         print(f"{ic.name}: {sum(1 for p in ic.left + ic.right if p[0])} pins")

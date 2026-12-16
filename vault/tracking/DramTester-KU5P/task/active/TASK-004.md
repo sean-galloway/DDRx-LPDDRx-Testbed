@@ -303,3 +303,42 @@ fetched TE's drawings).
   `same_local_global_label` (baseline).
 - The PCB still holds the removed footprints until layout updates from the
   schematic.
+
+**2026-12-15, VTT/VREF sheet; socket supply pins wired.**
+
+- The socket sheet blocks in `ddr5-rdimm.kicad_sch` now carry per-socket
+  global labels on their supply pins: `VDD_<gen>` (VDD, and VDDQ on DDR2),
+  `VTT_<gen>`, `VREF_<gen>` (VREFCA, and DDR3's VREFDQ, from one REFOUT),
+  `VPP_DDR4`. These are the load-switch outputs. The DDR4 NVDIMM-only pins
+  (12V, Presence, SAVE_n) are still open.
+- `gen_vtt_sheet.py` writes `generated/dimm-vtt.kicad_sch` (page 24, under
+  Supply): U52 (DDR4), U53 (DDR3), U54 (DDR2) TPS51200, with R278-R287 and
+  C358-C378. Values are from TI's 3.3 V-input DDR3 example (SLUS812E Figure
+  7-1):
+  - REFIN: 10k/10k from VDD_<gen>, plus 1 nF;
+  - VLDOIN: 2 x 10 uF; VO: 3 x 10 uF;
+  - REFOUT: 0.1 uF; VIN: 4.7 uF on +3V3;
+  - PGOOD: 10k pull-up (`VTT_<gen>_PG`). TI shows 100k, but the board's
+    100k left with the HDMI sheet;
+  - EN: on `VTT_<gen>_EN` with a 10k pull-down, so VTT stays off until
+    the interlock enables it.
+
+  DDR2 makes VREF only: EN is tied low, PGOOD is not connected, and VO and
+  VLDOIN get one 10 uF each. New part: `C_1n_0402` (Murata
+  GRM155R71H102KA01D, X7R), cloned from Antmicro's C_100n in
+  `dramtester_ic`. `gen_vdd_sheet.py` now has a shared `build()`; the VDD
+  sheet output is byte-identical.
+- `check_netlist.py`: socket supply pins are now checked against their rail
+  (0 errors; OPEN is down to 12V x2, Presence, SAVE_n). VTT sheet: 95 pins,
+  0 errors. Global labels and power pins are checked against the net of
+  that name (the VDD sheet passes this too). New negative control: REFOUT
+  expected on VTT, which must fail.
+- ERC: `pin_not_connected` 14 -> 3 (the NVDIMM pins); `isolated_pin_label`
+  6 -> 2. Three new `power_pin_not_driven` errors (U52-U54 VLDOIN on
+  VDD_DDRx), which clear when the load switches drive those rails.
+- Next: the load switches and window comparators. Proposed TI parts, waiting
+  on their data sheets:
+  - TPS22990: VDD switch, one per socket;
+  - TPS22918: DDR4 VPP switch;
+  - TPS3700: window comparator, two per legacy socket (VDD and VCCO), one
+    for DDR5 VCCO.

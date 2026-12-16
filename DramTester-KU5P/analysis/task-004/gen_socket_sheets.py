@@ -278,6 +278,18 @@ def sheet(s: Sock, members: set[str]) -> tuple[str, list[str]]:
     return "\n".join(head + items + [")"]) + "\n", pins
 
 
+# Module supply sheet pins -> the per-socket rail's global label in the DDR5 sheet. VDDQ is VDD on
+# every legacy module; DDR3's VREFCA and VREFDQ share one buffered reference (TPS51200 REFOUT).
+# 12V, Presence and SAVE_n (DDR4 NVDIMM-only pins) stay open: a later item.
+SUPPLY_LABEL = {"VDD": "VDD_{g}", "VDDQ": "VDD_{g}", "VTT": "VTT_{g}", "VREFCA": "VREF_{g}",
+                "VREFDQ": "VREF_{g}", "VPP": "VPP_{g}"}
+SUPPLY_PINS = tuple(SUPPLY_LABEL)
+
+
+def supply_label(gen: str, pin: str) -> str | None:
+    return SUPPLY_LABEL[pin].format(g=gen) if pin in SUPPLY_LABEL else None
+
+
 def sheet_block(s: Sock, pins: list[str], i: int) -> str:
     """The sheet symbol in ddr5-rdimm.kicad_sch plus bus stubs for its bus pins."""
     X, Y, W = 30.48 + i * 127.0, 309.88, 76.2
@@ -299,6 +311,8 @@ def sheet_block(s: Sock, pins: list[str], i: int) -> str:
                          f' (stroke (width 0) (type default)) (uuid "{U(s.gen, "pbus", name)}"))')
             stubs.append(f'\t(label "{name}" (at {X + W + 2.54:g} {y:g} 0) {_eff("left bottom")}'
                          f' (uuid "{U(s.gen, "plbl", name)}"))')
+        elif supply_label(s.gen, name):
+            stubs.append("\t" + global_label(supply_label(s.gen, name), X + W, y, 180, f"{s.gen}/slbl/{name}").lstrip())
     out.append(f'\t\t(instances (project "{PROJECT}" (path "/{ROOT_UUID}/{DDR5_SHEET_UUID}" (page "{s.page}"))))')
     out.append("\t)")
     return "\n".join(out + stubs)
@@ -309,7 +323,8 @@ def strip_generated(text: str) -> str:
     ours = {U(s.gen, "sheet") for s in SOCKS}
     ours |= {U(s.gen, k, f"{g}{{{ALIAS}}}") for s in SOCKS for k in ("pbus", "plbl") for g in BUS_GROUPS}
     out, i = [], 0
-    for m in re.finditer(r"^\t\((sheet|bus|label) ", text, re.M):
+    ours |= {U(f"{s.gen}/slbl/{n}") for s in SOCKS for n in SUPPLY_PINS}
+    for m in re.finditer(r"^\t\((sheet|bus|label|global_label) ", text, re.M):
         if m.start() < i:
             continue
         blk = block(text, m.start() + 1)
