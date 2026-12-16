@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""TASK-004: symbols for the power ICs, pins from the TI data-sheet pin tables.
+
+    TPS546B24A  SLUSE15A section 5, Figure 5-1 and Pin Functions (40 pins + thermal pad 41 = PGND)
+    TPS51200    SLUS812E Table 4-1 (10 pins + thermal pad 11 = PGND)
+
+Writes ../../kicad/lib/dramtester_ic.kicad_sym; check_ic_symbols.py compares
+every pin with the data-sheet text and the footprint pads.
+
+    python3 gen_ic_symbols.py
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parents[2] / "kicad" / "lib" / "dramtester_ic.kicad_sym"
+G = 2.54
+PIN_LEN = 5.08
+
+
+@dataclass(frozen=True)
+class Ic:
+    name: str
+    footprint: str
+    datasheet: str
+    mpn: str
+    descr: str
+    left: tuple[tuple[str, str, str], ...]    # (number, name, electrical type), top to bottom
+    right: tuple[tuple[str, str, str], ...]
+
+
+def _stack(name: str, nums, etype: str) -> list[tuple[str, str, str]]:
+    return [(str(n), name, etype) for n in nums]
+
+
+TPS546B24A = Ic(
+    "TPS546B24A", "dramtester_ic:TI_RVF0040A", "https://www.ti.com/lit/ds/symlink/tps546b24a.pdf",
+    "TPS546B24ARVFR", "20 A PMBus buck converter, 2.95-18 V in, 0.25-5.5 V out (SLUSE15A)",
+    left=tuple(_stack("PVIN", range(21, 26), "power_in") + [
+        ("26", "AVIN", "power_in"), ("27", "EN/UVLO", "input"), ("", "", ""),
+        ("3", "PMB_CLK", "input"), ("2", "PMB_DATA", "bidirectional"), ("6", "SMB_ALRT", "open_collector"),
+        ("1", "PGD/RST_B", "open_collector"), ("", "", ""),
+        ("32", "MSEL1", "input"), ("29", "MSEL2", "input"), ("30", "VSEL", "input"), ("31", "ADRSEL", "input"),
+        ("", "", ""), ("38", "SYNC", "bidirectional"), ("35", "VSHARE", "bidirectional"),
+        ("39", "BCX_CLK", "bidirectional"), ("40", "BCX_DAT", "bidirectional")]),
+    right=tuple([("7", "BOOT", "passive")] + _stack("SW", range(8, 13), "passive") + [
+        ("", "", ""), ("33", "VOSNS", "input"), ("34", "GOSNS/SLAVE", "input"), ("", "", ""),
+        ("28", "VDD5", "power_out"), ("4", "BP1V5", "power_out"), ("5", "DRTN", "passive"), ("", "", ""),
+        ("37", "AGND", "power_in"), ("36", "NC", "passive")] + _stack("PGND", list(range(13, 21)) + [41], "power_in")),
+)
+
+TPS51200 = Ic(
+    "TPS51200", "dramtester_ic:TI_DRC0010J", "https://www.ti.com/lit/ds/symlink/tps51200.pdf",
+    "TPS51200DRCR", "Sink/source DDR termination regulator, VTT and buffered REFOUT (SLUS812E)",
+    left=(("10", "VIN", "power_in"), ("2", "VLDOIN", "power_in"), ("1", "REFIN", "input"),
+          ("7", "EN", "input"), ("", "", ""), ("8", "GND", "power_in"), ("4", "PGND", "power_in"),
+          ("11", "PGND", "power_in")),
+    right=(("3", "VO", "power_out"), ("5", "VOSNS", "input"), ("6", "REFOUT", "output"),
+           ("9", "PGOOD", "open_collector")),
+)
+
+ICS = (TPS546B24A, TPS51200)
+
+
+def _pin(num: str, name: str, etype: str, x: float, y: float, rot: int, hidden: bool) -> str:
+    hide = " hide" if hidden else ""
+    return (f'      (pin {etype} line (at {x:g} {y:g} {rot}) (length {PIN_LEN}){hide}\n'
+            f'        (name "{name}" (effects (font (size 1.27 1.27))))\n'
+            f'        (number "{num}" (effects (font (size 1.27 1.27)))))')
+
+
+def layout(col: tuple) -> list[tuple[str, str, str, float]]:
+    """(number, name, type, y) per pin; a blank entry is a one-row gap, and a pin with the
+    name of the pin above it is stacked on the same point (same net, one wire)."""
+    out, r, prev = [], 0, None
+    for num, name, etype in col:
+        if not num:
+            r, prev = r + 1, None
+            continue
+        if prev and prev[0] == name:
+            out.append((num, name, etype, prev[1]))
+            continue
+        y = -r * G
+        out.append((num, name, etype, y))
+        r, prev = r + 1, (name, y)
+    return out
+
+
+def symbol(ic: Ic) -> str:
+    left, right = layout(ic.left), layout(ic.right)
+    w = 30.48
+    top, bottom = G, min(p[3] for p in left + right) - G
+    eff = "(effects (font (size 1.27 1.27)) hide)"
+    out = [f'  (symbol "{ic.name}" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)',
+           f'    (property "Reference" "U" (at {PIN_LEN:g} {top + G:g} 0) (effects (font (size 1.27 1.27)) (justify left)))',
+           f'    (property "Value" "{ic.name}" (at {PIN_LEN:g} {bottom - G:g} 0) (effects (font (size 1.27 1.27)) (justify left)))',
+           f'    (property "Footprint" "{ic.footprint}" (at 0 0 0) {eff})',
+           f'    (property "Datasheet" "{ic.datasheet}" (at 0 0 0) {eff})',
+           f'    (property "Description" "{ic.descr}" (at 0 0 0) {eff})',
+           f'    (property "MPN" "{ic.mpn}" (at 0 0 0) {eff})',
+           f'    (property "Manufacturer" "Texas Instruments" (at 0 0 0) {eff})',
+           f'    (symbol "{ic.name}_1_1"',
+           f'      (rectangle (start {PIN_LEN:g} {top:g}) (end {PIN_LEN + w:g} {bottom:g})'
+           ' (stroke (width 0.254) (type default)) (fill (type background)))']
+    for col, x, rot in ((left, 0.0, 0), (right, 2 * PIN_LEN + w, 180)):
+        out += [_pin(num, name, etype, x, y, rot, False) for num, name, etype, y in col]
+    out += ["    )", "  )"]
+    return "\n".join(out)
+
+
+def main() -> None:
+    lib = ['(kicad_symbol_lib (version 20231120) (generator "gen_ic_symbols.py")']
+    lib += [symbol(ic) for ic in ICS]
+    OUT.write_text("\n".join(lib + [")"]) + "\n")
+    for ic in ICS:
+        print(f"{ic.name}: {sum(1 for p in ic.left + ic.right if p[0])} pins")
+    print(f"wrote {OUT}")
+
+
+if __name__ == "__main__":
+    main()

@@ -198,3 +198,42 @@ fetched TE's drawings).
 - ERC: +9 footprint-link warnings (the new Antmicro-library parts, same
   class as the baseline), 1 power_pin_not_driven on +2V5_AUX until U20
   output 4 is reworked, open sheet pins down to the module supplies.
+
+**2026-12-15, VDD regulator and VTT/VREF parts: footprints and symbols.**
+
+- Full TI data sheets fetched by the Micro Architect (TPS546B24A SLUSE15A,
+  181 pages; TPS51200 SLUS812E, 40 pages).
+- Footprints `TI_RVF0040A` and `TI_DRC0010J` (`gen_ic_footprints.py`,
+  library `dramtester_ic`) from TI's example board layout and stencil
+  pages, thermal vias as drawn. `check_ic_footprints.py` reads the drawing
+  vectors: every pad, via, thermal outline and paste window within 0.0001 mm
+  after one scale fit; pad-number labels agree (8 and 4); negative control
+  (side columns 0.1 mm apart) fails.
+- Symbols `TPS546B24A`, `TPS51200` (`gen_ic_symbols.py`): every pin checked
+  against the data-sheet pin-table text and the footprint pads by
+  `check_ic_symbols.py`; negative control 2/2.
+- TPS546B24A straps (data sheet Tables 7-8 to 7-18), standalone at
+  12 V in:
+  - VSEL divider code 4, R2G code 0 (7.15k to BP1V5, 4.64k to AGND): boot
+    1.2 V, VOUT_SCALE_LOOP 0.25, range 1-3 V. Boots at the lowest
+    generation's level; software sets 1.35/1.5/1.8 V over PMBus.
+  - ADRSEL 10.0k to AGND, no divider: PMBus 0x14, SYNC auto. The power bus
+    already uses 0x10, 0x18, 0x30, 0x31, 0x4C, 0x4D, 0x50, 0x58, 0x60, 0x68,
+    0x69 (Antmicro's sheet notes).
+  - MSEL2 10.0k to AGND, no divider: standalone, OC warn/fault 15/19 A,
+    TON_RISE 3 ms.
+  - MSEL1 17.8k / 26.1k: 650 kHz, compensation setting 9, from TI's 1.2 V,
+    12 V example (section 8.2). **Open:** that compensation is TI's for
+    VOUT_SCALE_LOOP 0.5; at 0.25 (our 1-3 V range) the voltage-loop gain
+    halves. Recompute with the data sheet's equations 26-30 for 1.2 and
+    1.8 V before layout; COMPENSATION_CONFIG is also PMBus-writable.
+  - Power stage from TI's example: 300 nH Coilcraft SLC1175-301ME;
+    2 x 330 uF KEMET T520-B (in Antmicro's library) and 6 x 100 uF
+    ceramic out; 4 x 22 uF 25 V and 3 x 6.8-10 nF in; BOOT 100 nF; VDD5
+    4.7 uF; BP1V5 1 uF; AVIN 1 uF with a 10 ohm filter. The inductor needs
+    Coilcraft's drawing (site refuses automated downloads).
+- VTT/VREF: one TPS51200 per socket, fed from that socket's switched VDD
+  (VLDOIN, and REFIN = VDD/2 by two equal resistors). A single TPS51200 on
+  the shared VDD would put VTT on an idle module's termination. DDR2 (no
+  VTT pin) uses only REFOUT for VREF, with EN held low: REFOUT stays on
+  with EN low (S3 behaviour, SLUS812E).
