@@ -383,8 +383,14 @@ fetched TE's drawings).
   gives 384 errors.
 - ERC: the VLDOIN `power_pin_not_driven` errors are gone; footprint links
   750 (7 of them the TPS3700s); otherwise the same as before.
-- **Waiting:** the TPS3700 footprint needs TI's DDC0006A drawing (the data
-  sheet has no package pages).
+- **Done the same day:** the TPS3700 footprint `TI_DDC0006A`, from TI's
+  package drawing MPDS124I (drawing 4214841/E). The data sheet has no
+  package pages. The pads are 1.1 x 0.6 mm at 0.95 mm pitch, with the
+  columns 2.7 mm apart. `check_ic_footprints.py` matches the copper and
+  stencil vectors with 0.0000 mm error. A new control, the columns at DBV's
+  2.6 mm, fails as it must. `check_ic_symbols.py`: PASS with nothing
+  pending. ERC footprint-link issues: 743, all of them Antmicro libraries
+  that KiCad's library configuration does not include.
 - **Step 4 review:** the DDR4 power-down order. VDD and VPP share
   EN_DDR4, so every turn-off opens both at once.
   - Power-up: VPP leads, since the TPS22918's rise with CT open is faster

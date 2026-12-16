@@ -4,7 +4,7 @@
 TI draws each land pattern as separate line and arc segments: copper (metal)
 on the "Example board layout" page, stencil windows in red on the "Example
 stencil design" page. The copper colour is per drawing: blue on RVF0040A,
-DRC0010J and DBV0006A; red on DML0010A (green there is the mask opening).
+DRC0010J, DBV0006A and DDC0006A; red on DML0010A (green there is the mask opening).
 Copper that touches (DML0010A's VOUT comb: pins 8-10 and the strip joining
 them) is one drawn shape and is compared as one, by its bounding box. This joins segments that share end points into shapes,
 takes each shape's bounding box, fits one scale and offset (drawing points to
@@ -39,6 +39,7 @@ DRAWINGS = {  # name: (pdf, layout page index, stencil page index, layout scale,
     "TI_DRC0010J": ("tps51200.pdf", 37, 38, 20, 25, BLUE),
     "TI_DML0010A": ("tps22990.pdf", 31, 32, 25, 35, RED),     # vias drawn in black: checked apart
     "TI_DBV0006A": ("tps22918.pdf", 27, 28, 15, 15, BLUE),
+    "TI_DDC0006A": ("mpds124i.pdf", 1, 2, 15, 15, BLUE),      # TI's package drawing, not the data sheet
 }
 TOL_MM = 0.03
 BLACK_VIAS = {"TI_DML0010A"}
@@ -241,6 +242,11 @@ def main() -> int:
     ctl3 = check(replace(dml, vias=((0, -1.0), (0, 0.1), (0, 1.0))), quiet=True)
     print(f"NEGATIVE-CONTROL (DML0010A centre via 0.1 mm off): {'FAILED as it must' if not ctl3 else 'PASSED - check is blind'}")
     ok &= not ctl3
+    ddc = next(k for k in gen.PACKAGES if k.name == "TI_DDC0006A")
+    dbv_spaced = tuple((n, x * 1.3 / 1.35, y, w, h) for n, x, y, w, h in ddc.pads)
+    ctl4 = check(replace(ddc, pads=dbv_spaced), quiet=True)
+    print(f"NEGATIVE-CONTROL (DDC0006A columns at DBV's +-1.30): {'FAILED as it must' if not ctl4 else 'PASSED - check is blind'}")
+    ok &= not ctl4
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 

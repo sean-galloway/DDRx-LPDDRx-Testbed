@@ -5,6 +5,7 @@
     TI_DRC0010J   TPS51200,   VSON 10 + thermal pad 11 (drawing 4218878/B, data sheet SLUS812E p.37-39)
     TI_DML0010A   TPS22990,   WSON 10 + VIN pad 11 (drawing 4222524/A, data sheet SLVSDK1C p.31-33)
     TI_DBV0006A   TPS22918,   SOT-23-6 (drawing 4214840/G, data sheet SLVSD76C p.27-29)
+    TI_DDC0006A   TPS3700,    SOT-23-THIN 6 (drawing 4214841/E, MPDS124I p.1-3; the data sheet has none)
     Coilcraft_SLC1175   SLC1175-301ME 300 nH, Coilcraft Document 838-2 "Recommended Land Pattern"
 
 Every number below is read off the land-pattern and stencil pages, never a
@@ -116,7 +117,15 @@ def dbv0006a() -> Pkg:
                "example board layout and stencil", (1.6, 2.9), tuple(p), ("", ()), (), ())
 
 
-PACKAGES = (rvf0040a(), drc0010j(), slc1175(), dml0010a(), dbv0006a())
+def ddc0006a() -> Pkg:
+    """Pads 1.1 x 0.6 at 0.95 pitch, columns x = +-1.35 (2.7); 1-3 left top to bottom, 4-6 right
+    bottom to top. Stencil 1:1."""
+    p = _row(1, 3, -1.35, -0.95, 0, 0.95, 1.1, 0.6) + _row(4, 3, 1.35, 0.95, 0, -0.95, 1.1, 0.6)
+    return Pkg("TI_DDC0006A", "TI DDC0006A SOT-23-THIN 6, 0.95 mm pitch (TPS3700); TI drawing 4214841/E "
+               "(MPDS124I) example board layout and stencil", (1.75, 3.05), tuple(p), ("", ()), (), ())
+
+
+PACKAGES = (rvf0040a(), drc0010j(), slc1175(), dml0010a(), dbv0006a(), ddc0006a())
 
 
 def footprint(k: Pkg) -> str:

@@ -5,8 +5,8 @@
     TPS51200    SLUS812E Table 4-1 (10 pins + thermal pad 11 = PGND)
     TPS22990    SLVSDK1C section 6, Pin Functions (10 pins + thermal pad 11 = VIN)
     TPS22918    SLVSD76C section 5, Pin Functions (DBV, 6 pins)
-    TPS3700     SBVS187G section 5, Pin Functions (DDC column, 6 pins); footprint TI_DDC0006A waits on
-                TI's DDC0006A drawing (the data sheet carries no mechanical pages)
+    TPS3700     SBVS187G section 5, Pin Functions (DDC column, 6 pins); footprint TI_DDC0006A from TI's
+                package drawing MPDS124I (the data sheet carries no mechanical pages)
 
 Writes ../../kicad/lib/dramtester_ic.kicad_sym; check_ic_symbols.py compares
 every pin with the data-sheet text and the footprint pads.

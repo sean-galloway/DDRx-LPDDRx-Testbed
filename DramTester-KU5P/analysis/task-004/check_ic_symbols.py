@@ -34,7 +34,7 @@ SOURCES = {  # symbol: (pdf, first page, last page, row order, thermal pad, name
 }
 # Footprints whose drawing is not in references/vendor-datasheets yet: the pin check runs, the
 # symbol-to-pad check is reported PENDING (not passed).
-PENDING_FOOTPRINTS = {"TI_DDC0006A": "TI DDC0006A drawing (the TPS3700 data sheet has no mechanical pages)"}
+PENDING_FOOTPRINTS: dict[str, str] = {}   # footprint: the drawing it waits on (TI_DDC0006A came from MPDS124I)
 PIN_RE = re.compile(r'\(pin \w+ \w+ \(at [-\d.]+ [-\d.]+ \d+\).*?\(name "([^"]*)".*?\(number "([^"]*)"', re.S)
 
 

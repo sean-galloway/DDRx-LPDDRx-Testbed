@@ -32,8 +32,10 @@ replaces its own items by uuid and appends them to a sheet it shares
 a different item order: a diff that is all moves, not a change.
 
 A TI data sheet can lack its package pages (TPS3700 has none for DDC0006A).
-Then the footprint waits for TI's standalone package drawing, and
-`check_ic_symbols.py` reports it PENDING, never passed.
+Then the footprint waits for TI's standalone package drawing (for DDC0006A,
+MPDS124I), and `check_ic_symbols.py` reports it PENDING, never passed. Do not
+copy a look-alike package: DDC0006A and DBV0006A share pads and pitch, but
+DDC's columns are 2.7 mm apart and DBV's 2.6 mm.
 
 ## Sources
 
