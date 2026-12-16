@@ -1545,7 +1545,8 @@
         "CS1_c",
         "PWR_GOOD",
         "MEM_A17",
-        "MEM_C2"
+        "MEM_C2",
+        "MEM_SAVE_n"
       ],
       "HyperBus": [
         "~{CS}",

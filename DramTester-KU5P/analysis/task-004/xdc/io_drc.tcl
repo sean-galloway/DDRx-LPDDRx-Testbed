@@ -49,6 +49,7 @@ create_port -direction INOUT {mem_dq[15]} -quiet
 create_port -direction INOUT {mem_dq[14]} -quiet
 create_port -direction INOUT {mem_dq[13]} -quiet
 create_port -direction INOUT {mem_dq[12]} -quiet
+create_port -direction OUT {mem_save_n} -quiet
 create_port -direction INOUT {mem_dq[0]} -quiet
 create_port -direction INOUT {mem_dq[2]} -quiet
 create_port -direction INOUT {mem_dq[1]} -quiet
@@ -135,6 +136,7 @@ create_port -direction INOUT {lspd_scl} -quiet
 create_port -direction INOUT {lspd_sda} -quiet
 create_port -direction IN {ddr4_event_n} -quiet
 create_port -direction IN {ddr3_event_n} -quiet
+create_port -direction IN {ddr4_presence} -quiet
 create_port -direction OUT {ilk_sel_ddr4} -quiet
 create_port -direction OUT {ilk_sel_ddr3} -quiet
 create_port -direction OUT {ilk_sel_ddr2} -quiet
@@ -274,6 +276,7 @@ create_port -direction INOUT {lspd_scl} -quiet
 create_port -direction INOUT {lspd_sda} -quiet
 create_port -direction IN {ddr4_event_n} -quiet
 create_port -direction IN {ddr3_event_n} -quiet
+create_port -direction IN {ddr4_presence} -quiet
 create_port -direction OUT {ilk_sel_ddr4} -quiet
 create_port -direction OUT {ilk_sel_ddr3} -quiet
 create_port -direction OUT {ilk_sel_ddr2} -quiet
@@ -413,6 +416,7 @@ create_port -direction INOUT {lspd_scl} -quiet
 create_port -direction INOUT {lspd_sda} -quiet
 create_port -direction IN {ddr4_event_n} -quiet
 create_port -direction IN {ddr3_event_n} -quiet
+create_port -direction IN {ddr4_presence} -quiet
 create_port -direction OUT {ilk_sel_ddr4} -quiet
 create_port -direction OUT {ilk_sel_ddr3} -quiet
 create_port -direction OUT {ilk_sel_ddr2} -quiet
@@ -551,6 +555,7 @@ create_port -direction INOUT {lspd_scl} -quiet
 create_port -direction INOUT {lspd_sda} -quiet
 create_port -direction IN {ddr4_event_n} -quiet
 create_port -direction IN {ddr3_event_n} -quiet
+create_port -direction IN {ddr4_presence} -quiet
 create_port -direction OUT {ilk_sel_ddr4} -quiet
 create_port -direction OUT {ilk_sel_ddr3} -quiet
 create_port -direction OUT {ilk_sel_ddr2} -quiet
@@ -607,6 +612,7 @@ create_port -direction INOUT {mem_dq[15]} -quiet
 create_port -direction INOUT {mem_dq[14]} -quiet
 create_port -direction INOUT {mem_dq[13]} -quiet
 create_port -direction INOUT {mem_dq[12]} -quiet
+create_port -direction OUT {mem_save_n} -quiet
 create_port -direction INOUT {mem_dq[0]} -quiet
 create_port -direction INOUT {mem_dq[2]} -quiet
 create_port -direction INOUT {mem_dq[1]} -quiet
@@ -693,6 +699,7 @@ create_port -direction INOUT {lspd_scl} -quiet
 create_port -direction INOUT {lspd_sda} -quiet
 create_port -direction IN {ddr4_event_n} -quiet
 create_port -direction IN {ddr3_event_n} -quiet
+create_port -direction IN {ddr4_presence} -quiet
 create_port -direction OUT {ilk_sel_ddr4} -quiet
 create_port -direction OUT {ilk_sel_ddr3} -quiet
 create_port -direction OUT {ilk_sel_ddr2} -quiet

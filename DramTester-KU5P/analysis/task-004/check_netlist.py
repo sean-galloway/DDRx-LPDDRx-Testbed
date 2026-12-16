@@ -9,7 +9,8 @@ Exports the netlist with kicad-cli and checks, for every socket pin:
     VSS                  on GND
     NC / RFU / MP        on no net with anything else
     VDDSPD, SA0-SA2      on the socket's SPD rail, or GND for a 0 strap bit
-    SCL, SDA, EVENT_n    with the legacy SPD sheet's FPGA ball (DDR3/DDR2) or
+    SCL, SDA, EVENT_n,   with the legacy SPD sheet's FPGA ball (DDR3/DDR2) or
+    Presence, 12V        DDR4_12V for 12V;
                          the PCA9517 A side (DDR4 SCL/SDA, never a ball)
     other (module supplies until wired)  reported as OPEN, by net name
 
@@ -66,6 +67,10 @@ def spd_expect(gen: str, net: str, sa: dict = SPD_SA) -> tuple[str, object] | No
                ("node", (FPGA, ball[f"LSPD_{net}"]))
     if net == "EVENT_n":
         return "node", (FPGA, ball[f"{gen}_EVENT_n"])
+    if net == "Presence":
+        return "node", (FPGA, ball[f"{gen}_PRESENCE"])
+    if net == "12V":
+        return "net", f"{gen}_12V"
     return None
 
 
@@ -293,6 +298,14 @@ def main() -> int:
     ictl = check_interlock(nets, bad_i, {**ilk.SEL_BALLS, "AB14": "ILK_SEL_DDR2"}, ilk.DDR5_FETS)
     print(f"NEGATIVE-CONTROL ({r1} on the wrong tap, DDR2 select expected on AB14): "
           f"{len(ictl) - len(ierrs)} new errors (must be >= 2)")
+    import gen_spd_sheet
+    sparts = list(gen_spd_sheet.PARTS)
+    serrs = check_vdd(nets, sparts, {"VDC": ("U20", "28")})
+    print(f"SPD sheet: {sum(len(p[3]) for p in sparts)} pins of {len(sparts)} parts checked; {len(serrs)} errors"
+          + "".join(f"\n  ERROR {e}" for e in serrs[:20]))
+    bad_s = [(r, l, xy, {**c, "1": ("pwr", "GND")} if r == "R320" else c) for r, l, xy, c in sparts]
+    sctl = check_vdd(nets, bad_s, {"VDC": ("U20", "28")})
+    print(f"NEGATIVE-CONTROL (R320 presence pull-up expected on GND): {len(sctl) - len(serrs)} new errors (must be >= 1)")
     lerrs = interlock_logic(nets, iparts)
     print(f"Interlock logic: 4096 input combinations; {len(lerrs)} errors" + "".join(f"\n  ERROR {e}" for e in lerrs[:8]))
     # negative control: the inhibit FET's source on GND instead of MASTER_n (the master switch bypassed)
@@ -304,7 +317,8 @@ def main() -> int:
     print(f"NEGATIVE-CONTROL ({qpg} source on GND, master switch bypassed): {len(lctl)} errors (must be > 0)")
     ok = (not errs and len(ctl) - len(errs) == 2 and len(ctl2) - len(errs) == 1
           and not verrs and len(vctl) > len(verrs) and not terrs and len(tctl) > len(terrs)
-          and not ierrs and len(ictl) - len(ierrs) >= 2 and not lerrs and len(lctl) > 0)
+          and not ierrs and len(ictl) - len(ierrs) >= 2 and not lerrs and len(lctl) > 0
+          and not serrs and len(sctl) > len(serrs))
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 

@@ -13,7 +13,8 @@ ball for ball; the other generations are laid over it:
   true pin carries DM/DBI (rule 2).
 - command/address in bank 65 byte groups 1-3 (rule 4): Antmicro's DDR5 CA
   group plus the two subchannel-B check-bit nibbles, which no other
-  generation uses; two low-use lines (DDR4 A17, C2) on free N12 balls.
+  generation uses; three low-use lines (DDR4 A17, C2, and the NVDIMM SAVE_n) on free N12
+  balls.
 
 Inputs: Antmicro usage CSV (TASK-002), the KU5P pin dump, and the per-socket
 pinouts in pinouts/. Writes pin_map.csv (one row per FPGA ball used) and
@@ -45,6 +46,7 @@ CA_FIXED = {
     ("65", "3L", 0): "CK1_t", ("65", "3L", 1): "CK1_c",
     ("65", "3U", 6): "CK2_t", ("65", "3U", 7): "CK2_c",   # DDR2 UDIMM only
     ("64", "1U", 12): "A17", ("66", "1U", 12): "C2",
+    ("64", "2U", 12): "SAVE_n",     # DDR4 NVDIMM-N save request, VDD level (Antmicro DDR4 tester: a 1.2 V ball)
 }
 CA_FREE_ORDER = (
     [("65", "1L", n) for n in (2, 3, 4, 5)] + [("65", "1U", n) for n in (8, 9, 10)]
@@ -64,7 +66,7 @@ CA_EQUIV.update({"RAS_n": "RAS_n_A16", "CAS_n": "CAS_n_A15", "WE_n": "WE_n_A14",
 
 # Socket pins that are not FPGA signals.
 NON_FPGA = re.compile(r"^(VSS|VDD|VDDQ|VPP|VTT|VREF\w*|VDDSPD|12V\S*|NC|NF|NU|RFU|MP|"
-                      r"SA[0-2]|SCL|SDA|EVENT_n|SAVE_n|Presence)$")
+                      r"SA[0-2]|SCL|SDA|EVENT_n|Presence)$")
 
 
 def canon(sym: str, gen: str) -> list[str]:
@@ -104,7 +106,7 @@ def load_pinout(name: str) -> dict[int, str]:
 
 
 VALID = re.compile(r"^(DQ\d+|CB\d|DQS\d+_[tc]|DM\d|CK\d_[tc]|A\d+|BA\d|BG\d|CS\d_n|"
-                   r"CKE\d|ODT\d|PAR|ALERT_n|RESET_n|ACT_n|C2|RAS_n|CAS_n|WE_n|"
+                   r"CKE\d|ODT\d|PAR|ALERT_n|RESET_n|SAVE_n|ACT_n|C2|RAS_n|CAS_n|WE_n|"
                    r"(WE|CAS|RAS)_n_A1[456])$")
 WARNINGS: list[str] = []
 

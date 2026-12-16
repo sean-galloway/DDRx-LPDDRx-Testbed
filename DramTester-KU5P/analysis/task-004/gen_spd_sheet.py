@@ -4,6 +4,8 @@
     FPGA bank 84 (3.3 V)  Y16 LSPD_SCL, W16 LSPD_SDA  -- DDR3, DDR2 SPDs (VDDSPD +3V3)
                           PCA9517 U50: B side on LSPD, A side LSPD_2V5_* -- DDR4 SPD (+2V5_AUX)
                           Y13 DDR4_EVENT_n (10k to +2V5_AUX), AA13 DDR3_EVENT_n (10k to +3V3)
+                          AC14 DDR4_PRESENCE (NVDIMM-N; 47k to +3V3, 0R to GND DNP)
+    DDR4_12V (NVDIMM-N)   0R from VDC DNP, test point TP28
 
 The socket sheets (gen_socket_sheets.py) put the same global labels on the
 socket SCL/SDA/EVENT_n pins and tie VDDSPD and the SA straps. This script
@@ -18,17 +20,21 @@ from __future__ import annotations
 
 import re
 
-from gen_socket_sheets import (DDR5_SHEET_UUID, GEN_DIR, KICAD, LABEL_ROT, PARENT, PROJECT, ROOT_UUID, U,
+from gen_socket_sheets import (DDR5_SHEET_UUID, POWER_LIB, GEN_DIR, KICAD, LABEL_ROT, PARENT, PROJECT, ROOT_UUID, U,
                                _eff, any_symbol, block, fpga_pin_xy, global_label, lib_pins, power_sym)
 
 HD_SHEET = KICAD / "fpga-hd-banks.kicad_sch"
-FPGA_BALLS = {"Y16": "LSPD_SCL", "W16": "LSPD_SDA", "Y13": "DDR4_EVENT_n", "AA13": "DDR3_EVENT_n"}
+FPGA_BALLS = {"Y16": "LSPD_SCL", "W16": "LSPD_SDA", "Y13": "DDR4_EVENT_n", "AA13": "DDR3_EVENT_n",
+              "AC14": "DDR4_PRESENCE"}
 PAGE = "22"
 SHEET_UUID = U("SPD", "sheet")
 PATH = f"/{ROOT_UUID}/{DDR5_SHEET_UUID}/{SHEET_UUID}"
 
 R4K7 = "antmicroResistors0402:R_4k7_0402"
 R10K = "antmicroResistors0402:R_10k_0402"
+R47K = "antmicroResistors0402:R_47k_0402"
+R0 = "antmicroResistors0402:R_0R_0402"
+TP = "antmicroTestPoints:TP_1mm_SMD"
 C100N = "antmicroCapacitors0402:C_100n_0402"
 BUF = "antmicroLogicTranslatorsLevelShifters:PCA9517ADP"
 
@@ -46,17 +52,25 @@ PARTS = (
     ("R266", R10K, (127.0, 111.76), {"1": ("pwr", "+3V3"), "2": ("glabel", "DDR3_EVENT_n")}),
     ("C337", C100N, (127.0, 121.92), {"1": ("pwr", "+2V5_AUX"), "2": ("pwr", "GND")}),
     ("C338", C100N, (127.0, 132.08), {"1": ("pwr", "+3V3"), "2": ("pwr", "GND")}),
+    # DDR4 NVDIMM-N pins, as on Antmicro's DDR4 tester (R186 100k pull-up, R185 0R pull-down DNP,
+    # R157 0R from the 12 V input DNP, TP10); 47k for 100k, a value already on this board.
+    ("R320", R47K, (177.8, 101.6), {"1": ("pwr", "+3V3"), "2": ("glabel", "DDR4_PRESENCE")}),
+    ("R321", R0, (177.8, 111.76), {"1": ("glabel", "DDR4_PRESENCE"), "2": ("pwr", "GND")}),
+    ("R322", R0, (177.8, 121.92), {"1": ("pwr", "VDC"), "2": ("glabel", "DDR4_12V")}),
+    ("TP28", TP, (177.8, 132.08), {"1": ("glabel", "DDR4_12V")}),
 )
+DNP = {"R321", "R322"}     # fitted only for an NVDIMM-N: R321 forces presence, R322 feeds 12 V around the interlock
 
 
-def placed(ref: str, lib_id: str, libsym: str, X: float, Y: float, path: str = PATH, ns: str = "SPD") -> str:
+def placed(ref: str, lib_id: str, libsym: str, X: float, Y: float, path: str = PATH, ns: str = "SPD",
+           dnp: bool = False) -> str:
     props = re.findall(r'\(property "(Value|Footprint|Datasheet|MPN|Manufacturer)" "([^"]*)"', libsym)
     ptxt = "".join(f'\n    (property "{k}" "{v}" (at {X:g} {Y - 3.81 - 2.54 * i:g} 0) {_eff()}'
                    f'{"" if k == "Value" else " (hide yes)"})' for i, (k, v) in enumerate(props))
     pins = "".join(f'\n    (pin "{n}" (uuid "{U(ns, ref, "pin", n)}"))'
                    for n in dict.fromkeys(p[0] for u in sorted(lib_pins(libsym)) for p in lib_pins(libsym)[u]))
-    return (f'  (symbol (lib_id "{lib_id}") (at {X:g} {Y:g} 0) (unit 1) (exclude_from_sim no) (in_bom yes)'
-            f' (on_board yes) (dnp no) (uuid "{U(ns, ref)}")'
+    return (f'  (symbol (lib_id "{lib_id}") (at {X:g} {Y:g} 0) (unit 1) (exclude_from_sim no)'
+            f' (in_bom {"no" if dnp else "yes"}) (on_board yes) (dnp {"yes" if dnp else "no"}) (uuid "{U(ns, ref)}")'
             f'\n    (property "Reference" "{ref}" (at {X:g} {Y + 2.54:g} 0) {_eff()}){ptxt}{pins}'
             f'\n    (instances (project "{PROJECT}" (path "{path}" (reference "{ref}") (unit 1)))))')
 
@@ -66,7 +80,7 @@ def sheet() -> str:
     syms = {lib: any_symbol(lib) for lib in used}
     items, rails, npwr = [], set(), 0
     for ref, lib, (X, Y), conn in PARTS:
-        items.append(placed(ref, lib, syms[lib], X, Y))
+        items.append(placed(ref, lib, syms[lib], X, Y, dnp=ref in DNP))
         pins = {n: (px, py, rot) for n, _, px, py, rot in lib_pins(syms[lib])[1]}
         if set(pins) != set(conn):
             raise SystemExit(f"{ref}: connection table {sorted(conn)} != symbol pins {sorted(pins)}")
@@ -80,8 +94,7 @@ def sheet() -> str:
                 rails.add(name)
                 items.append(power_sym(name, x, y, rot, f"#PWR{9400 + npwr:05d}", f"SPD/{ref}/pwr/{n}", PATH))
     for r in sorted(rails):
-        syms[f"rail {r}"] = any_symbol({"GND": "antmicropower:GND", "+3V3": "antmicropower:+3V3",
-                                        "+2V5_AUX": "dramtester:+2V5_AUX"}[r])
+        syms[f"rail {r}"] = any_symbol(POWER_LIB[r])
     head = ['(kicad_sch (version 20231120) (generator "gen_spd_sheet.py")',
             f'  (uuid "{U("SPD", "file")}")', '  (paper "A4")',
             '  (title_block (title "Legacy SPD bus (DDR4/DDR3/DDR2)") (comment 1 "Generated by '

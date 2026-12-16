@@ -150,11 +150,12 @@ set_property -dict {PACKAGE_PIN B26 IOSTANDARD SSTL135_T_DCI} [get_ports {mem_dq
 set_property INTERNAL_VREF 0.675 [get_iobanks {64 65 66}]
 set_property DCI_CASCADE {64 66} [get_iobanks 65]
 
-# legacy SPD bus and EVENT_n, bank 84 (3.3 V)
+# legacy SPD bus, EVENT_n and DDR4 presence, bank 84 (3.3 V)
 set_property -dict {PACKAGE_PIN Y16 IOSTANDARD LVCMOS33} [get_ports {lspd_scl}]
 set_property -dict {PACKAGE_PIN W16 IOSTANDARD LVCMOS33} [get_ports {lspd_sda}]
 set_property -dict {PACKAGE_PIN Y13 IOSTANDARD LVCMOS33} [get_ports {ddr4_event_n}]
 set_property -dict {PACKAGE_PIN AA13 IOSTANDARD LVCMOS33} [get_ports {ddr3_event_n}]
+set_property -dict {PACKAGE_PIN AC14 IOSTANDARD LVCMOS33} [get_ports {ddr4_presence}]
 
 # interlock socket selects, bank 84 (3.3 V)
 set_property -dict {PACKAGE_PIN AB15 IOSTANDARD LVCMOS33} [get_ports {ilk_sel_ddr4}]

@@ -38,6 +38,7 @@ set_property -dict {PACKAGE_PIN AE17 IOSTANDARD POD12_DCI} [get_ports {mem_dq[15
 set_property -dict {PACKAGE_PIN AF17 IOSTANDARD POD12_DCI} [get_ports {mem_dq[14]}]
 set_property -dict {PACKAGE_PIN AD16 IOSTANDARD POD12_DCI} [get_ports {mem_dq[13]}]
 set_property -dict {PACKAGE_PIN AE16 IOSTANDARD POD12_DCI} [get_ports {mem_dq[12]}]
+set_property -dict {PACKAGE_PIN AE18 IOSTANDARD LVCMOS12} [get_ports {mem_save_n}]
 set_property -dict {PACKAGE_PIN Y20 IOSTANDARD DIFF_POD12_DCI} [get_ports {mem_dqs_t[0]}]
 set_property -dict {PACKAGE_PIN Y21 IOSTANDARD DIFF_POD12_DCI} [get_ports {mem_dqs_c[0]}]
 set_property -dict {PACKAGE_PIN AA19 IOSTANDARD POD12_DCI} [get_ports {mem_dq[0]}]
@@ -154,11 +155,12 @@ set_property -dict {PACKAGE_PIN B26 IOSTANDARD POD12_DCI} [get_ports {mem_dq[60]
 set_property INTERNAL_VREF 0.84 [get_iobanks {64 65 66}]
 set_property DCI_CASCADE {64 66} [get_iobanks 65]
 
-# legacy SPD bus and EVENT_n, bank 84 (3.3 V)
+# legacy SPD bus, EVENT_n and DDR4 presence, bank 84 (3.3 V)
 set_property -dict {PACKAGE_PIN Y16 IOSTANDARD LVCMOS33} [get_ports {lspd_scl}]
 set_property -dict {PACKAGE_PIN W16 IOSTANDARD LVCMOS33} [get_ports {lspd_sda}]
 set_property -dict {PACKAGE_PIN Y13 IOSTANDARD LVCMOS33} [get_ports {ddr4_event_n}]
 set_property -dict {PACKAGE_PIN AA13 IOSTANDARD LVCMOS33} [get_ports {ddr3_event_n}]
+set_property -dict {PACKAGE_PIN AC14 IOSTANDARD LVCMOS33} [get_ports {ddr4_presence}]
 
 # interlock socket selects, bank 84 (3.3 V)
 set_property -dict {PACKAGE_PIN AB15 IOSTANDARD LVCMOS33} [get_ports {ilk_sel_ddr4}]

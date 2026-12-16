@@ -54852,10 +54852,6 @@
 		(uuid "19e3c4b7-918c-490b-8149-278a8edce84b")
 	)
 	(no_connect
-		(at 52.07 154.94)
-		(uuid "27a0137e-49db-4fba-8a3b-03a92ee1cb8b")
-	)
-	(no_connect
 		(at 243.84 156.21)
 		(uuid "2ef9c3f7-2c2b-40f8-ada0-2717a368c577")
 	)
@@ -78845,6 +78841,7 @@
 	(no_connect (at 345.44 177.8) (uuid "4da1e377-461a-5535-962d-36eef15f8a48"))
 	(no_connect (at 345.44 180.34) (uuid "ac2eff58-68c3-51bf-a95b-f29c76821b90"))
 	(no_connect (at 345.44 182.88) (uuid "d8d5c3b6-e55d-58c4-a94f-3f8d11d5c7bd"))
+	(label "CTRL.MEM_SAVE_n" (at 52.07 154.94 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2b375521-8104-5370-9ad9-595d39f0a243"))
 	(label "CTRL.MEM_A17" (at 52.07 121.92 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "768d8b52-63fe-54aa-bdcb-8c168e3d9bc7"))
 	(label "CTRL.MEM_C2" (at 243.84 123.19 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1b3c5d32-ed34-5a56-8be0-10df540f436f"))
 )

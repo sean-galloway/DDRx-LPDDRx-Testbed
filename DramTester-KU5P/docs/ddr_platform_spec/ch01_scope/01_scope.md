@@ -43,6 +43,9 @@ recommendations on 2026-12-12.
 - DDR5 UDIMMs and SO-DIMMs: a DDR5 UDIMM is keyed and wired differently from
   an RDIMM (14 CA lines per subchannel and a 5 V input, against 7 CA lines
   and 12 V), so it would need its own socket.
-- LRDIMMs and NVDIMMs.
+- LRDIMMs and NVDIMMs. The DDR4 socket still wires the NVDIMM-N pins as
+  Antmicro's DDR4 tester does: SAVE_n and Presence reach FPGA balls; the
+  12 V feed and the forced-presence resistor are not fitted. These are hooks
+  only, not support.
 - A second memory channel: it needs a larger package (FFVD900, KU11P/KU15P)
   and is a later board.

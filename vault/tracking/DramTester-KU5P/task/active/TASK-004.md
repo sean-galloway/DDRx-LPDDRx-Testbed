@@ -400,3 +400,28 @@ fetched TE's drawings).
     or above VDD. This is not verified; measure it at bring-up. A separate
     VPP enable would need its own window comparators.
   - Also check the sheet's layout by eye (generated style, A2).
+
+### 2026-12-16: DDR4 NVDIMM-N pins
+
+The last three socket pins are now wired, as on Antmicro's DDR4 tester (its
+netlist: R186, R185, R157, TP10, balls AF22 and Y10). NVDIMMs stay out of
+scope (spec chapter 1); these are hooks only.
+
+- SAVE_n (pin 230): FPGA ball AE18, a free N12 ball in bank 64, so it runs
+  at VDDQ (1.2 V with DDR4, as Antmicro's 1.2 V ball). It is a pin-map row
+  (`build_pin_map.py`, net `CTRL.MEM_SAVE_n`) and LVCMOS12 in the DDR4 XDC
+  only. While the FPGA is unconfigured the ball floats, but the interlock
+  keeps the DDR4 socket unpowered then.
+- Presence (pin 57): `DDR4_PRESENCE`, ball AC14 (bank 84, 3.3 V, the last
+  free ball there), R320 47k to +3V3 (Antmicro: 100k; 47k is already on the
+  board), R321 0R to GND not fitted. It is in every generation's XDC.
+- 12V (pins 1, 145): `DDR4_12V`, test point TP28, R322 0R from VDC not
+  fitted. Fitting R322 feeds 12 V to the socket around the interlock.
+- Parts are on the legacy SPD sheet (13 parts). `check_netlist.py` checks
+  that sheet's table too (31 pins, 0 errors; new negative control: the
+  presence pull-up expected on GND). Socket pins: 0 errors, nothing OPEN.
+- Vivado I/O DRC: DDR4 158 ports, DDR3/DDR3L/DDR2 153 each, 0 violations;
+  negative control 4.
+- ERC: `pin_not_connected` 3 -> 0, `isolated_pin_label` 2 -> 0, footprint
+  links 743 -> 747 (R320-R322 and TP28, Antmicro's libraries). What is left
+  is the footprint-link class and the MODE2 label clash (step 3 waivers).

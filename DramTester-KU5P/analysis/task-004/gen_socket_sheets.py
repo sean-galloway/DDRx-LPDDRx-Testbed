@@ -12,6 +12,7 @@ Every socket pin gets the board net socket_nets.csv names for it:
     VDDSPD, SA0-SA2      power symbols: the socket's SPD rail (SPD_RAIL) and
                          its address strap (SPD_SA; a 1 bit ties to VDDSPD)
     SCL, SDA, EVENT_n    global labels, joined to the legacy SPD sheet
+    12V, Presence        (DDR4 NVDIMM-N) global labels DDR4_12V, DDR4_PRESENCE, same sheet
                          (gen_spd_sheet.py) and the FPGA balls there
     anything else        hierarchical label = a sheet pin on the DDR5 sheet:
                          module supplies for now. Those pins are left open
@@ -163,7 +164,13 @@ def spd_pin(gen: str, net: str) -> tuple[str, str] | None:
         return "glabel", f"{SPD_BUS[gen]}_{net}"
     if net == "EVENT_n":
         return "glabel", f"{gen}_EVENT_n"
+    if net in NVDIMM_LABEL:            # DDR4 NVDIMM-N pins, wired on the legacy SPD sheet
+        return "glabel", f"{gen}_{NVDIMM_LABEL[net]}"
     return None
+
+
+# DDR4 NVDIMM-N pins as on Antmicro's DDR4 tester (12V and SAVE_n: SAVE_n is in pin_map.csv, AE18).
+NVDIMM_LABEL = {"12V": "12V", "Presence": "PRESENCE"}
 
 
 def classify(net: str, members: set[str]) -> str:
@@ -280,7 +287,6 @@ def sheet(s: Sock, members: set[str]) -> tuple[str, list[str]]:
 
 # Module supply sheet pins -> the per-socket rail's global label in the DDR5 sheet. VDDQ is VDD on
 # every legacy module; DDR3's VREFCA and VREFDQ share one buffered reference (TPS51200 REFOUT).
-# 12V, Presence and SAVE_n (DDR4 NVDIMM-only pins) stay open: a later item.
 SUPPLY_LABEL = {"VDD": "VDD_{g}", "VDDQ": "VDD_{g}", "VTT": "VTT_{g}", "VREFCA": "VREF_{g}",
                 "VREFDQ": "VREF_{g}", "VPP": "VPP_{g}"}
 SUPPLY_PINS = tuple(SUPPLY_LABEL)
@@ -335,7 +341,7 @@ def strip_generated(text: str) -> str:
     return "".join(out)
 
 
-EXTRA_CTRL = ("MEM_A17", "MEM_C2")
+EXTRA_CTRL = ("MEM_A17", "MEM_C2", "MEM_SAVE_n")
 FPGA_SHEET = KICAD / "fpga-hp-banks.kicad_sch"
 FPGA_LIB = "antmicroFPGAChips:XCAU25P-2FFVB676I"
 

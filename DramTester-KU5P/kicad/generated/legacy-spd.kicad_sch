@@ -531,6 +531,233 @@
 			)
 			(embedded_fonts no)
 		)
+    (symbol "antmicroResistors0402:R_0R_0402"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 20.32 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "R_0R_0402"
+				(at 20.32 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "antmicro-footprints:R_0402_1005Metric"
+				(at 20.32 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C301.pdf"
+				(at 20.32 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Description" "SMD Chip Resistor, Jumper, 0 ohm, 100 mW, 0402 [1005 Metric], Thick Film, General Purpose"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "ERJ2GE0R00X"
+				(at 20.32 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Manufacturer" "Panasonic"
+				(at 20.32 -22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "License" "Apache-2.0"
+				(at 20.32 -25.4 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Author" "Antmicro"
+				(at 20.32 -27.94 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Val" "0R"
+				(at 20.32 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Tolerance" ""
+				(at 20.32 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Current" "1A"
+				(at 20.32 -30.48 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "ki_keywords" "0402, SMT, RESISTOR, PASSIVE"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0R_0402_0_1"
+				(rectangle
+					(start 0.635 0.889)
+					(end 4.445 -0.889)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_0R_0402_1_1"
+				(pin passive line
+					(at 0 0 0)
+					(length 0.635)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 0.635)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
     (symbol "antmicroResistors0402:R_10k_0402"
 			(pin_numbers
 				(hide yes)
@@ -706,6 +933,220 @@
 				)
 			)
 			(symbol "R_10k_0402_1_1"
+				(pin passive line
+					(at 0 0 0)
+					(length 0.635)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 0.635)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+    (symbol "antmicroResistors0402:R_47k_0402"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 20.32 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "R_47k_0402"
+				(at 20.32 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "antmicro-footprints:R_0402_1005Metric"
+				(at 20.32 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Datasheet" "https://www.bourns.com/docs/product-datasheets/cr.pdf"
+				(at 20.32 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Description" "SMD Chip Resistor, 47 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "CR0402-FX-4702GLF"
+				(at 20.32 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Manufacturer" "Bourns"
+				(at 20.32 -22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "License" "Apache-2.0"
+				(at 20.32 -25.4 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Author" "Antmicro"
+				(at 20.32 -27.94 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Val" "47k"
+				(at 20.32 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Tolerance" "1%"
+				(at 20.32 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "ki_keywords" "0402, SMT, RESISTOR, PASSIVE"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_47k_0402_0_1"
+				(rectangle
+					(start 0.635 0.889)
+					(end 4.445 -0.889)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_47k_0402_1_1"
 				(pin passive line
 					(at 0 0 0)
 					(length 0.635)
@@ -949,6 +1390,170 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+    (symbol "antmicroTestPoints:TP_1mm_SMD"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 15.24 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "TP_1mm_SMD"
+				(at 15.24 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "antmicro-footprints:TP_SMD_1mm"
+				(at 15.24 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Datasheet" ""
+				(at 17.78 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Description" "Test point 1mm SMD"
+				(at 15.24 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "MPN" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Author" "Antmicro"
+				(at 15.24 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "License" "Apache-2.0"
+				(at 15.24 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "ki_keywords" "TESTPOINT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TP_1mm_SMD_1_1"
+				(circle
+					(center 3.175 0)
+					(radius 0.635)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1271,6 +1876,131 @@
 			)
 			(embedded_fonts no)
 		)
+    (symbol "antmicropower:VDC"
+			(power global)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "VDC"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "VDC_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "VDC_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(hide yes)
+					(name "VDC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
   )
   (symbol (lib_id "antmicroLogicTranslatorsLevelShifters:PCA9517ADP") (at 101.6 63.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ce778559-de44-56fc-aefc-e182ae12798c")
     (property "Reference" "U50" (at 101.6 66.04 0) (effects (font (size 1.27 1.27))))
@@ -1486,4 +2216,72 @@
     (property "Datasheet" "" (at 132.08 132.08 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "05ce84f6-67bc-5f29-aca7-6a76a79772ef"))
     (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000061827943/b5ca4829-8e2c-549d-a172-deb926f64687" (reference "#PWR09414") (unit 1)))))
+  (symbol (lib_id "antmicroResistors0402:R_47k_0402") (at 177.8 101.6 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "804f228c-08e3-545c-9cc2-46049d7fe10f")
+    (property "Reference" "R320" (at 177.8 104.14 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R_47k_0402" (at 177.8 97.79 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "antmicro-footprints:R_0402_1005Metric" (at 177.8 95.25 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "https://www.bourns.com/docs/product-datasheets/cr.pdf" (at 177.8 92.71 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "CR0402-FX-4702GLF" (at 177.8 90.17 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Manufacturer" "Bourns" (at 177.8 87.63 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "d4fa547d-07ac-5117-8caf-412a624d971f"))
+    (pin "2" (uuid "a2f45a70-9bb4-52d9-a821-b6708cfa9d33"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000061827943/b5ca4829-8e2c-549d-a172-deb926f64687" (reference "R320") (unit 1)))))
+  (symbol (lib_id "antmicropower:+3V3") (at 177.8 101.6 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b93d2a94-518c-551c-8b41-58a147474d4f")
+    (property "Reference" "#PWR09415" (at 177.8 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Value" "+3V3" (at 177.8 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Footprint" "" (at 177.8 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "" (at 177.8 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "889fd37f-71d1-5abb-8105-ab2f78d93599"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000061827943/b5ca4829-8e2c-549d-a172-deb926f64687" (reference "#PWR09415") (unit 1)))))
+  (global_label "DDR4_PRESENCE" (shape bidirectional) (at 182.88 101.6 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "7ebb72ce-7a17-5fd0-96ae-76775fd60841")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 182.88 101.6 0) (effects (font (size 1.27 1.27))) (hide yes)))
+  (symbol (lib_id "antmicroResistors0402:R_0R_0402") (at 177.8 111.76 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp yes) (uuid "50076add-da1b-51f6-98cc-e69532390f76")
+    (property "Reference" "R321" (at 177.8 114.3 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R_0R_0402" (at 177.8 107.95 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "antmicro-footprints:R_0402_1005Metric" (at 177.8 105.41 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C301.pdf" (at 177.8 102.87 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "ERJ2GE0R00X" (at 177.8 100.33 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Manufacturer" "Panasonic" (at 177.8 97.79 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "7c00f93f-322a-5e0e-9cbf-f688746972ac"))
+    (pin "2" (uuid "b0090485-71fd-5e32-b467-46559e2e50ed"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000061827943/b5ca4829-8e2c-549d-a172-deb926f64687" (reference "R321") (unit 1)))))
+  (global_label "DDR4_PRESENCE" (shape bidirectional) (at 177.8 111.76 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a2c9d028-a890-5134-93a6-23e7b2383371")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 177.8 111.76 0) (effects (font (size 1.27 1.27))) (hide yes)))
+  (symbol (lib_id "antmicropower:GND") (at 182.88 111.76 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6af49e91-036b-5def-89c2-a537db0b5e5c")
+    (property "Reference" "#PWR09416" (at 182.88 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Value" "GND" (at 182.88 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Footprint" "" (at 182.88 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "" (at 182.88 111.76 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "1f2d51e0-e872-5c13-9987-fc3ed1e3f347"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000061827943/b5ca4829-8e2c-549d-a172-deb926f64687" (reference "#PWR09416") (unit 1)))))
+  (symbol (lib_id "antmicroResistors0402:R_0R_0402") (at 177.8 121.92 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp yes) (uuid "b3f8d8ae-e877-5968-a744-6471a922507a")
+    (property "Reference" "R322" (at 177.8 124.46 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R_0R_0402" (at 177.8 118.11 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "antmicro-footprints:R_0402_1005Metric" (at 177.8 115.57 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C301.pdf" (at 177.8 113.03 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "ERJ2GE0R00X" (at 177.8 110.49 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Manufacturer" "Panasonic" (at 177.8 107.95 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "1a61fe99-05bc-520f-94d1-48d52b813800"))
+    (pin "2" (uuid "60e8ab22-d75b-5859-8e13-0abf143649dc"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000061827943/b5ca4829-8e2c-549d-a172-deb926f64687" (reference "R322") (unit 1)))))
+  (symbol (lib_id "antmicropower:VDC") (at 177.8 121.92 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dadc95ae-fc9a-50c8-b08f-50bff4c64179")
+    (property "Reference" "#PWR09417" (at 177.8 121.92 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Value" "VDC" (at 177.8 121.92 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Footprint" "" (at 177.8 121.92 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "" (at 177.8 121.92 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "1d19d512-cdc5-58b2-a88e-81fe5019ac43"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000061827943/b5ca4829-8e2c-549d-a172-deb926f64687" (reference "#PWR09417") (unit 1)))))
+  (global_label "DDR4_12V" (shape bidirectional) (at 182.88 121.92 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "cc844ede-f09c-53b4-835c-da2fed43fedb")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 182.88 121.92 0) (effects (font (size 1.27 1.27))) (hide yes)))
+  (symbol (lib_id "antmicroTestPoints:TP_1mm_SMD") (at 177.8 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "59150a2c-a24f-5aaf-a9da-9419e32cd54a")
+    (property "Reference" "TP28" (at 177.8 134.62 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "TP_1mm_SMD" (at 177.8 128.27 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "antmicro-footprints:TP_SMD_1mm" (at 177.8 125.73 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "" (at 177.8 123.19 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "" (at 177.8 120.65 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Manufacturer" "" (at 177.8 118.11 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "5fc09474-13d7-5312-9bd6-c0816f44ad41"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000061827943/b5ca4829-8e2c-549d-a172-deb926f64687" (reference "TP28") (unit 1)))))
+  (global_label "DDR4_12V" (shape bidirectional) (at 177.8 132.08 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "da8532e5-5e85-5faf-a6b4-169f0fa2393a")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 177.8 132.08 0) (effects (font (size 1.27 1.27))) (hide yes)))
 )

@@ -16,7 +16,7 @@ generated artefact, never hand-edited:
 | Per-generation XDC + Vivado I/O DRC | `gen_xdc.py`, then `vivado -mode batch -source xdc/io_drc.tcl` | `xdc/<gen>.xdc`, `xdc/drc_<gen>.txt` |
 | DDR3/DDR2 socket footprints from TE drawings | `gen_dimm_footprints.py`, then `../../../.venv/bin/python check_dimm_footprints.py` | `DramTester-KU5P/kicad/lib/dramtester.pretty/` |
 | DDR3/DDR2 socket symbols from `socket_nets.csv` | `gen_dimm_symbols.py`, then `check_dimm_symbols.py` (pins vs CSV and footprint pads) | `DramTester-KU5P/kicad/lib/dramtester.kicad_sym` |
-| DDR4/DDR3/DDR2 socket sheets inside the DDR5 sheet, A17/C2 on the CTRL bus | `gen_socket_sheets.py`, then `check_netlist.py` (kicad-cli netlist vs `pin_map.csv`/`socket_nets.csv`) | `DramTester-KU5P/kicad/generated/*-socket.kicad_sch`, sheet symbols in `ddr5-rdimm.kicad_sch`, labels in `fpga-hp-banks.kicad_sch` |
+| DDR4/DDR3/DDR2 socket sheets inside the DDR5 sheet, A17/C2/SAVE_n on the CTRL bus | `gen_socket_sheets.py`, then `check_netlist.py` (kicad-cli netlist vs `pin_map.csv`/`socket_nets.csv`) | `DramTester-KU5P/kicad/generated/*-socket.kicad_sch`, sheet symbols in `ddr5-rdimm.kicad_sch`, labels in `fpga-hp-banks.kicad_sch` |
 | Legacy SPD bus sheet (PCA9517 for DDR4, pull-ups, FPGA bank 84 labels) | `gen_spd_sheet.py` after `gen_socket_sheets.py`, then `check_netlist.py` (SPD rails, straps, bus nodes; second negative control: a wrong strap must give 1 error) | `DramTester-KU5P/kicad/generated/legacy-spd.kicad_sch`, global labels in `fpga-hd-banks.kicad_sch` |
 | Power-IC footprints from TI land patterns (TPS546B24A RVF0040A, TPS51200 DRC0010J, TPS22990 DML0010A, TPS22918 DBV0006A) | `gen_ic_footprints.py`, then `../../../.venv/bin/python check_ic_footprints.py` (copper and paste shapes from the drawing vectors, pad-number labels; touching copper such as DML0010A's VOUT comb compared as one shape; negative controls: side columns 0.1 mm apart, comb teeth 0.06 mm short, a via 0.1 mm off) | `DramTester-KU5P/kicad/lib/dramtester_ic.pretty/` |
 | Power-IC symbols from TI pin tables | `gen_ic_symbols.py`, then `check_ic_symbols.py` (every pin vs the data-sheet pin-table text and the footprint pads; negative control: two names swapped gives 2 errors) | `DramTester-KU5P/kicad/lib/dramtester_ic.kicad_sym` |
@@ -100,7 +100,9 @@ label (`A.DQ0`) on each socket pin. KiCad joins a label to the bus member of
 the same name in that sheet without any bus entry or wire, so the generator
 needs no routing. A label that is not an alias member silently becomes a
 separate net, which is why `gen_socket_sheets.py` refuses a board net
-missing from the `DDR5_RDIMM` alias and `check_netlist.py` checks every pin
+missing from the `DDR5_RDIMM` alias (a new socket-only signal on a free ball,
+like DDR4's `SAVE_n`, goes into `EXTRA_CTRL` first, or the run stops half
+way and leaves a broken socket sheet) and `check_netlist.py` checks every pin
 against the net that holds its FPGA ball, rather than trusting the label
 text (negative control: two swapped DQ balls must give exactly 2 errors).
 SPD pins cross sheets on global labels (`LSPD_SCL`, `LSPD_2V5_SDA`,

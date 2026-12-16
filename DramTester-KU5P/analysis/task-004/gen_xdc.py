@@ -56,7 +56,7 @@ def kind(sig: str) -> str:
         return "dqs"
     if re.fullmatch(r"CK\d_[tc]", s):
         return "ck"
-    if s in ("RESET_n", "ALERT_n"):
+    if s in ("RESET_n", "ALERT_n", "SAVE_n"):
         return "cmos"
     return "ca"
 
@@ -64,7 +64,8 @@ def kind(sig: str) -> str:
 # Legacy SPD bus and module thermal events, bank 84 at 3.3 V (gen_spd_sheet.py):
 # in every generation's XDC, since software reads every socket's SPD first.
 SPD_PORTS = {"LSPD_SCL": ("lspd_scl", "INOUT"), "LSPD_SDA": ("lspd_sda", "INOUT"),
-             "DDR4_EVENT_n": ("ddr4_event_n", "IN"), "DDR3_EVENT_n": ("ddr3_event_n", "IN")}
+             "DDR4_EVENT_n": ("ddr4_event_n", "IN"), "DDR3_EVENT_n": ("ddr3_event_n", "IN"),
+             "DDR4_PRESENCE": ("ddr4_presence", "IN")}
 
 
 # Interlock socket selects, bank 84 at 3.3 V (gen_interlock_sheet.py): in every XDC, since the
@@ -77,7 +78,7 @@ def spd_lines() -> tuple[list[str], list[str]]:
     from gen_interlock_sheet import SEL_BALLS
     from gen_spd_sheet import FPGA_BALLS
     xdc, ports = [], []
-    for title, balls, names in (("legacy SPD bus and EVENT_n, bank 84 (3.3 V)", FPGA_BALLS, SPD_PORTS),
+    for title, balls, names in (("legacy SPD bus, EVENT_n and DDR4 presence, bank 84 (3.3 V)", FPGA_BALLS, SPD_PORTS),
                                 ("interlock socket selects, bank 84 (3.3 V)", SEL_BALLS, ILK_PORTS)):
         xdc += ["", f"# {title}"]
         for ball, net in balls.items():
