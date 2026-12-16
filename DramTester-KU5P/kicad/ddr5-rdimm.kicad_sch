@@ -15626,12 +15626,6 @@
 		(uuid "ed954bd4-eed3-4770-a522-0b3865195375")
 	)
 	(junction
-		(at 226.06 60.96)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0ae975d9-0962-400d-9161-3fbec6df1846")
-	)
-	(junction
 		(at 215.9 102.87)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -15672,12 +15666,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7e5892f0-ba5e-478a-90ef-d4f662ea9f4f")
-	)
-	(junction
-		(at 226.06 110.49)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c38a1282-503e-45bf-a0a3-fd4a7321249b")
 	)
 	(junction
 		(at 215.9 82.55)
@@ -17992,16 +17980,6 @@
 		)
 		(uuid "35accf11-a0ec-4fd9-bde5-5599a30af613")
 	)
-	(wire
-		(pts
-			(xy 226.06 60.96) (xy 226.06 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "35ffd5b4-1619-4f05-99f7-fb837856caff")
-	)
 	(bus
 		(pts
 			(xy 68.58 119.38) (xy 68.58 121.92)
@@ -19881,16 +19859,6 @@
 			(type default)
 		)
 		(uuid "a5f8afc6-16cb-486c-b798-6a4603addc63")
-	)
-	(wire
-		(pts
-			(xy 226.06 110.49) (xy 226.06 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a67334b6-93ba-4ce3-b942-0f14aed64438")
 	)
 	(bus
 		(pts
@@ -35844,4 +35812,8 @@
 		(property "Sheetfile" "generated/legacy-spd.kicad_sch" (at 411.48 320.64 0) (effects (font (size 1.27 1.27)) (justify left top)))
 		(instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000061827943" (page "22"))))
 	)
+	(global_label "DDR5_EN_RTN" (shape bidirectional) (at 226.06 55.88 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a9b84e53-229b-5a13-b75c-a095a88cb4f3")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 226.06 55.88 0) (effects (font (size 1.27 1.27))) (hide yes)))
+	(global_label "DDR5_EN_RTN" (shape bidirectional) (at 226.06 106.68 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "de403f99-5982-5484-9457-43fdf4e3ca03")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 226.06 106.68 0) (effects (font (size 1.27 1.27))) (hide yes)))
 )

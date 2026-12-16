@@ -145,6 +145,109 @@ def check_vdd(nets: dict, parts: list, external: dict = VDD_EXTERNAL) -> list[st
     return errs
 
 
+# The interlock sheet's external nets -> a node on that net in the rest of the design.
+ILK_EXTERNAL = {"VDD_DIMM": ("U51", "33"), "VDD_DIMM_PG": ("U51", "1"), "VDDQ": ("U34", "AA21"),
+                "VTT_DDR4_EN": ("U52", "7"), "VTT_DDR3_EN": ("U53", "7"),
+                "VDD_DDR4": ("U52", "2"), "VDD_DDR3": ("U53", "2"), "VDD_DDR2": ("U54", "2")}
+
+
+def check_interlock(nets: dict, parts: list, sel: dict, ddr5_fets: dict) -> list[str]:
+    """The interlock sheet's table (check_vdd), plus what it must reach outside the sheet: the
+    FPGA select balls, and Antmicro's DDR5 enable FETs' sources (their gate pull-downs stay on GND)."""
+    where = {node: name for name, nodes in nets.items() for node in nodes}
+    errs = check_vdd(nets, parts, ILK_EXTERNAL)
+    for ball, name in sel.items():
+        if where.get((FPGA, ball)) != name:
+            errs.append(f"ball {ball}: on {where.get((FPGA, ball))}, expect {name}")
+    for ref, pull in (("Q25", "R240"), ("Q26", "R245")):
+        if ref in ddr5_fets and where.get((ref, "2")) != "DDR5_EN_RTN":
+            errs.append(f"{ref} source on {where.get((ref, '2'))}, expect DDR5_EN_RTN")
+        if where.get((pull, "1")) != "GND":
+            errs.append(f"{pull} (the {ref} gate pull-down) on {where.get((pull, '1'))}, expect GND")
+    return errs
+
+
+def interlock_logic(nets: dict, parts: list) -> list[str]:
+    """Evaluate the interlock from the netlist for every input combination and compare with the
+    spec (chapter 4): EN_<g> high exactly when the master switch is on, VDD_DIMM reports power
+    good, the FPGA selects g, and VDD_DIMM and VDDQ are both inside g's window; the DDR5 enable
+    FETs' sources reach GND exactly when the master switch is on and VDDQ is inside DDR5's window.
+
+    Node model (open-drain wired-AND): a net is high when a resistor ties it to +3V3 or to a high
+    select ball and nothing pulls it low; pull-downs are a TPS3700 output whose window is violated,
+    a BSS138 drain whose gate is high and source low, the master switch (pin 1 to pin 6 = GND) when
+    on, and the TPS546B24A PGD pin when power is bad. 47k to GND only holds an undriven net low."""
+    import itertools
+    where = {node: name for name, nodes in nets.items() for node in nodes}
+    lib = {ref: l for ref, l, _, _ in parts}
+    tbl = {ref: c for ref, _, _, c in parts}
+    refs_on = defaultdict(set)
+    for name, nodes in nets.items():
+        for ref, pin in nodes:
+            refs_on[name].add((ref, pin))
+    fets = [ref for ref in lib if lib[ref].endswith("BSS138PW")] + ["Q25", "Q26"]
+    # the logic nets: every net an interlock part or Antmicro's Q25/Q26 touches, plus VDD_DIMM_PG;
+    # resistors from the whole design (R274, VDD_DIMM_PG's pull-up, is on the VDD sheet)
+    logic = {where.get((ref, pin)) for ref, _, _, c in parts for pin in c} | \
+            {where.get((q, p)) for q in ("Q25", "Q26") for p in "123"} | {"VDD_DIMM_PG"}
+    logic.discard(None)
+    rrefs = {ref for name in logic for ref, _ in nets[name] if re.fullmatch(r"R\d+", ref)}
+    res = [(ref, where.get((ref, "1")), where.get((ref, "2"))) for ref in sorted(rrefs)]
+    wins = {ref: tbl[ref]["3"][1] for ref in lib if lib[ref].endswith("TPS3700")}       # WA_<rail>_<g>
+    sw = next(ref for ref in lib if lib[ref].endswith("TPS22990") and tbl[ref]["8"][1] == "VDD_DDR4")
+    en = {g: where[(ref, "5")] for ref in lib if lib[ref].endswith("TPS22990")
+          for g in [tbl[ref]["8"][1].split("_")[1]]}
+    vpp = next(where[(ref, "3")] for ref in lib if lib[ref].endswith("TPS22918"))
+    master = next(where[(ref, "1")] for ref in lib if lib[ref].endswith("CVS-03B"))
+    errs = []
+    gens = ("DDR4", "DDR3", "DDR2")
+    if vpp != en["DDR4"]:
+        errs.append(f"VPP switch ON on {vpp}, not on {en['DDR4']} (with {sw})")
+    for bits in itertools.product((0, 1), repeat=12):
+        m_on, pg = bits[0], bits[1]
+        sel = dict(zip(gens, bits[2:5])); vdd_ok = dict(zip(gens, bits[5:8])); vcco_ok = dict(zip(gens, bits[8:11]))
+        ok5 = bits[11]
+        good = {f"VDD_{g}": vdd_ok[g] for g in gens} | {f"VCCO_{g}": vcco_ok[g] for g in gens} | {"VCCO_DDR5": ok5}
+        high = {"+3V3": 1, "GND": 0} | {f"ILK_SEL_{g}": sel[g] for g in gens}
+        val: dict = {}
+        for _ in range(8):                       # to a fixed point
+            new = {}
+            for net in logic:
+                if net in high:
+                    new[net] = high[net]
+                    continue
+                up = any((a == net and val.get(b, high.get(b, 0)) and b != "GND") or
+                         (b == net and val.get(a, high.get(a, 0)) and a != "GND") for _, a, b in res
+                         if (a == net or b == net) and "GND" not in (a, b))
+                down = False
+                for ref, pin in refs_on[net]:
+                    if ref in wins and pin in ("1", "6") and not good[wins[ref][3:]]:
+                        down = True
+                    if ref in fets and pin == "3":
+                        g_, s_ = where.get((ref, "1")), where.get((ref, "2"))
+                        if val.get(g_, high.get(g_, 0)) and not val.get(s_, high.get(s_, 0)):
+                            down = True
+                    if net == master and m_on:
+                        down = True
+                    if (ref, pin) == ("U51", "1") and not pg:
+                        down = True
+                new[net] = int(up and not down)
+            if new == val:
+                break
+            val = new
+        for g in gens:
+            want = m_on and pg and sel[g] and vdd_ok[g] and vcco_ok[g]
+            if bool(val[en[g]]) != bool(want):
+                errs.append(f"{bits}: EN {g} {val[en[g]]}, expect {int(bool(want))}")
+        rtn = val.get(where.get(("Q25", "2")), 0) == 0 and any(
+            where.get((q, "3")) == where.get(("Q25", "2")) and val.get(where.get((q, "1")), 0) and
+            where.get((q, "2")) == "GND" for q in fets)
+        if rtn != bool(m_on and ok5):
+            errs.append(f"{bits}: DDR5 enable return {'grounded' if rtn else 'open'}, expect "
+                        f"{'grounded' if m_on and ok5 else 'open'}")
+    return errs
+
+
 def main() -> int:
     nets = netlist()
     rows = list(csv.DictReader(open(HERE / "socket_nets.csv")))
@@ -179,8 +282,29 @@ def main() -> int:
     bad_t = [(r, l, xy, {**c, "6": ("glabel", "VTT_DDR4")} if r == "U52" else c) for r, l, xy, c in tparts]
     tctl = check_vdd(nets, bad_t, {})
     print(f"NEGATIVE-CONTROL (U52 REFOUT expected on VTT_DDR4): {len(tctl) - len(terrs)} new errors (must be >= 1)")
+    import gen_interlock_sheet as ilk
+    iparts = ilk.parts()
+    ierrs = check_interlock(nets, iparts, ilk.SEL_BALLS, ilk.DDR5_FETS)
+    print(f"Interlock sheet: {sum(len(p[3]) for p in iparts)} pins of {len(iparts)} parts checked; {len(ierrs)} errors"
+          + "".join(f"\n  ERROR {e}" for e in ierrs[:20]))
+    # a divider resistor expected on the other window's tap, and the DDR2 select on the DDR3 ball
+    r1 = next(r for r, l, _, c in iparts if l.endswith("R_28k_0402"))
+    bad_i = [(r, l, xy, {**c, "2": ("label", "WB_VDD_DDR4")} if r == r1 else c) for r, l, xy, c in iparts]
+    ictl = check_interlock(nets, bad_i, {**ilk.SEL_BALLS, "AB14": "ILK_SEL_DDR2"}, ilk.DDR5_FETS)
+    print(f"NEGATIVE-CONTROL ({r1} on the wrong tap, DDR2 select expected on AB14): "
+          f"{len(ictl) - len(ierrs)} new errors (must be >= 2)")
+    lerrs = interlock_logic(nets, iparts)
+    print(f"Interlock logic: 4096 input combinations; {len(lerrs)} errors" + "".join(f"\n  ERROR {e}" for e in lerrs[:8]))
+    # negative control: the inhibit FET's source on GND instead of MASTER_n (the master switch bypassed)
+    qpg = next(r for r, l, _, c in iparts if l.endswith("BSS138PW") and c["1"][1] == "VDD_DIMM_PG")
+    mn = next(k for k, v in nets.items() if (qpg, "2") in v)
+    bad_n = {k: set(v) for k, v in nets.items()}
+    bad_n[mn].discard((qpg, "2")); bad_n["GND"].add((qpg, "2"))
+    lctl = interlock_logic(bad_n, iparts)
+    print(f"NEGATIVE-CONTROL ({qpg} source on GND, master switch bypassed): {len(lctl)} errors (must be > 0)")
     ok = (not errs and len(ctl) - len(errs) == 2 and len(ctl2) - len(errs) == 1
-          and not verrs and len(vctl) > len(verrs) and not terrs and len(tctl) > len(terrs))
+          and not verrs and len(vctl) > len(verrs) and not terrs and len(tctl) > len(terrs)
+          and not ierrs and len(ictl) - len(ierrs) >= 2 and not lerrs and len(lctl) > 0)
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 

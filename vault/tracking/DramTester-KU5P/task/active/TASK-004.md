@@ -349,3 +349,48 @@ fetched TE's drawings).
   Antmicro's outline (165 x 98.25 mm, from the PCB's Edge.Cuts) if needed
   (spec chapter 7, choice 12). Layout uses that room only where the four
   sockets, the per-socket supplies and the interlock need it.
+
+### 2026-12-16: the interlock
+
+- `gen_interlock_sheet.py` writes `kicad/generated/dimm-interlock.kicad_sch`
+  (page 25, under Supply, 68 parts) to spec chapter 4:
+  - TPS22990 U55/U59/U62 per legacy socket: VDD_DIMM to VDD_<g>, CT 10 nF
+    (about 0.2 ms rise), PG on VTT_<g>_EN with 10k to +3V3 (DDR2's PG to
+    GND); TPS22918 U58 for VPP_DDR4 from +2V5_AUX (CT and QOD open).
+  - TPS3700 per socket on VDD_DIMM and on VDDQ, plus one for DDR5 VCCO.
+    Dividers are E192 0.1 % thin film, cloned from Antmicro's Yageo
+    RT0402 part. The nominal edges are within 0.1 % of the windows; each
+    edge can move about 1.3 % with the comparator's 1 % reference.
+  - Enables are wired-AND nodes: FPGA select (AB15/AB14/AC13, 4.7k in,
+    47k down; PUDC_B is strapped high, so the pins float until
+    configured), both windows, and a BSS138 on ILK_INH. ILK_INH is low only
+    while the CVS-03B master switch SW6 is on and VDD_DIMM_PG is good.
+  - DDR5: a BSS138 in series with the sources of Antmicro's Q25/Q26, gated
+    by the DDR5 window and the master switch.
+- Edits outside the sheet: VTT EN pull-downs dropped (PG drives EN), a
+  PWR_FLAG on VDD_DIMM, the Q25/Q26 source stubs on `ddr5-rdimm`, and
+  the select labels on `fpga-hd-banks`. The XDCs gain `ilk_sel_ddr4/3/2`
+  (LVCMOS33); the Vivado I/O DRC is 0 violations for every generation, and
+  the negative control is 4.
+- Parts from drawings: footprints TI_DML0010A (the VOUT comb and the VIN
+  pad are solder-mask defined) and TI_DBV0006A match TI's vectors to
+  0.0000 mm. There are three negative controls. Symbols TPS22990, TPS22918
+  and TPS3700 match the pin tables, with a TPS3700 OUTA/OUTB swap as the
+  control.
+- `check_netlist.py`: 206 interlock pins, 0 errors. The enable logic is
+  evaluated from the netlist for all 4096 combinations of master, power
+  good, selects and windows, with 0 errors. Bypassing the master switch
+  gives 384 errors.
+- ERC: the VLDOIN `power_pin_not_driven` errors are gone; footprint links
+  750 (7 of them the TPS3700s); otherwise the same as before.
+- **Waiting:** the TPS3700 footprint needs TI's DDC0006A drawing (the data
+  sheet has no package pages).
+- **Step 4 review:** the DDR4 power-down order. VDD and VPP share
+  EN_DDR4, so every turn-off opens both at once.
+  - Power-up: VPP leads, since the TPS22918's rise with CT open is faster
+    than the TPS22990's 0.2 ms.
+  - Power-down: VDD discharges through the TPS22990's 218-ohm quick
+    discharge, and VPP has none, so VPP should decay more slowly and stay at
+    or above VDD. This is not verified; measure it at bring-up. A separate
+    VPP enable would need its own window comparators.
+  - Also check the sheet's layout by eye (generated style, A2).

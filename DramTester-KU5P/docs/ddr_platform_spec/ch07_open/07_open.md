@@ -14,7 +14,7 @@ defaults until the named task confirms or changes them.
 | 4 | Bank 67 on VDDQ | keep 1.8 V / move to VDDQ | keep 1.8 V (choice 3 does not need bank 67) | follows 3 and the UG571 LVDS check |
 | 5 | Socket order | DDR5, DDR4, DDR3, DDR2 from the FPGA outward, or another order | DDR2, DDR3, DDR4, DDR5 from the FPGA outward (chapter 6; replaces draft 0.1's DDR5-first default) | TASK-009, then the Micro Architect |
 | 6 | Keep PCIe x8 | keep / drop | keep (no HP pins used; host bandwidth) | settled 2026-12-12: keep |
-| 7 | Interlock circuit | window comparator on VDDQ / per-generation fixed regulators / other | window comparator | TASK-004 |
+| 7 | Interlock circuit | window comparator on VDDQ / per-generation fixed regulators / other | window comparators per socket on VDD and VCCO, load switch per socket (chapter 4, Interlock) | built in TASK-004, 2026-12-16; review in TASK-004 step 4 |
 | 8 | DDR3L | support (1.35 V) / DDR3 only | support: VDDQ is programmable, it costs nothing on the board | settled 2026-12-12: support |
 | 9 | Gateware per generation | one bitstream per generation / one with all four PHYs | one per generation to start | gateware, not the board |
 | 10 | Module set to buy | per generation: 1R and 2R RDIMM with ECC, a 4R RDIMM (DDR3/DDR4), a UDIMM; DDR5 EC8 x4 for Reed-Solomon | as listed | settled 2026-12-12: as listed |

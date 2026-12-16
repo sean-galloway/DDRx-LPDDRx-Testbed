@@ -18,11 +18,22 @@ generated artefact, never hand-edited:
 | DDR3/DDR2 socket symbols from `socket_nets.csv` | `gen_dimm_symbols.py`, then `check_dimm_symbols.py` (pins vs CSV and footprint pads) | `DramTester-KU5P/kicad/lib/dramtester.kicad_sym` |
 | DDR4/DDR3/DDR2 socket sheets inside the DDR5 sheet, A17/C2 on the CTRL bus | `gen_socket_sheets.py`, then `check_netlist.py` (kicad-cli netlist vs `pin_map.csv`/`socket_nets.csv`) | `DramTester-KU5P/kicad/generated/*-socket.kicad_sch`, sheet symbols in `ddr5-rdimm.kicad_sch`, labels in `fpga-hp-banks.kicad_sch` |
 | Legacy SPD bus sheet (PCA9517 for DDR4, pull-ups, FPGA bank 84 labels) | `gen_spd_sheet.py` after `gen_socket_sheets.py`, then `check_netlist.py` (SPD rails, straps, bus nodes; second negative control: a wrong strap must give 1 error) | `DramTester-KU5P/kicad/generated/legacy-spd.kicad_sch`, global labels in `fpga-hd-banks.kicad_sch` |
-| Power-IC footprints from TI land patterns (TPS546B24A RVF0040A, TPS51200 DRC0010J) | `gen_ic_footprints.py`, then `../../../.venv/bin/python check_ic_footprints.py` (copper and paste shapes from the drawing vectors, pad-number labels; negative control: side columns 0.1 mm apart must fail) | `DramTester-KU5P/kicad/lib/dramtester_ic.pretty/` |
+| Power-IC footprints from TI land patterns (TPS546B24A RVF0040A, TPS51200 DRC0010J, TPS22990 DML0010A, TPS22918 DBV0006A) | `gen_ic_footprints.py`, then `../../../.venv/bin/python check_ic_footprints.py` (copper and paste shapes from the drawing vectors, pad-number labels; touching copper such as DML0010A's VOUT comb compared as one shape; negative controls: side columns 0.1 mm apart, comb teeth 0.06 mm short, a via 0.1 mm off) | `DramTester-KU5P/kicad/lib/dramtester_ic.pretty/` |
 | Power-IC symbols from TI pin tables | `gen_ic_symbols.py`, then `check_ic_symbols.py` (every pin vs the data-sheet pin-table text and the footprint pads; negative control: two names swapped gives 2 errors) | `DramTester-KU5P/kicad/lib/dramtester_ic.kicad_sym` |
 | DIMM VDD regulator sheet (TPS546B24A) under Antmicro's Supply sheet | `gen_vdd_sheet.py`, then `check_netlist.py` (every pin of the connection table on one net per name, distinct names apart, PWR.SCL/SDA, EN3 and VDC reaching Antmicro's U19/U20 nets; negative control) | `DramTester-KU5P/kicad/generated/dimm-vdd.kicad_sch`, sheet symbol in `supply.kicad_sch` |
 | VTT/VREF sheet (TPS51200 per socket) under Antmicro's Supply sheet; socket supply pins on per-socket global labels (VDD_/VTT_/VREF_/VPP_<gen>) | `gen_vtt_sheet.py` after `gen_socket_sheets.py`, then `check_netlist.py` (socket supply pins on their rail; every VTT sheet pin, global labels on the net of that name; negative control) | `DramTester-KU5P/kicad/generated/dimm-vtt.kicad_sch`, sheet symbol in `supply.kicad_sch`, labels in `ddr5-rdimm.kicad_sch` |
+| DIMM interlock sheet (TPS22990 per socket, TPS22918 VPP, TPS3700 windows, master switch, DDR5 gating) under Antmicro's Supply sheet; FPGA select labels; Q25/Q26 sources onto DDR5_EN_RTN | `gen_interlock_sheet.py` after `gen_vtt_sheet.py`, then `check_netlist.py` (every interlock pin; select balls; the enable logic evaluated from the netlist for all 4096 input combinations; negative control: master switch bypassed) | `DramTester-KU5P/kicad/generated/dimm-interlock.kicad_sch`, edits in `fpga-hd-banks`, `ddr5-rdimm`, `supply` |
 | Drop blocks from Antmicro's hand-drawn sheets (Ethernet, HDMI + SD, HyperRAM) and retarget U20 output 4 | `drop_blocks.py` (idempotent), then `check_drop_blocks.py` (netlist diff against the base commit: dropped parts gone, every freed ball alone, every other node with the same neighbours; two negative controls) | edits in place; `hyperram-flash.kicad_sch` becomes `qspi-flash.kicad_sch` |
+
+Regenerate in this order: `gen_socket_sheets.py`, `gen_spd_sheet.py`,
+`gen_vdd_sheet.py`, `gen_vtt_sheet.py`, `gen_interlock_sheet.py`. Each
+replaces its own items by uuid and appends them to a sheet it shares
+(`fpga-hd-banks`, `supply`), so a different order gives the same content in
+a different item order: a diff that is all moves, not a change.
+
+A TI data sheet can lack its package pages (TPS3700 has none for DDC0006A).
+Then the footprint waits for TI's standalone package drawing, and
+`check_ic_symbols.py` reports it PENDING, never passed.
 
 ## Sources
 

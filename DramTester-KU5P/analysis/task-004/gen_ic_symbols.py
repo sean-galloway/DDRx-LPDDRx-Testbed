@@ -3,6 +3,10 @@
 
     TPS546B24A  SLUSE15A section 5, Figure 5-1 and Pin Functions (40 pins + thermal pad 41 = PGND)
     TPS51200    SLUS812E Table 4-1 (10 pins + thermal pad 11 = PGND)
+    TPS22990    SLVSDK1C section 6, Pin Functions (10 pins + thermal pad 11 = VIN)
+    TPS22918    SLVSD76C section 5, Pin Functions (DBV, 6 pins)
+    TPS3700     SBVS187G section 5, Pin Functions (DDC column, 6 pins); footprint TI_DDC0006A waits on
+                TI's DDC0006A drawing (the data sheet carries no mechanical pages)
 
 Writes ../../kicad/lib/dramtester_ic.kicad_sym; check_ic_symbols.py compares
 every pin with the data-sheet text and the footprint pads.
@@ -68,7 +72,32 @@ SLC1175_301 = Ic(
     "SLC1175-301MEC", "300 nH 0.24 mOhm shielded power inductor, Isat 27 A (10 % drop), Irms 58 A (20 C rise) (Document 838-1)",
     left=(("1", "1", "passive"),), right=(("2", "2", "passive"),), manufacturer="Coilcraft", ref="L", width=7.62)
 
-ICS = (TPS546B24A, TPS51200, SLC1175_301)
+TPS22990 = Ic(
+    "TPS22990", "dramtester_ic:TI_DML0010A", "https://www.ti.com/lit/ds/symlink/tps22990.pdf",
+    "TPS22990DMLR", "10 A 3.9 mOhm load switch, VIN 0.6 V-VBIAS, adjustable rise time, PG, quick discharge (SLVSDK1C)",
+    left=(("3", "VIN", "power_in"), ("11", "VIN", "power_in"), ("4", "VBIAS", "power_in"), ("5", "ON", "input"),
+          ("1", "CT", "passive"), ("2", "NC", "no_connect")),
+    right=(("8", "VOUT", "power_out"), ("9", "VOUT", "power_out"), ("10", "VOUT", "power_out"),
+           ("7", "PG", "open_collector"), ("6", "GND", "power_in")),
+)
+
+TPS22918 = Ic(
+    "TPS22918", "dramtester_ic:TI_DBV0006A", "https://www.ti.com/lit/ds/symlink/tps22918.pdf",
+    "TPS22918DBVR", "2 A 52 mOhm load switch, VIN 1-5.5 V, adjustable rise time and quick discharge (SLVSD76C)",
+    left=(("1", "VIN", "power_in"), ("3", "ON", "input"), ("4", "CT", "passive")),
+    right=(("6", "VOUT", "power_out"), ("5", "QOD", "passive"), ("2", "GND", "power_in")),
+    width=20.32,
+)
+
+TPS3700 = Ic(
+    "TPS3700", "dramtester_ic:TI_DDC0006A", "https://www.ti.com/lit/ds/symlink/tps3700.pdf",
+    "TPS3700DDCR", "Window comparator, 400 mV reference 1 %, open-drain over/undervoltage outputs (SBVS187G)",
+    left=(("5", "VDD", "power_in"), ("3", "INA+", "input"), ("4", "INB-", "input"), ("2", "GND", "power_in")),
+    right=(("1", "OUTA", "open_collector"), ("6", "OUTB", "open_collector")),
+    width=20.32,
+)
+
+ICS = (TPS546B24A, TPS51200, SLC1175_301, TPS22990, TPS22918, TPS3700)
 
 
 def _pin(num: str, name: str, etype: str, x: float, y: float, rot: int, hidden: bool) -> str:
@@ -154,11 +183,34 @@ def capacitor(name: str, text: str, val: str, diel: str, mpn: str) -> str:
     return "  " + b
 
 
+# 0.1 % 0402 thin-film resistors for the interlock's window dividers: Antmicro's R_3k4_0402 symbol
+# (Apache-2.0, Yageo RT0402BRD073K4L, thin film 0.1 %) with the value and the Yageo code changed
+# (RT0402BRD07 + value + L, as in Antmicro's entry). E192 values.
+PRECISION = {"37k": "37 kohm", "1k2": "1.2 kohm", "10k2": "10.2 kohm", "45k9": "45.9 kohm",
+             "3k97": "3.97 kohm", "16k9": "16.9 kohm", "28k": "28 kohm", "1k43": "1.43 kohm",
+             "13k7": "13.7 kohm", "33k6": "33.6 kohm", "1k26": "1.26 kohm", "19k1": "19.1 kohm"}
+
+
+def precision(name: str, text: str) -> str:
+    import re
+    from gen_socket_sheets import board_symbol
+    b = board_symbol("antmicroResistors0402:R_3k4_0402")
+    new = f"R_{name}_0402"
+    b = b.replace('(symbol "antmicroResistors0402:R_3k4_0402"', f'(symbol "{new}"', 1)
+    b = b.replace("R_3k4_0402_", f"{new}_").replace('"R_3k4_0402"', f'"{new}"')
+    b = b.replace("3.4 kohm", text).replace("RT0402BRD073K4L", f"RT0402BRD07{name.upper()}L")
+    b = re.sub(r'\(property "Val" "3k4"', f'(property "Val" "{name}"', b)
+    if f"RT0402BRD07{name.upper()}L" not in b or text not in b:
+        raise SystemExit(f"{new}: clone did not take")
+    return "  " + b
+
+
 def main() -> None:
     lib = ['(kicad_symbol_lib (version 20231120) (generator "gen_ic_symbols.py")']
     lib += [symbol(ic) for ic in ICS]
     lib += [resistor(n, txt, code) for n, (txt, code) in RESISTORS.items()]
     lib += [capacitor(n, *v) for n, v in CAPACITORS.items()]
+    lib += [precision(n, txt) for n, txt in PRECISION.items()]
     OUT.write_text("\n".join(lib + [")"]) + "\n")
     for ic in ICS:
         print(f"{ic.name}: {sum(1 for p in ic.left + ic.right if p[0])} pins")

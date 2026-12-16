@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""TASK-004: the DIMM interlock sheet (spec chapter 4, Interlock), a child of Antmicro's Supply sheet.
+
+Per legacy socket g (DDR4, DDR3, DDR2):
+
+    switch     TPS22990 (SLVSDK1C): VIN VDD_DIMM, VOUT VDD_<g>, VBIAS +3V3, ON = EN_<g>.
+               CT 10 nF (50 V; CT reaches 15 V, 7.3.2): rise about 0.17 ms at 1.2 V, 0.21 ms at
+               1.8 V (equation 1), inrush under 3 A into 400 uF. CIN 10 uF, VBIAS 1 uF (section 11).
+               PG (open drain, valid while VBIAS is up) is VTT_<g>_EN with 10k to +3V3, so VTT
+               follows the switch; DDR2 has no VTT and its PG is tied to GND (pin table).
+    windows    two TPS3700 (SBVS187G), VDD_DIMM and VDDQ (VCCO 64-66), each through a 0.1 % divider
+               R1/R2/R3: INA+ (OUTA low below the lower edge) at R1/R2, INB- (OUTB low above the
+               upper edge) at R2/R3. OUTA and OUTB of both drain EN_<g>.
+    select     the FPGA's ILK_SEL_<g> (bank 84, 3.3 V) through 4.7k into EN_<g>, 47k to GND: off
+               while the FPGA is unconfigured (PUDC_B is strapped high, so the pin floats).
+    inhibit    a BSS138 drains EN_<g> while ILK_INH is high.
+
+DDR4 also: TPS22918 (SLVSD76C) VPP switch, +2V5_AUX to VPP_DDR4, ON = EN_DDR4. CT open (fastest
+rise, so VPP leads VDD up), QOD open (no quick discharge). CIN 1 uF, 10 uF on VPP_DDR4.
+
+Shared:
+
+    master     CVS-03B position 1 shorts MASTER_n to GND when on; MASTER_n has 10k to +3V3.
+    inhibit    ILK_INH has 10k to +3V3; a BSS138 with gate VDD_DIMM_PG and source MASTER_n pulls
+               it low only while the master switch is on and the VDD regulator reports power good.
+    DDR5       a TPS3700 on VDDQ with the DDR5 window drains DDR5_ILK_OK (10k to +3V3); a BSS138
+               with gate MASTER_n drains it too while the master switch is off. DDR5_ILK_OK gates
+               a BSS138 in series with the sources of Antmicro's Q25 (VIN_BULK_EN) and Q26
+               (VIN_MGMT_EN): the 12 V and 3.3 V management switches close only inside the window.
+
+Windows (nominal trip points = the spec's window edges; E192 0.1 % thin film):
+
+    DDR2  1.6982-1.8980 V  37k / 1.2k / 10.2k      DDR3  1.2797-1.5804 V  45.9k / 3.97k / 16.9k
+    DDR4  1.1403-1.2593 V  28k / 1.43k / 13.7k     DDR5  1.0601-1.1301 V  33.6k / 1.26k / 19.1k
+
+Each edge moves with the TPS3700's 1 % reference, the resistors' 0.1 % and the input current
+(25 nA into under 15k): about +-1.3 %. Adjacent windows 10-20 mV apart can therefore touch at
+their edges; a voltage that passes two adjacent windows lies between them and suits both modules.
+
+The script also edits three of Antmicro's sheets, each rerun replacing its own items by uuid:
+global labels on the FPGA balls (fpga-hd-banks), Q25/Q26 sources onto DDR5_EN_RTN (ddr5-rdimm),
+and the sheet block (supply).
+
+    python3 gen_interlock_sheet.py
+"""
+from __future__ import annotations
+
+import re
+
+from gen_socket_sheets import KICAD, PROJECT, ROOT_UUID, U, _eff, block, global_label, lib_pins, any_symbol
+from gen_spd_sheet import fpga_labels, strip
+from gen_vdd_sheet import GL, LBL, NC, PWR, SUPPLY, SUPPLY_UUID, build
+from sch_graph import Sheet
+
+GEN = KICAD / "generated" / "dimm-interlock.kicad_sch"
+DDR5 = KICAD / "ddr5-rdimm.kicad_sch"
+SHEET_UUID = U("ILK", "sheet")
+PATH = f"/{ROOT_UUID}/{SUPPLY_UUID}/{SHEET_UUID}"
+PAGE = "25"
+NS = "ILK"
+
+SW = "dramtester_ic:TPS22990"
+VPP_SW = "dramtester_ic:TPS22918"
+WIN = "dramtester_ic:TPS3700"
+FET = "antmicroTransistorsFETsMOSFETsSingle:BSS138PW"
+MASTER = "antmicroSlideSwitches:CVS-03B"
+R10K = "antmicroResistors0402:R_10k_0402"
+R4K7 = "antmicroResistors0402:R_4k7_0402"
+R47K = "antmicroResistors0402:R_47k_0402"
+C10N = "antmicroCapacitors0402:C_10n_0402"
+C100N = "antmicroCapacitors0402:C_100n_0402"
+C1U = "antmicroCapacitors0402:C_1u_0402"
+C10U = "antmicroCapacitors0402:C_10u_10V_0402"
+
+GENS = ("DDR4", "DDR3", "DDR2")
+WINDOW = {"DDR2": ("37k", "1k2", "10k2"), "DDR3": ("45k9", "3k97", "16k9"),
+          "DDR4": ("28k", "1k43", "13k7"), "DDR5": ("33k6", "1k26", "19k1")}
+SEL_BALLS = {"AB15": "ILK_SEL_DDR4", "AB14": "ILK_SEL_DDR3", "AC13": "ILK_SEL_DDR2"}
+FIRST = {"U": 55, "Q": 30, "SW": 6, "R": 288, "C": 379}
+# Antmicro's DDR5 enable FETs: (ref, source point on ddr5-rdimm.kicad_sch, the GND junction it was wired to)
+DDR5_FETS = {"Q25": ((226.06, 55.88), (226.06, 60.96)), "Q26": ((226.06, 106.68), (226.06, 110.49))}
+
+
+def two(a: tuple, b: tuple) -> dict:
+    return {"1": a, "2": b}
+
+
+def r(name: str) -> str:
+    return f"dramtester_ic:R_{name}_0402"
+
+
+def window(tag: str, rail: tuple, win: str, out: tuple) -> list[tuple[str, str, dict]]:
+    """A TPS3700 on `rail` with window `win`, both outputs on `out`, and its divider and bypass."""
+    a, b = (LBL, f"WA_{tag}"), (LBL, f"WB_{tag}")
+    v33, gnd = (PWR, "+3V3"), (PWR, "GND")
+    r1, r2, r3 = WINDOW[win]
+    return [("U", WIN, {"5": v33, "2": gnd, "3": a, "4": b, "1": out, "6": out}),
+            ("R", r(r1), two(rail, a)), ("R", r(r2), two(a, b)), ("R", r(r3), two(b, gnd)),
+            ("C", C100N, two(v33, gnd))]
+
+
+def socket(g: str) -> list[list[tuple[str, str, dict]]]:
+    """Rows of (prefix, lib, connections) for one legacy socket: ICs first in each row."""
+    en, v33, gnd = (LBL, f"EN_{g}"), (PWR, "+3V3"), (PWR, "GND")
+    vin, vout, ct = (GL, "VDD_DIMM"), (GL, f"VDD_{g}"), (LBL, f"CT_{g}")
+    pg = (GL, f"VTT_{g}_EN") if g != "DDR2" else gnd
+    sw = {"3": vin, "11": vin, "4": v33, "5": en, "1": ct, "2": (NC, ""), "8": vout, "9": vout, "10": vout,
+          "7": pg, "6": gnd}
+    row1 = [("U", SW, sw), ("C", C10N, two(ct, gnd)), ("C", C10U, two(vin, gnd)), ("C", C1U, two(v33, gnd)),
+            ("R", R4K7, two((GL, f"ILK_SEL_{g}"), en)), ("R", R47K, two(en, gnd)),
+            ("Q", FET, {"1": (LBL, "ILK_INH"), "3": en, "2": gnd})]
+    if g != "DDR2":
+        row1.append(("R", R10K, two(v33, pg)))
+    rows = [row1, window(f"VDD_{g}", vin, g, en), window(f"VCCO_{g}", (PWR, "VDDQ"), g, en)]
+    if g == "DDR4":
+        rows.append([("U", VPP_SW, {"1": (PWR, "+2V5_AUX"), "2": gnd, "3": en, "4": (NC, ""), "5": (NC, ""),
+                                    "6": (GL, "VPP_DDR4")}),
+                     ("C", C1U, two((PWR, "+2V5_AUX"), gnd)), ("C", C10U, two((GL, "VPP_DDR4"), gnd))])
+    return rows
+
+
+def shared() -> list[list[tuple[str, str, dict]]]:
+    v33, gnd, mn = (PWR, "+3V3"), (PWR, "GND"), (LBL, "MASTER_n")
+    inh, ok = (LBL, "ILK_INH"), (LBL, "DDR5_ILK_OK")
+    master = [("SW", MASTER, {"1": mn, "6": gnd, "2": (NC, ""), "5": (NC, ""), "3": (NC, ""), "4": (NC, ""),
+                              "7": gnd}),
+              ("R", R10K, two(v33, mn)),
+              ("Q", FET, {"1": (GL, "VDD_DIMM_PG"), "3": inh, "2": mn}), ("R", R10K, two(v33, inh))]
+    ddr5 = window("VCCO_DDR5", (PWR, "VDDQ"), "DDR5", ok) + [
+        ("R", R10K, two(v33, ok)), ("Q", FET, {"1": mn, "3": ok, "2": gnd}),
+        ("Q", FET, {"1": ok, "3": (GL, "DDR5_EN_RTN"), "2": gnd})]
+    return [master, ddr5]
+
+
+def parts() -> list[tuple[str, str, tuple[float, float], dict]]:
+    """Placed parts: one band per socket (then the shared band), one row per group, 40.64 mm apart."""
+    nxt = dict(FIRST)
+    out = []
+    bands = [socket(g) for g in GENS] + [shared()]
+    y = 30.48
+    for band in bands:
+        for row in band:
+            for j, (pre, lib, conn) in enumerate(row):
+                x = 38.1 if j == 0 else 101.6 + 40.64 * (j - 1)
+                out.append((f"{pre}{nxt[pre]}", lib, (x, y), conn))
+                nxt[pre] += 1
+            y += 25.4
+        y += 7.62
+    return out
+
+
+def sheet_block() -> str:
+    X, Y, W, H = 364.49, 259.08, 30.48, 5.08
+    return "\n".join([
+        f'\t(sheet (at {X:g} {Y:g}) (size {W:g} {H:g}) (exclude_from_sim no) (in_bom yes) (on_board yes)'
+        f' (dnp no) (fields_autoplaced yes) (stroke (width 0) (type solid)) (fill (color 0 0 0 0))'
+        f' (uuid "{SHEET_UUID}")',
+        f'\t\t(property "Sheetname" "DIMM interlock" (at {X:g} {Y - 0.71:g} 0) {_eff("left bottom")})',
+        f'\t\t(property "Sheetfile" "generated/dimm-interlock.kicad_sch" (at {X:g} {Y + H + 0.6:g} 0)'
+        f' {_eff("left top")})',
+        f'\t\t(instances (project "{PROJECT}" (path "/{ROOT_UUID}/{SUPPLY_UUID}" (page "{PAGE}"))))',
+        "\t)"])
+
+
+def _p(xy: tuple[float, float]) -> tuple[int, int]:
+    return round(xy[0] * 1000), round(xy[1] * 1000)
+
+
+def edit_ddr5() -> list[str]:
+    """Q25/Q26 sources off GND onto DDR5_EN_RTN: drop the source stub wire and the junction it made,
+    put a global label on the source pin. The gate pull-downs (R240/R245) keep the GND wire."""
+    text = DDR5.read_text()
+    text = strip(text, "global_label", {U(NS, "ddr5", ref) for ref in DDR5_FETS})
+    DDR5.write_text(text)
+    s = Sheet(DDR5)
+    done, cut = [], []
+    for ref, (src, junc) in DDR5_FETS.items():
+        sym = next(it for it in s.items if it.kind == "symbol" and it.name == ref)
+        if sym.pins["2"] != _p(src):
+            raise SystemExit(f"{ref} source not at {src}: {sym.pins['2']}")
+        stub = [it for it in s.items if it.kind == "wire" and set(it.pts) == {_p(src), _p(junc)}]
+        jn = [it for it in s.items if it.kind == "junction" and it.pts[0] == _p(junc)]
+        if stub:
+            others = [it for it, how in s.touching(_p(junc), {id(stub[0])}) if it.kind == "wire"]
+            cut += stub + (jn if len(others) == 2 else [])
+        done.append(ref)
+    for it in sorted(cut, key=lambda it: -it.start):
+        text = text[:it.start - 1] + text[it.start + len(it.text) + 1:]
+    sym = any_symbol("antmicroTransistorsFETsMOSFETsSingle:BSS138PW")
+    rot = next(rt for n, _, _, _, rt in lib_pins(sym)[1] if n == "2")
+    end = text.rstrip().rindex("\n)")
+    labels = "".join(global_label("DDR5_EN_RTN", *src, rot, f"{NS}/ddr5/{ref}").replace("  (", "\t(", 1) + "\n"
+                     for ref, (src, _) in DDR5_FETS.items())
+    DDR5.write_text(text[:end + 1] + labels + text[end + 1:])
+    return [f"{r}.S" for r in done] + [f"cut {len(cut)} items"]
+
+
+def main() -> None:
+    text, hier = build(parts(), NS, PATH, "DIMM interlock: load switches, windows, master enable",
+                       "gen_interlock_sheet.py", 9800, paper="A2")
+    if hier:
+        raise SystemExit(f"unexpected hierarchical labels {hier}")
+    GEN.write_text(text)
+    sup = strip(SUPPLY.read_text(), "sheet", {SHEET_UUID})
+    end = sup.rstrip().rindex("\n)")
+    SUPPLY.write_text(sup[:end] + "\n" + sheet_block() + sup[end:])
+    print("FPGA labels:", ", ".join(fpga_labels(SEL_BALLS, NS)))
+    print("DDR5 sheet:", ", ".join(edit_ddr5()))
+    print(f"wrote {GEN} ({len(parts())} parts), sheet symbol in {SUPPLY.name}")
+
+
+if __name__ == "__main__":
+    main()

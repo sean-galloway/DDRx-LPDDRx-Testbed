@@ -67,15 +67,23 @@ SPD_PORTS = {"LSPD_SCL": ("lspd_scl", "INOUT"), "LSPD_SDA": ("lspd_sda", "INOUT"
              "DDR4_EVENT_n": ("ddr4_event_n", "IN"), "DDR3_EVENT_n": ("ddr3_event_n", "IN")}
 
 
+# Interlock socket selects, bank 84 at 3.3 V (gen_interlock_sheet.py): in every XDC, since the
+# selects of the sockets not in use must be driven low (each has a 47k pull-down as well).
+ILK_PORTS = {f"ILK_SEL_{g}": (f"ilk_sel_{g.lower()}", "OUT") for g in ("DDR4", "DDR3", "DDR2")}
+
+
 def spd_lines() -> tuple[list[str], list[str]]:
-    """(XDC lines, io_drc create_port lines) for the SPD bus balls."""
+    """(XDC lines, io_drc create_port lines) for the SPD bus and interlock select balls."""
+    from gen_interlock_sheet import SEL_BALLS
     from gen_spd_sheet import FPGA_BALLS
-    xdc = ["", "# legacy SPD bus and EVENT_n, bank 84 (3.3 V)"]
-    ports = []
-    for ball, net in FPGA_BALLS.items():
-        name, d = SPD_PORTS[net]
-        xdc.append(f"set_property -dict {{PACKAGE_PIN {ball} IOSTANDARD LVCMOS33}} [get_ports {{{name}}}]")
-        ports.append(f"create_port -direction {d} {{{name}}} -quiet")
+    xdc, ports = [], []
+    for title, balls, names in (("legacy SPD bus and EVENT_n, bank 84 (3.3 V)", FPGA_BALLS, SPD_PORTS),
+                                ("interlock socket selects, bank 84 (3.3 V)", SEL_BALLS, ILK_PORTS)):
+        xdc += ["", f"# {title}"]
+        for ball, net in balls.items():
+            name, d = names[net]
+            xdc.append(f"set_property -dict {{PACKAGE_PIN {ball} IOSTANDARD LVCMOS33}} [get_ports {{{name}}}]")
+            ports.append(f"create_port -direction {d} {{{name}}} -quiet")
     return xdc, ports
 
 

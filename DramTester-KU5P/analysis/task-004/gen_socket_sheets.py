@@ -77,7 +77,7 @@ SPD_SA = {"DDR4": 0, "DDR3": 1, "DDR2": 2}
 SPD_RAIL = {"DDR4": "+2V5_AUX", "DDR3": "+3V3", "DDR2": "+3V3"}
 SPD_BUS = {"DDR4": "LSPD_2V5", "DDR3": "LSPD", "DDR2": "LSPD"}
 POWER_LIB = {"GND": "antmicropower:GND", "+3V3": "antmicropower:+3V3", "+2V5_AUX": "dramtester:+2V5_AUX",
-             "VDC": "antmicropower:VDC"}
+             "VDC": "antmicropower:VDC", "VDDQ": "antmicropower:VDD"}   # Antmicro's VDDQ: their VDD symbol, value VDDQ
 
 
 def U(*parts: str) -> str:

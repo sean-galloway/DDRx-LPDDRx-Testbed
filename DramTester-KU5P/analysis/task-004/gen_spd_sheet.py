@@ -112,15 +112,17 @@ def strip(text: str, kinds: str, ours: set[str]) -> str:
     return text
 
 
-def fpga_labels() -> list[str]:
-    text = strip(HD_SHEET.read_text(), "global_label", {U("SPD", "fpga", b) for b in FPGA_BALLS})
+def fpga_labels(balls: dict[str, str] = FPGA_BALLS, ns: str = "SPD") -> list[str]:
+    """Global labels on FPGA balls in fpga-hd-banks.kicad_sch, replacing their no-connect flags;
+    uuids U(ns, "fpga", ball), so a rerun replaces its own. Also used by gen_interlock_sheet.py."""
+    text = strip(HD_SHEET.read_text(), "global_label", {U(ns, "fpga", b) for b in balls})
     done = []
-    for ball, net in FPGA_BALLS.items():
+    for ball, net in balls.items():
         x, y, rot = fpga_pin_xy(text, ball)
         for m in list(re.finditer(r"^\t\(no_connect\n?\s*\(at ([-\d.]+) ([-\d.]+)\)", text, re.M))[::-1]:
             if abs(float(m.group(1)) - x) < 1e-3 and abs(float(m.group(2)) - y) < 1e-3:
                 text = text[:m.start()] + text[m.start() + 1 + len(block(text, m.start() + 1)) + 1:]
-        lbl = global_label(net, x, y, rot, f"SPD/fpga/{ball}").replace("  (", "\t(", 1)   # uuid = U("SPD","fpga",ball)
+        lbl = global_label(net, x, y, rot, f"{ns}/fpga/{ball}").replace("  (", "\t(", 1)   # uuid = U(ns,"fpga",ball)
         end = text.rstrip().rindex("\n)")
         text = text[:end + 1] + lbl + "\n" + text[end + 1:]
         done.append(f"{ball}={net}")

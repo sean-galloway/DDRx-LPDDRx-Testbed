@@ -97,4 +97,24 @@ nothing would stop it. The board's check cannot be bypassed by software
   settings.
 
 The comparator and switch parts are a TASK-004 choice; this list is the
-requirement.
+requirement. TASK-004 builds it as follows (sheet "DIMM interlock"):
+
+- **Switches:** TI TPS22990 (10 A, 3.9 mOhm) per legacy socket, from the
+  shared VDD to that socket's VDD; TI TPS22918 for DDR4 VPP from the 2.5 V
+  auxiliary rail. Each switch's enable is one node that anything can pull
+  low: two TI TPS3700 window comparators (VDD and VCCO 64-66), the FPGA's
+  socket select (through 4.7k, with 47k to ground, so an unconfigured FPGA
+  enables nothing), and an inhibit transistor. The VDD switch's power-good
+  output enables that socket's VTT regulator, so VTT follows VDD.
+- **Master enable and power good:** one slide switch. The inhibit line is
+  released only while the switch is on and the VDD regulator reports power
+  good. The DDR5 socket's VCCO comparator and the master switch gate a
+  transistor in series with Antmicro's 12 V and 3.3 V management-switch
+  drivers.
+- **Window accuracy:** each nominal trip point is the table's window edge
+  (0.1 % dividers, E192 values, within 0.1 % of the edge). The comparator's
+  reference is 1 %, so each edge can move about 1.3 %. Adjacent windows
+  10-20 mV apart can touch at their edges. A voltage that passes two
+  adjacent windows lies between them, and that suits both modules. The
+  hazard the interlock exists for, a 1.8 V VCCO on a 1.1 V or 1.2 V
+  module, is rejected with a wide margin.

@@ -13,7 +13,9 @@ socket that is off gets neither VTT nor VREF. Values from TI's 3.3 V-input DDR3 
     VIN      +3V3, 4.7 uF (C6; 7.4)
     PGOOD    VTT_<gen>_PG, 10k to +3V3 (TI: 100k; the board's 100k left with the HDMI sheet, and
              PGOOD is open drain, so 10k only costs 0.33 mA)
-    EN       VTT_<gen>_EN from the interlock, 10k to GND: VTT off until the interlock enables it
+    EN       VTT_<gen>_EN: the socket's TPS22990 PG, 10k to +3V3 on the interlock sheet. PG is open
+             drain and low while the switch is off (and valid whenever +3V3 is up, which also
+             feeds VIN here), so VTT comes on only once VDD_<gen> is switched on and settled
 
 DDR2 modules have no VTT pin: that TPS51200 makes VREF only. EN is tied low (REFOUT stays on with
 EN low while REFIN is above 0.39 V, SLUS812E 6.4.2), PGOOD is not connected, VO keeps one 10 uF and
@@ -62,7 +64,7 @@ def socket(gen: str) -> tuple[dict, list[tuple[str, str, dict]]]:
     p += [("C", C10U, two(vdd, gnd))] * (2 if vtt_used else 1)
     p += [("C", C10U, two(vo, gnd))] * (3 if vtt_used else 1)
     if vtt_used:
-        p += [("R", R10K, two(v33, ic["9"])), ("R", R10K, two(ic["7"], gnd))]
+        p += [("R", R10K, two(v33, ic["9"]))]
     return ic, p
 
 

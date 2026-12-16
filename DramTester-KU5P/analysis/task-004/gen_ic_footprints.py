@@ -3,12 +3,17 @@
 
     TI_RVF0040A   TPS546B24A, LQFN-CLIP 40 + thermal pad 41 (drawing 4222989/B, data sheet SLUSE15A p.178-180)
     TI_DRC0010J   TPS51200,   VSON 10 + thermal pad 11 (drawing 4218878/B, data sheet SLUS812E p.37-39)
+    TI_DML0010A   TPS22990,   WSON 10 + VIN pad 11 (drawing 4222524/A, data sheet SLVSDK1C p.31-33)
+    TI_DBV0006A   TPS22918,   SOT-23-6 (drawing 4214840/G, data sheet SLVSD76C p.27-29)
     Coilcraft_SLC1175   SLC1175-301ME 300 nH, Coilcraft Document 838-2 "Recommended Land Pattern"
 
 Every number below is read off the land-pattern and stencil pages, never a
 library default. Thermal vias are the drawing's (0.2 mm drill), as pads of the
 thermal pad's number. Paste: signal pads 1:1; thermal pads use the drawing's
 stencil windows (pads with no paste of their own, plus paste-only windows).
+Solder-mask-defined pads (DML0010A's VIN pad and its pins 8-10 comb) carry the
+drawing's 0.05 mm of metal under the mask: copper is the metal, and the mask and
+paste margins are -0.05 mm.
 
     python3 gen_ic_footprints.py     # writes ../../kicad/lib/dramtester_ic.pretty/
     ../../../.venv/bin/python check_ic_footprints.py
@@ -32,6 +37,12 @@ class Pkg:
     epad: tuple[str, tuple[tuple[float, float, float, float], ...]]   # number, copper rects (x, y, w, h)
     paste: tuple[tuple[float, float, float, float], ...]       # thermal-pad stencil windows
     vias: tuple[tuple[float, float], ...]
+    smd: frozenset = frozenset()           # solder-mask-defined signal pads: mask and paste margin -SMD_INSET
+    strips: tuple = ()                     # extra copper (number, x, y, w, h): mask margin -SMD_INSET, no paste
+    epad_smd: bool = False                 # thermal pad solder-mask defined
+
+
+SMD_INSET = 0.05
 
 
 def _row(first: int, n: int, x0: float, y0: float, dx: float, dy: float, w: float, h: float) -> list:
@@ -79,7 +90,33 @@ def slc1175() -> Pkg:
                (7.5, 10.8), (("1", 0.0, -3.975, 2.6, 3.35), ("2", 0.0, 3.975, 2.6, 3.35)), ("", ()), (), ())
 
 
-PACKAGES = (rvf0040a(), drc0010j(), slc1175())
+def dml0010a() -> Pkg:
+    """Read from the drawing's vectors (scale 25 and 35). Pins 1-7 0.45 x 0.24, columns x = +-0.975
+    (1.95), 1-5 left top to bottom at 0.5 pitch, 7 and 6 right at y +0.5, +1.0. Pins 8-10 (VOUT) are
+    one solder-mask-defined comb: openings 0.45 x 0.28 at y -0.02, -0.58, -1.14 (0.56 pitch) joined
+    by a 0.125 strip at x 0.75-0.875; metal 0.05 beyond the opening. VIN pad 11: opening 1.1 x 2.6,
+    metal 1.2 x 2.7. Vias (0, -1/0/+1). Stencil: pins 1:1 (8-10 at the opening), VIN 2 windows
+    1.038 x 1.148 at y +-0.674 (83 %)."""
+    m = 2 * SMD_INSET
+    p = _row(1, 5, -0.975, -1.0, 0, 0.5, 0.45, 0.24) + [("6", 0.975, 1.0, 0.45, 0.24), ("7", 0.975, 0.5, 0.45, 0.24)]
+    p += [(n, 0.975, y, 0.45 + m, 0.28 + m) for n, y in (("8", -0.02), ("9", -0.58), ("10", -1.14))]
+    strip = ("9", 0.8125, -0.58, 0.125 + m, 1.4 + m)
+    return Pkg("TI_DML0010A", "TI DML0010A WSON-10 3x2 mm, 0.5 mm pitch, VIN pad 1.1x2.6 mm, VOUT comb "
+               "(TPS22990); TI drawing 4222524/A example board layout and stencil",
+               (2.0, 3.0), tuple(p), ("11", ((0, 0, 1.1 + m, 2.6 + m),)),
+               ((0, -0.674, 1.038, 1.148), (0, 0.674, 1.038, 1.148)), ((0, -1.0), (0, 0.0), (0, 1.0)),
+               smd=frozenset({"8", "9", "10"}), strips=(strip,), epad_smd=True)
+
+
+def dbv0006a() -> Pkg:
+    """Pads 1.1 x 0.6 at 0.95 pitch, columns x = +-1.3 (2.6); 1-3 left top to bottom, 4-6 right
+    bottom to top. Stencil 1:1."""
+    p = _row(1, 3, -1.3, -0.95, 0, 0.95, 1.1, 0.6) + _row(4, 3, 1.3, 0.95, 0, -0.95, 1.1, 0.6)
+    return Pkg("TI_DBV0006A", "TI DBV0006A SOT-23-6, 0.95 mm pitch (TPS22918); TI drawing 4214840/G "
+               "example board layout and stencil", (1.6, 2.9), tuple(p), ("", ()), (), ())
+
+
+PACKAGES = (rvf0040a(), drc0010j(), slc1175(), dml0010a(), dbv0006a())
 
 
 def footprint(k: Pkg) -> str:
@@ -89,8 +126,8 @@ def footprint(k: Pkg) -> str:
         return str(uuid.uuid5(uuid.NAMESPACE_URL, f"dramtester/{k.name}/{next(seq)}"))
 
     bw, bh = k.body
-    ext_x = max(abs(x) + w / 2 for _, x, _, w, _ in k.pads)
-    ext_y = max(abs(y) + h / 2 for _, _, y, _, h in k.pads)
+    ext_x = max(abs(x) + w / 2 for _, x, _, w, _ in k.pads + k.strips)
+    ext_y = max(abs(y) + h / 2 for _, _, y, _, h in k.pads + k.strips)
     cx, cy = max(ext_x, bw / 2) + 0.25, max(ext_y, bh / 2) + 0.25
     eff = "(effects (font (size 0.8 0.8) (thickness 0.12)))"
     L = [f'(footprint "{k.name}"', '  (version 20240108) (generator "gen_ic_footprints.py")',
@@ -111,14 +148,19 @@ def footprint(k: Pkg) -> str:
     _, x1, y1, w1, _ = k.pads[0]
     L.append(f'  (fp_circle (center {round(x1 - w1 / 2 - 0.35, 3)} {y1}) (end {round(x1 - w1 / 2 - 0.25, 3)} {y1})'
              f' (stroke (width 0.1) (type solid)) (fill solid) (layer "F.SilkS") (uuid "{_u()}"))')
+    inset = f" (solder_mask_margin {-SMD_INSET}) (solder_paste_margin {-SMD_INSET})"
     for n, x, y, w, h in k.pads:
         shape = f"roundrect (at {x} {y}) (size {w} {h})" if min(w, h) < 1 else f"rect (at {x} {y}) (size {w} {h})"
         rr = f" (roundrect_rratio {round(0.05 / min(w, h), 4)})" if min(w, h) < 1 else ""
-        L.append(f'  (pad "{n}" smd {shape} (layers "F.Cu" "F.Paste" "F.Mask"){rr} (uuid "{_u()}"))')
+        L.append(f'  (pad "{n}" smd {shape} (layers "F.Cu" "F.Paste" "F.Mask"){rr}'
+                 f'{inset if n in k.smd else ""} (uuid "{_u()}"))')
+    for n, x, y, w, h in k.strips:
+        L.append(f'  (pad "{n}" smd rect (at {x} {y}) (size {w} {h}) (layers "F.Cu" "F.Mask")'
+                 f' (solder_mask_margin {-SMD_INSET}) (uuid "{_u()}"))')
     num, rects = k.epad
     for x, y, w, h in rects:      # (none for parts without a thermal pad)
         L.append(f'  (pad "{num}" smd rect (at {x} {y}) (size {w} {h}) (layers "F.Cu" "F.Mask")'
-                 f' (zone_connect 2) (uuid "{_u()}"))')
+                 f'{f" (solder_mask_margin {-SMD_INSET})" if k.epad_smd else ""} (zone_connect 2) (uuid "{_u()}"))')
     for x, y, w, h in k.paste:
         L.append(f'  (pad "" smd roundrect (at {x} {y}) (size {w} {h}) (layers "F.Paste")'
                  f' (roundrect_rratio {round(0.05 / min(w, h), 4)}) (uuid "{_u()}"))')

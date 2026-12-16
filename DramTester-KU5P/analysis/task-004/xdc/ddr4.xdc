@@ -159,3 +159,8 @@ set_property -dict {PACKAGE_PIN Y16 IOSTANDARD LVCMOS33} [get_ports {lspd_scl}]
 set_property -dict {PACKAGE_PIN W16 IOSTANDARD LVCMOS33} [get_ports {lspd_sda}]
 set_property -dict {PACKAGE_PIN Y13 IOSTANDARD LVCMOS33} [get_ports {ddr4_event_n}]
 set_property -dict {PACKAGE_PIN AA13 IOSTANDARD LVCMOS33} [get_ports {ddr3_event_n}]
+
+# interlock socket selects, bank 84 (3.3 V)
+set_property -dict {PACKAGE_PIN AB15 IOSTANDARD LVCMOS33} [get_ports {ilk_sel_ddr4}]
+set_property -dict {PACKAGE_PIN AB14 IOSTANDARD LVCMOS33} [get_ports {ilk_sel_ddr3}]
+set_property -dict {PACKAGE_PIN AC13 IOSTANDARD LVCMOS33} [get_ports {ilk_sel_ddr2}]

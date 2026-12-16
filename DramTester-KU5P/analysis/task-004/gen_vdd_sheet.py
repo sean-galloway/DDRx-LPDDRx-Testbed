@@ -64,7 +64,10 @@ def parts() -> list[tuple[str, str, tuple[float, float], dict]]:
           "7": (LBL, "BOOT"), "33": (GL, OUT), "28": (LBL, "VDD5"), "4": (LBL, "BP1V5"), "5": (LBL, "DRTN")}
     out = [("U51", IC, (63.5, 50.8), ic), ("L11", L, (160.02, 45.72), two((LBL, "SW"), (GL, OUT))),
            # AVIN is fed through R267 only: the flag tells ERC the net is driven
-           ("#FLG0951", "antmicropower:PWR_FLAG", (196.85, 101.6), {"1": (LBL, "AVIN")})]
+           ("#FLG0951", "antmicropower:PWR_FLAG", (196.85, 101.6), {"1": (LBL, "AVIN")}),
+           # VDD_DIMM leaves the regulator through L11 (passive): the flag marks it driven for the
+           # load switches' VIN pins on the interlock sheet
+           ("#FLG0952", "antmicropower:PWR_FLAG", (196.85, 88.9), {"1": (GL, OUT)})]
     col = []
     col += [(f"C{339 + i}", C22U, two((PWR, "VDC"), (PWR, "GND"))) for i in range(4)]
     col += [(f"C{343 + i}", C10N, two((PWR, "VDC"), (PWR, "GND"))) for i in range(3)]
