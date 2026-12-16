@@ -21,7 +21,8 @@ from __future__ import annotations
 import re
 
 from gen_socket_sheets import (DDR5_SHEET_UUID, POWER_LIB, GEN_DIR, KICAD, LABEL_ROT, PARENT, PROJECT, ROOT_UUID, U,
-                               _eff, any_symbol, block, fpga_pin_xy, global_label, lib_pins, power_sym)
+                               _eff, any_symbol, block, fpga_pin_xy, global_label, lib_pins, power_sym,
+                               rails_items, stub)
 
 HD_SHEET = KICAD / "fpga-hd-banks.kicad_sch"
 FPGA_BALLS = {"Y16": "LSPD_SCL", "W16": "LSPD_SDA", "Y13": "DDR4_EVENT_n", "AA13": "DDR3_EVENT_n",
@@ -67,18 +68,19 @@ def placed(ref: str, lib_id: str, libsym: str, X: float, Y: float, path: str = P
     props = re.findall(r'\(property "(Value|Footprint|Datasheet|MPN|Manufacturer)" "([^"]*)"', libsym)
     ptxt = "".join(f'\n    (property "{k}" "{v}" (at {X:g} {Y - 3.81 - 2.54 * i:g} 0) {_eff()}'
                    f'{"" if k == "Value" else " (hide yes)"})' for i, (k, v) in enumerate(props))
-    pins = "".join(f'\n    (pin "{n}" (uuid "{U(ns, ref, "pin", n)}"))'
-                   for n in dict.fromkeys(p[0] for u in sorted(lib_pins(libsym)) for p in lib_pins(libsym)[u]))
+    nums = dict.fromkeys(p[0] for u in sorted(lib_pins(libsym)) for p in lib_pins(libsym)[u])
+    pins = "".join(f'\n    (pin "{n}" (uuid "{U(ns, ref, "pin", n)}"))' for n in nums)
+    ry = Y + 2.54 if len(nums) <= 2 else Y - 6.35      # an IC's pins start below its origin: reference above the value
     return (f'  (symbol (lib_id "{lib_id}") (at {X:g} {Y:g} 0) (unit 1) (exclude_from_sim no)'
             f' (in_bom {"no" if dnp else "yes"}) (on_board yes) (dnp {"yes" if dnp else "no"}) (uuid "{U(ns, ref)}")'
-            f'\n    (property "Reference" "{ref}" (at {X:g} {Y + 2.54:g} 0) {_eff()}){ptxt}{pins}'
+            f'\n    (property "Reference" "{ref}" (at {X:g} {ry:g} 0) {_eff()}){ptxt}{pins}'
             f'\n    (instances (project "{PROJECT}" (path "{path}" (reference "{ref}") (unit 1)))))')
 
 
 def sheet() -> str:
     used = sorted({lib for _, lib, _, _ in PARTS})
     syms = {lib: any_symbol(lib) for lib in used}
-    items, rails, npwr = [], set(), 0
+    items, rails, power = [], set(), []
     for ref, lib, (X, Y), conn in PARTS:
         items.append(placed(ref, lib, syms[lib], X, Y, dnp=ref in DNP))
         pins = {n: (px, py, rot) for n, _, px, py, rot in lib_pins(syms[lib])[1]}
@@ -88,11 +90,13 @@ def sheet() -> str:
             px, py, rot = pins[n]
             x, y = round(X + px, 4), round(Y - py, 4)
             if kind == "glabel":
-                items.append(global_label(name, x, y, rot, f"SPD/{ref}/{n}"))
+                w, x, y = stub(x, y, rot, f"SPD/{ref}/{n}")
+                items += [w, global_label(name, x, y, rot, f"SPD/{ref}/{n}")]
             else:
-                npwr += 1
                 rails.add(name)
-                items.append(power_sym(name, x, y, rot, f"#PWR{9400 + npwr:05d}", f"SPD/{ref}/pwr/{n}", PATH))
+                power.append((name, x, y, rot, f"SPD/{ref}/pwr/{n}"))
+    refs = (f"#PWR{9400 + k:05d}" for k in range(1, 100))
+    items += rails_items(power, lambda: next(refs), PATH)
     for r in sorted(rails):
         syms[f"rail {r}"] = any_symbol(POWER_LIB[r])
     head = ['(kicad_sch (version 20231120) (generator "gen_spd_sheet.py")',

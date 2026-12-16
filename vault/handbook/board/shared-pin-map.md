@@ -157,3 +157,25 @@ courtyards by the cached polygon's area: it differs by rotation (0.008% on a
 90-degree instance). Compare the segments, and for a rectangle turned off
 axis compare `GetCorners()`, because its start and end read 0 (calling
 `GetCorners()` on a line segment fails an assertion).
+
+## Generated sheets: readable by construction
+
+Found in the TASK-004 step 4 review: labels placed right on a pin end
+cover the pin number, and adjacent GND symbols touch.
+
+- Every label and power symbol sits at the end of a 5.08 mm wire stub
+  (`stub()` in `gen_socket_sheets.py`). Horizontal power stubs of one rail
+  that end in one column at 2.54 mm pitch share a vertical wire and one
+  symbol (`rails_items()`).
+- KiCad draws the project's intersheet reference ("Pg. n") at the stored
+  `Intersheetrefs` position even with `(hide yes)`. `fields_autoplaced`
+  only moves it when someone edits the label. `global_label()` stores it
+  past the end of the label text, using a width model fitted to
+  Antmicro's own labels.
+- A pin of library angle 90 (bottom of the body) takes GND at rotation 0
+  (18 of 18 on Antmicro's sheets). `GND_ROT` had 90 and 270 swapped, which
+  drew five GND symbols pointing into their parts.
+- Check the result visually: `kicad-cli sch export svg`, then
+  `rsvg-convert` to PNG, then read the PNG. ERC and the netlist checks
+  cannot see overlaps.
+

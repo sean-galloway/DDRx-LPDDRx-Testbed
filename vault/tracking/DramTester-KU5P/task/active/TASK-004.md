@@ -491,3 +491,23 @@ scope (spec chapter 1); these are hooks only.
   (48 pins before the key, 72 after), DDR2 63.00 + 2.50 = 65.5 mm (64
   before, 56 after).
 
+### 2026-12-16: step 4 review, generated-sheet readability
+
+- On every generated sheet (DDR4/3/2 sockets, legacy SPD, DIMM VDD, VTT,
+  interlock), labels sat on the pin ends and covered the pin numbers,
+  adjacent GND symbols touched, and the "Pg. n" intersheet references
+  were drawn on top of the global labels.
+- Fixed in the generators (method in the handbook note, "Generated sheets:
+  readable by construction"):
+  - 5.08 mm stubs to every label and power symbol;
+  - runs of same-rail pins share one symbol;
+  - intersheet references placed past the label text;
+  - IC references above the value;
+  - wider passive pitch on the VTT (66.04 mm) and interlock (58.42 mm)
+    sheets;
+  - the two VDD-sheet PWR_FLAGs moved apart;
+  - `GND_ROT` corrected for vertical pins.
+- Regenerated twice: identical files. `check_netlist.py` PASS (the netlist
+  is unchanged in connectivity). ERC: only the MODE2 waiver. Rendered and
+  read: no label covers a pin number or another label.
+

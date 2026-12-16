@@ -133,7 +133,7 @@ def shared() -> list[list[tuple[str, str, dict]]]:
 
 
 def parts() -> list[tuple[str, str, tuple[float, float], dict]]:
-    """Placed parts: one band per socket (then the shared band), one row per group, 40.64 mm apart."""
+    """Placed parts: one band per socket (then the shared band), one row per group, passives 58.42 mm apart."""
     nxt = dict(FIRST)
     out = []
     bands = [socket(g) for g in GENS] + [shared()]
@@ -141,7 +141,7 @@ def parts() -> list[tuple[str, str, tuple[float, float], dict]]:
     for band in bands:
         for row in band:
             for j, (pre, lib, conn) in enumerate(row):
-                x = 38.1 if j == 0 else 101.6 + 40.64 * (j - 1)
+                x = 38.1 if j == 0 else 127.0 + 58.42 * (j - 1)   # room for 5.08 mm stubs and labels
                 out.append((f"{pre}{nxt[pre]}", lib, (x, y), conn))
                 nxt[pre] += 1
             y += 25.4

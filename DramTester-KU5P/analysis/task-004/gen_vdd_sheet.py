@@ -22,7 +22,7 @@ VDD_DIMM, VDD_DIMM_PG and VDD_DIMM_ALERT_n leave on global labels.
 from __future__ import annotations
 
 from gen_socket_sheets import (KICAD, LABEL_ROT, POWER_LIB, PROJECT, ROOT_UUID, U, _eff, any_symbol, global_label,
-                               lib_pins, power_sym)
+                               lib_pins, power_sym, rails_items, stub)
 from gen_spd_sheet import placed, strip
 
 GEN = KICAD / "generated" / "dimm-vdd.kicad_sch"
@@ -67,7 +67,7 @@ def parts() -> list[tuple[str, str, tuple[float, float], dict]]:
            ("#FLG0951", "antmicropower:PWR_FLAG", (196.85, 101.6), {"1": (LBL, "AVIN")}),
            # VDD_DIMM leaves the regulator through L11 (passive): the flag marks it driven for the
            # load switches' VIN pins on the interlock sheet
-           ("#FLG0952", "antmicropower:PWR_FLAG", (196.85, 88.9), {"1": (GL, OUT)})]
+           ("#FLG0952", "antmicropower:PWR_FLAG", (180.34, 88.9), {"1": (GL, OUT)})]
     col = []
     col += [(f"C{339 + i}", C22U, two((PWR, "VDC"), (PWR, "GND"))) for i in range(4)]
     col += [(f"C{343 + i}", C10N, two((PWR, "VDC"), (PWR, "GND"))) for i in range(3)]
@@ -106,7 +106,7 @@ def build(plist: list, ns: str, path: str, title: str, generator: str, pwr_base:
     each part placed at rotation 0 with a power symbol, label or no-connect on every pin.
     Returns the sheet text and its hierarchical label names. Shared by the VDD and VTT sheets."""
     syms = {lib: any_symbol(lib) for lib in sorted({p[1] for p in plist})}
-    items, rails, hier, npwr, done = [], set(), [], 0, set()
+    items, rails, hier, power, done = [], set(), [], [], set()
     for ref, lib, (X, Y), conn in plist:
         items.append(placed(ref, lib, syms[lib], X, Y, path, ns))
         pins = {n: (px, py, rot) for u in lib_pins(syms[lib]).values() for n, _, px, py, rot in u}   # unit 0 = common
@@ -119,19 +119,24 @@ def build(plist: list, ns: str, path: str, title: str, generator: str, pwr_base:
                 continue
             done.add((x, y))
             uid = f"{ns}/{ref}/{n}"
+            if kind == NC:
+                items.append(f'  (no_connect (at {x:g} {y:g}) (uuid "{U(uid)}"))')
+                continue
+            if kind not in (GL, LBL, HIER):
+                rails.add(name)
+                power.append((name, x, y, rot, uid))
+                continue
+            w, x, y = stub(x, y, rot, uid)
+            items.append(w)
             if kind == GL:
                 items.append(global_label(name, x, y, rot, uid))
             elif kind == LBL:
                 items.append(local_label(name, x, y, rot, uid))
-            elif kind == HIER:
+            else:
                 hier.append(name)
                 items.append(hier_label(name, x, y, rot, uid))
-            elif kind == NC:
-                items.append(f'  (no_connect (at {x:g} {y:g}) (uuid "{U(uid)}"))')
-            else:
-                npwr += 1
-                rails.add(name)
-                items.append(power_sym(name, x, y, rot, f"#PWR{pwr_base + npwr:05d}", uid + "/pwr", path))
+    refs = (f"#PWR{pwr_base + k:05d}" for k in range(1, 10_000))
+    items += rails_items(power, lambda: next(refs), path)
     for r in sorted(rails):
         syms[r] = any_symbol(POWER_LIB[r])
     head = [f'(kicad_sch (version 20231120) (generator "{generator}")',

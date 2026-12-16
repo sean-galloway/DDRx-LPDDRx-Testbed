@@ -77,7 +77,7 @@ def parts() -> list[tuple[str, str, tuple[float, float], dict]]:
         out.append((f"U{nxt['U']}", IC, (50.8, y0), ic))
         nxt["U"] += 1
         for j, (pre, lib, conn) in enumerate(passives):
-            out.append((f"{pre}{nxt[pre]}", lib, (132.08 + 60.96 * (j % 4), y0 - 22.86 + 15.24 * (j // 4)), conn))
+            out.append((f"{pre}{nxt[pre]}", lib, (152.4 + 66.04 * (j % 4), y0 - 22.86 + 15.24 * (j // 4)), conn))
             nxt[pre] += 1
     return out
 

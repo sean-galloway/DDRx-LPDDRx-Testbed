@@ -192,7 +192,9 @@ def _eff(justify: str = "") -> str:
 
 
 LABEL_ROT = {0: (180, "right"), 180: (0, "left"), 90: (270, "right"), 270: (90, "left")}
-GND_ROT = {0: 270, 180: 90, 90: 180, 270: 0}   # GND symbol points away from the body
+# GND symbol points away from the body; a pin of library angle 90 (bottom of the body) takes GND at 0,
+# as on Antmicro's sheets (18 of 18); this table had 90 and 270 swapped until 2026-12-16
+GND_ROT = {0: 270, 180: 90, 90: 0, 270: 180}
 UP_ROT = {k: (v + 180) % 360 for k, v in GND_ROT.items()}   # arrow-up rails (+3V3) likewise
 
 
@@ -209,12 +211,80 @@ def power_sym(rail: str, x: float, y: float, rot: int, ref: str, uid: str, path:
             f'\n    (instances (project "{PROJECT}" (path "{path}" (reference "{ref}") (unit 1)))))')
 
 
+STUB = 5.08          # mm of wire between a pin end and its label or power symbol, so the text clears the pin number
+OUTWARD = {0: (-1, 0), 180: (1, 0), 90: (0, 1), 270: (0, -1)}   # screen direction away from the body, by pin angle
+
+
+def wire(a: tuple[float, float], b: tuple[float, float], uid: str) -> str:
+    return (f'  (wire (pts (xy {a[0]:g} {a[1]:g}) (xy {b[0]:g} {b[1]:g})) (stroke (width 0) (type default))'
+            f' (uuid "{U(uid)}"))')
+
+
+def stub(x: float, y: float, rot: int, uid: str) -> tuple[str, float, float]:
+    """A wire STUB long from a pin end at (x, y), away from the body; returns it and its far end."""
+    dx, dy = OUTWARD[rot]
+    ex, ey = round(x + dx * STUB, 4), round(y + dy * STUB, 4)
+    return wire((x, y), (ex, ey), uid + "/stub"), ex, ey
+
+
+def rails_items(pins: list[tuple[str, float, float, int, str]], next_ref, path: str) -> list[str]:
+    """Power pins [(rail, x, y, pin angle, uid)]: a stub each. Horizontal stubs of one rail whose ends
+    fall in one column at 2.54 mm pitch are joined by a vertical wire with one symbol at the end of the
+    run (GND at the bottom, pointing down; a supply at the top, pointing up); other pins get their own.
+    next_ref() gives the next #PWR reference."""
+    items, runs = [], {}
+    for rail, x, y, rot, uid in pins:
+        w, ex, ey = stub(x, y, rot, uid)
+        items.append(w)
+        if rot in (0, 180):
+            runs.setdefault((rail, rot, ex), []).append((ey, uid))
+        else:
+            items.append(power_sym(rail, ex, ey, rot, next_ref(), uid + "/pwr", path))
+    for (rail, rot, ex), pts in sorted(runs.items()):
+        pts.sort()
+        groups, cur = [], [pts[0]]
+        for p in pts[1:]:
+            if round(p[0] - cur[-1][0], 3) == 2.54:
+                cur.append(p)
+            else:
+                groups.append(cur)
+                cur = [p]
+        groups.append(cur)
+        for g in groups:
+            if len(g) == 1:
+                items.append(power_sym(rail, ex, g[0][0], rot, next_ref(), g[0][1] + "/pwr", path))
+                continue
+            for (y0, u0), (y1, _) in zip(g, g[1:]):
+                items.append(wire((ex, y0), (ex, y1), u0 + "/join"))
+            for y, u in g[1:-1]:
+                items.append(f'  (junction (at {ex:g} {y:g}) (diameter 0) (color 0 0 0 0) (uuid "{U(u + "/jn")}"))')
+            y, u = (g[-1] if rail == "GND" else g[0])
+            items.append(power_sym(rail, ex, y, 90 if rail == "GND" else 270, next_ref(), u + "/pwr", path))
+    return items
+
+
+def label_length(name: str) -> float:
+    """Approximate length (mm) of a bidirectional global label at 1.27 mm text, shape included: a fit to
+    the 62 input/output labels on Antmicro's sheets (KiCad's stored Intersheetrefs offsets, worst error
+    1.6 mm), plus 1.0 mm for the second arrow and 0.5 mm so the page reference never overlaps the text."""
+    t = name.replace("~{", "").replace("}", "")
+    w = sum(1.275 if c.isupper() else 1.148 if c.islower() else 1.181 if c.isdigit() else 0.691 if c == "_"
+            else 0.174 for c in t)
+    return round(2.11 + w + 1.0 + 0.5, 2)
+
+
 def global_label(name: str, x: float, y: float, rot: int, uid: str) -> str:
-    """A global label whose connection point sits on a pin end of library angle rot."""
+    """A global label whose connection point sits on a pin end of library angle rot. KiCad draws the
+    project's intersheet reference (Pg. n) at the stored property position, whatever its hide flag, so
+    it goes past the end of the label text."""
     lrot, just = LABEL_ROT[rot]
+    dx, dy = {0: (1, 0), 180: (-1, 0), 90: (0, -1), 270: (0, 1)}[lrot]
+    off = label_length(name)
+    px, py = round(x + dx * off, 4), round(y + dy * off, 4)
     return (f'  (global_label "{name}" (shape bidirectional) (at {x:g} {y:g} {lrot}) (fields_autoplaced yes)'
             f' {_eff(just)} (uuid "{U(uid)}")'
-            f'\n    (property "Intersheetrefs" "${{INTERSHEET_REFS}}" (at {x:g} {y:g} 0) {_eff()} (hide yes)))')
+            f'\n    (property "Intersheetrefs" "${{INTERSHEET_REFS}}" (at {px:g} {py:g} {lrot % 180})'
+            f' {_eff(just)} (hide yes)))')
 
 
 def sheet(s: Sock, members: set[str]) -> tuple[str, list[str]]:
@@ -224,7 +294,7 @@ def sheet(s: Sock, members: set[str]) -> tuple[str, list[str]]:
     nets = socket_nets(s.gen)
     sheet_uuid = U(s.gen, "sheet")
     path = f"/{ROOT_UUID}/{DDR5_SHEET_UUID}/{sheet_uuid}"
-    items, hier, buses_used, pwr, rails = [], [], set(), 0, set()
+    items, hier, buses_used, power, rails = [], [], set(), [], set()
     x0 = 40.64
     for unit in sorted(units):
         pins = units[unit]
@@ -251,24 +321,27 @@ def sheet(s: Sock, members: set[str]) -> tuple[str, list[str]]:
             kind = classify(net, members)
             lrot, just = LABEL_ROT[rot]
             spd = spd_pin(s.gen, net)
-            if spd and spd[0] == "glabel":
-                items.append(global_label(spd[1], x, y, rot, f"{s.gen}/glbl/{num}"))
-            elif spd or kind == "gnd":
-                pwr += 1
+            if (spd and spd[0] != "glabel") or (not spd and kind == "gnd"):
                 rails.add(spd[1] if spd else "GND")
-                items.append(power_sym(spd[1] if spd else "GND", x, y, rot,
-                                       f"#PWR{9000 + 100 * SOCKS.index(s) + pwr:05d}",
-                                       f"{s.gen}/{'pwr' if spd else 'gnd'}/{num}", path))
+                power.append((spd[1] if spd else "GND", x, y, rot, f"{s.gen}/{'pwr' if spd else 'gnd'}/{num}"))
+                continue
+            if not spd and kind not in ("bus", "hier"):
+                items.append(f'  (no_connect (at {x:g} {y:g}) (uuid "{U(s.gen, "nc", num)}"))')
+                continue
+            w, x, y = stub(x, y, rot, f"{s.gen}/pin/{num}")
+            items.append(w)
+            if spd:
+                items.append(global_label(spd[1], x, y, rot, f"{s.gen}/glbl/{num}"))
             elif kind == "bus":
                 buses_used.add(net.split(".")[0])
                 items.append(f'  (label "{net}" (at {x:g} {y:g} {lrot}) {_eff(just + " bottom")}'
                              f' (uuid "{U(s.gen, "lbl", num)}"))')
-            elif kind == "hier":
+            else:
                 hier.append(net)
                 items.append(f'  (hierarchical_label "{net}" (shape passive) (at {x:g} {y:g} {lrot})'
                              f' {_eff(just)} (uuid "{U(s.gen, "hl", num)}"))')
-            else:
-                items.append(f'  (no_connect (at {x:g} {y:g}) (uuid "{U(s.gen, "nc", num)}"))')
+    refs = (f"#PWR{9000 + 100 * SOCKS.index(s) + k:05d}" for k in range(1, 100))
+    items += rails_items(power, lambda: next(refs), path)
     # one hierarchical bus label per group, on a short bus stub, top left
     for i, grp in enumerate(sorted(buses_used)):
         y = 15.24 + i * G * 2
