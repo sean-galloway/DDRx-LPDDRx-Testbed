@@ -158,3 +158,13 @@ fetched TE's drawings).
 - **Ruled:** module VDD from a second MPM54304 with all four channels in
   parallel (12 A) and an MCP4726 trim, the same scheme as Antmicro's VDDQ;
   subject to the data sheet confirming 4-phase parallel.
+- **Superseded (2026-12-15):** the MPM54304 data sheet (Rev. 1.0, page 1
+  and pin table) allows only channels 1+2 (2 x 3 A, 6 A) or 3+4 (2 x 2 A,
+  4 A) in parallel, never all four, so one MPM54304 gives at most 6 A per
+  output, short of the 8.0 A worst case. The same page shows channel 3,
+  Antmicro's VDDQ_local, is a 2 A channel, not 3 A.
+- **Ruled (Micro Architect, 2026-12-15):** module VDD from a TI TPS546B24A
+  (20 A PMBus buck, VOUT 0.25-5.5 V by VOUT_COMMAND, VOUT/IOUT/temperature
+  telemetry, margining). The PMBus setting replaces the MCP4726 trim.
+  Symbol and footprint wait on the full TI data sheet: ti.com serves
+  automated downloads a 10-page preview without the mechanical section.
