@@ -28,6 +28,8 @@ class Ic:
     descr: str
     left: tuple[tuple[str, str, str], ...]    # (number, name, electrical type), top to bottom
     right: tuple[tuple[str, str, str], ...]
+    manufacturer: str = "Texas Instruments"
+    ref: str = "U"
 
 
 def _stack(name: str, nums, etype: str) -> list[tuple[str, str, str]]:
@@ -60,7 +62,12 @@ TPS51200 = Ic(
            ("9", "PGOOD", "open_collector")),
 )
 
-ICS = (TPS546B24A, TPS51200)
+SLC1175_301 = Ic(
+    "SLC1175-301ME", "dramtester_ic:Coilcraft_SLC1175", "https://www.coilcraft.com/en-us/products/power/shielded-inductors/ferrite-drum/slc/slc1175/",
+    "SLC1175-301MEC", "300 nH 0.24 mOhm shielded power inductor, Isat 27 A (10 % drop), Irms 58 A (20 C rise) (Document 838-1)",
+    left=(("1", "1", "passive"),), right=(("2", "2", "passive"),), manufacturer="Coilcraft", ref="L")
+
+ICS = (TPS546B24A, TPS51200, SLC1175_301)
 
 
 def _pin(num: str, name: str, etype: str, x: float, y: float, rot: int, hidden: bool) -> str:
@@ -93,13 +100,13 @@ def symbol(ic: Ic) -> str:
     top, bottom = G, min(p[3] for p in left + right) - G
     eff = "(effects (font (size 1.27 1.27)) hide)"
     out = [f'  (symbol "{ic.name}" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)',
-           f'    (property "Reference" "U" (at {PIN_LEN:g} {top + G:g} 0) (effects (font (size 1.27 1.27)) (justify left)))',
+           f'    (property "Reference" "{ic.ref}" (at {PIN_LEN:g} {top + G:g} 0) (effects (font (size 1.27 1.27)) (justify left)))',
            f'    (property "Value" "{ic.name}" (at {PIN_LEN:g} {bottom - G:g} 0) (effects (font (size 1.27 1.27)) (justify left)))',
            f'    (property "Footprint" "{ic.footprint}" (at 0 0 0) {eff})',
            f'    (property "Datasheet" "{ic.datasheet}" (at 0 0 0) {eff})',
            f'    (property "Description" "{ic.descr}" (at 0 0 0) {eff})',
            f'    (property "MPN" "{ic.mpn}" (at 0 0 0) {eff})',
-           f'    (property "Manufacturer" "Texas Instruments" (at 0 0 0) {eff})',
+           f'    (property "Manufacturer" "{ic.manufacturer}" (at 0 0 0) {eff})',
            f'    (symbol "{ic.name}_1_1"',
            f'      (rectangle (start {PIN_LEN:g} {top:g}) (end {PIN_LEN + w:g} {bottom:g})'
            ' (stroke (width 0.254) (type default)) (fill (type background)))']

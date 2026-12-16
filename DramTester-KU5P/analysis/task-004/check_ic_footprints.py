@@ -169,8 +169,16 @@ def check(k: gen.Pkg, quiet: bool = False) -> bool:
     return ok
 
 
+# Coilcraft's SLC1175 land pattern (Document 838-2) is neither to scale (about 22 px/mm on one
+# axis, 24 on the other) nor text: its dimensions are outlined glyphs. Nothing here can read it,
+# so the footprint is read by eye and re-read in the TASK-004 step 4 review; it is skipped here.
+UNCHECKED = {"Coilcraft_SLC1175"}
+
+
 def main() -> int:
-    ok = all([check(k) for k in gen.PACKAGES])
+    ok = all([check(k) for k in gen.PACKAGES if k.name not in UNCHECKED])
+    for n in sorted(UNCHECKED):
+        print(f"{n}: NOT CHECKED (drawing not machine-readable; step 4 review re-reads it)")
     rvf = gen.PACKAGES[0]
     moved = tuple((n, x + (0.05 if x > 2 else -0.05 if x < -2 else 0), y, w, h) for n, x, y, w, h in rvf.pads)
     ctl = check(replace(rvf, pads=moved), quiet=True)

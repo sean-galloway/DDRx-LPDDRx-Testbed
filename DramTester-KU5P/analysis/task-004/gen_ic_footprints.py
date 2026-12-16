@@ -3,6 +3,7 @@
 
     TI_RVF0040A   TPS546B24A, LQFN-CLIP 40 + thermal pad 41 (drawing 4222989/B, data sheet SLUSE15A p.178-180)
     TI_DRC0010J   TPS51200,   VSON 10 + thermal pad 11 (drawing 4218878/B, data sheet SLUS812E p.37-39)
+    Coilcraft_SLC1175   SLC1175-301ME 300 nH, Coilcraft Document 838-2 "Recommended Land Pattern"
 
 Every number below is read off the land-pattern and stencil pages, never a
 library default. Thermal vias are the drawing's (0.2 mm drill), as pads of the
@@ -70,7 +71,15 @@ def drc0010j() -> Pkg:
                ((0, -0.95), (0, 0.95), (-0.575, 0), (0.575, 0)))
 
 
-PACKAGES = (rvf0040a(), drc0010j())
+def slc1175() -> Pkg:
+    """Two pads 2.60 (x) x 3.35 (y), 7.95 between centres along the body's 10.80 length;
+    body 7.50 x 10.80, 7.20 max high (Document 838-2, mm)."""
+    return Pkg("Coilcraft_SLC1175", "Coilcraft SLC1175 shielded power inductor, 10.8x7.5x7.2 mm; "
+               "Coilcraft Document 838-2 recommended land pattern",
+               (7.5, 10.8), (("1", 0.0, -3.975, 2.6, 3.35), ("2", 0.0, 3.975, 2.6, 3.35)), ("", ()), (), ())
+
+
+PACKAGES = (rvf0040a(), drc0010j(), slc1175())
 
 
 def footprint(k: Pkg) -> str:
@@ -103,10 +112,11 @@ def footprint(k: Pkg) -> str:
     L.append(f'  (fp_circle (center {round(x1 - w1 / 2 - 0.35, 3)} {y1}) (end {round(x1 - w1 / 2 - 0.25, 3)} {y1})'
              f' (stroke (width 0.1) (type solid)) (fill solid) (layer "F.SilkS") (uuid "{_u()}"))')
     for n, x, y, w, h in k.pads:
-        L.append(f'  (pad "{n}" smd roundrect (at {x} {y}) (size {w} {h}) (layers "F.Cu" "F.Paste" "F.Mask")'
-                 f' (roundrect_rratio {round(0.05 / min(w, h), 4)}) (uuid "{_u()}"))')
+        shape = f"roundrect (at {x} {y}) (size {w} {h})" if min(w, h) < 1 else f"rect (at {x} {y}) (size {w} {h})"
+        rr = f" (roundrect_rratio {round(0.05 / min(w, h), 4)})" if min(w, h) < 1 else ""
+        L.append(f'  (pad "{n}" smd {shape} (layers "F.Cu" "F.Paste" "F.Mask"){rr} (uuid "{_u()}"))')
     num, rects = k.epad
-    for x, y, w, h in rects:
+    for x, y, w, h in rects:      # (none for parts without a thermal pad)
         L.append(f'  (pad "{num}" smd rect (at {x} {y}) (size {w} {h}) (layers "F.Cu" "F.Mask")'
                  f' (zone_connect 2) (uuid "{_u()}"))')
     for x, y, w, h in k.paste:
@@ -125,7 +135,7 @@ def main() -> None:
         old.unlink()
     for k in PACKAGES:
         (OUT / f"{k.name}.kicad_mod").write_text(footprint(k))
-        print(f"{k.name}: {len(k.pads)} pads + thermal {k.epad[0]} ({len(k.epad[1])} rects, "
+        print(f"{k.name}: {len(k.pads)} pads + thermal {k.epad[0] or '-'} ({len(k.epad[1])} rects, "
               f"{len(k.vias)} vias, {len(k.paste)} paste windows)")
     print(f"wrote {len(PACKAGES)} footprints in {OUT}")
 
