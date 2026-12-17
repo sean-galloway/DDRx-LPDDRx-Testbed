@@ -67,6 +67,8 @@ Sources (`DramTester-KU5P/analysis/task-004/pinouts/`, one CSV per table):
 - Unconfirmed: DDR2 A15 on pin 173 (JEDEC pattern; only 4 Gb DDR2 parts use
   it); wired to the DDR4 ACT_n ball at no cost. Confirm against a JEDEC
   DDR2 module standard.
+  **Confirmed 2026-12-17** (ISSUE-002): Micron TN-47-03 lists pin 173 as A15/NC
+  (RDIMM) and A15 (UDIMM).
 
 Pin map (`build_pin_map.py` -> `pin_map.csv`, `socket_nets.csv`):
 
@@ -548,3 +550,21 @@ scope (spec chapter 1); these are hooks only.
     setting (chapter 4, selection sequence).
 - Step 4: both review defects are fixed. ISSUE-001 (VPP/VDD power-down) and
   ISSUE-002 (DDR2 pin 173) stay open as verification items.
+
+### 2026-12-17: the review's open items (Micro Architect: "do the recommended")
+
+- ISSUE-002 closed. DDR2 pin 173 is A15, per Micron TN-47-03 (Rev. B 8/04,
+  Tables 8 and 13), so the wiring is unchanged. `build_pin_map.py` now cites
+  the source; the pin tables rebuild byte-identical.
+- ISSUE-001 deferred until the board is assembled. The measurement is the
+  recommended closure, and splitting the enables is the fallback.
+  - Probe points added to the interlock sheet: TP29 VDD_DDR4, TP30
+    VPP_DDR4, TP31 EN_DDR4 (trigger).
+  - The procedure and the pass criterion are in the issue.
+  - `check_netlist.py` PASS (interlock: 83 parts, 242 pins). ERC: only the
+    MODE2 waiver.
+- A re-review brief for Kimi covers everything changed since the review:
+  `analysis/task-004/kimi_rereview_brief.md`.
+- Step 4 is done apart from that re-review. Once it comes back clean,
+  TASK-004 can close; ISSUE-001 then carries over to bring-up.
+

@@ -12,16 +12,15 @@ by construction rather than by discipline.
 
 | State | Count | What |
 |---|---|---|
-| [open/](open/) | 2 | accepted, not started |
+| [open/](open/) | 0 | accepted, not started |
 | [active/](active/) | 0 | in progress right now |
-| [closed/](closed/) | 0 | done (kept for history) |
+| [closed/](closed/) | 1 | done (kept for history) |
 | [dropped/](dropped/) | 0 | ended without completing |
-| [deferred/](deferred/) | 0 | parked pending a named condition |
+| [deferred/](deferred/) | 1 | parked pending a named condition |
 
 ## Open
 
-- **ISSUE-001** ([page](open/ISSUE-001.md)) — DDR4 VPP/VDD power-down order not proven (P2).
-- **ISSUE-002** ([page](open/ISSUE-002.md)) — DDR2 socket pin 173: A15 or NC (P3).
+(none)
 
 ## Active
 
@@ -29,7 +28,9 @@ by construction rather than by discipline.
 
 ## Deferred
 
-(none)
+- **ISSUE-001** ([page](deferred/ISSUE-001.md)) — DDR4 VPP/VDD power-down order not proven (P2). Waits on: the DDR platform board assembled; probe points TP29-TP31 and the procedure are in the page.
 
 ## Closed
+
+- **ISSUE-002** ([page](closed/ISSUE-002.md)) — DDR2 socket pin 173: A15 or NC (P3). Closed 2026-12-17: A15 per Micron TN-47-03; no change.
 

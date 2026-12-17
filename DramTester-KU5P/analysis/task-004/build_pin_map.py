@@ -147,7 +147,11 @@ SOCKETS = {
              "ddr3_udimm_dr_micron_MT18JSF.csv"],
     "DDR2": ["ddr2_rdimm_micron_MT18HTF.csv", "ddr2_udimm_micron_MT18HTF_AY.csv"],
 }
-UNCONFIRMED = {("DDR2", 173): "A15"}   # JEDEC pattern, not in any sheet on hand
+# Pins the module sheets on hand do not show. DDR2 pin 173 is A15 (4 Gb devices; NC on smaller
+# modules): Micron TN-47-03 "DDR2 Module Pinout Decode Tables" Rev. B 8/04, derived from the DDR2
+# industry standards, Table 8 (240-pin RDIMM back, "A15/NC") and Table 13 (UDIMM back, "A15").
+# The Micron MT18HTF sheets show NC: none of their modules uses 4 Gb parts. (ISSUE-002)
+PIN_OVERRIDES = {("DDR2", 173): "A15"}
 
 
 def fpga_balls():
@@ -212,7 +216,7 @@ def main() -> int:
     errors, socket_rows = [], []
     for gen, files in SOCKETS.items():
         pins = merged(gen, files)
-        for (g, p), sig in UNCONFIRMED.items():
+        for (g, p), sig in PIN_OVERRIDES.items():
             if g == gen:
                 pins[p] = {sig}
         for p in sorted(pins):

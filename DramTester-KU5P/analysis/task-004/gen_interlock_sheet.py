@@ -20,6 +20,8 @@ Per legacy socket g (DDR4, DDR3, DDR2):
 
 DDR4 also: TPS22918 (SLVSD76C) VPP switch, +2V5_AUX to VPP_DDR4, ON = EN_DDR4. CT open (fastest
 rise, so VPP leads VDD up), QOD open (no quick discharge). CIN 1 uF, 10 uF on VPP_DDR4.
+Test points TP29 VDD_DDR4, TP30 VPP_DDR4 and TP31 EN_DDR4 (trigger) for the bring-up measurement
+that VPP stays at or above VDD at power-down (DramTester-KU5P ISSUE-001).
 
 Shared:
 
@@ -81,6 +83,7 @@ C10N = "antmicroCapacitors0402:C_10n_0402"
 C100N = "antmicroCapacitors0402:C_100n_0402"
 C1U = "antmicroCapacitors0402:C_1u_0402"
 C10U = "antmicroCapacitors0402:C_10u_10V_0402"
+TP = "antmicroTestPoints:TP_1mm_SMD"
 
 GENS = ("DDR4", "DDR3", "DDR2")
 WINDOW = {"DDR2": ("37k", "1k2", "10k2"), "DDR3": ("45k9", "3k97", "16k9"),
@@ -89,7 +92,7 @@ SEL_BALLS = {"AB15": "ILK_SEL_DDR4", "AB14": "ILK_SEL_DDR3", "AC13": "ILK_SEL_DD
 FIRST = {"U": 55, "Q": 30, "SW": 6, "R": 288, "C": 379}
 # parts added after the first numbering (BUG-001 cross-inhibit) take free references from here,
 # so the earlier parts keep theirs: prefix "Q+" or "R+" in a row
-EXTRA = {"Q+": 36, "R+": 324}
+EXTRA = {"Q+": 36, "R+": 324, "TP+": 29}
 ROW_GAP = 12.7          # a row starting with this number gets that much extra space above it (mm)
 # Antmicro's DDR5 enable FETs: (ref, source point on ddr5-rdimm.kicad_sch, the GND junction it was wired to)
 DDR5_FETS = {"Q25": ((226.06, 55.88), (226.06, 60.96)), "Q26": ((226.06, 106.68), (226.06, 110.49))}
@@ -132,7 +135,9 @@ def socket(g: str) -> list[list[tuple[str, str, dict]]]:
     if g == "DDR4":
         rows.append([("U", VPP_SW, {"1": (PWR, "+2V5_AUX"), "2": gnd, "3": en, "4": (NC, ""), "5": (NC, ""),
                                     "6": (GL, "VPP_DDR4")}),
-                     ("C", C1U, two((PWR, "+2V5_AUX"), gnd)), ("C", C10U, two((GL, "VPP_DDR4"), gnd))])
+                     ("C", C1U, two((PWR, "+2V5_AUX"), gnd)), ("C", C10U, two((GL, "VPP_DDR4"), gnd)),
+                     # probe points for the VPP >= VDD power-down measurement (ISSUE-001), EN_DDR4 to trigger
+                     ("TP+", TP, {"1": vout}), ("TP+", TP, {"1": (GL, "VPP_DDR4")}), ("TP+", TP, {"1": en})])
     return rows
 
 

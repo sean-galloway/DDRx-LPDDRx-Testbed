@@ -2069,6 +2069,170 @@
 			)
 			(embedded_fonts no)
 		)
+    (symbol "antmicroTestPoints:TP_1mm_SMD"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 15.24 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "TP_1mm_SMD"
+				(at 15.24 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "antmicro-footprints:TP_SMD_1mm"
+				(at 15.24 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Datasheet" ""
+				(at 17.78 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Description" "Test point 1mm SMD"
+				(at 15.24 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "MPN" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Author" "Antmicro"
+				(at 15.24 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "License" "Apache-2.0"
+				(at 15.24 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "ki_keywords" "TESTPOINT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TP_1mm_SMD_1_1"
+				(circle
+					(center 3.175 0)
+					(radius 0.635)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
     (symbol "antmicroTransistorsFETsMOSFETsSingle:BSS138PW"
 			(pin_names
 				(offset 0)
@@ -5926,6 +6090,41 @@
   (wire (pts (xy 185.42 106.68) (xy 180.34 106.68)) (stroke (width 0) (type default)) (uuid "8f1c047b-8f0e-5157-9585-3990bc87fafc"))
   (global_label "VPP_DDR4" (shape bidirectional) (at 180.34 106.68 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "745df9fb-6eda-5de2-b13d-c8e77aa0322a")
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 167.21 106.68 0) (effects (font (size 1.27 1.27)) (justify right)) (hide yes)))
+  (symbol (lib_id "antmicroTestPoints:TP_1mm_SMD") (at 243.84 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a594c8c7-cb43-529c-8ba4-5a0ccb582368")
+    (property "Reference" "TP29" (at 243.84 109.22 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "TP_1mm_SMD" (at 243.84 102.87 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "antmicro-footprints:TP_SMD_1mm" (at 243.84 100.33 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "" (at 243.84 97.79 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "" (at 243.84 95.25 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Manufacturer" "" (at 243.84 92.71 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "ad13ab69-0a14-5877-9c69-e7605234107a"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/0b0234f8-c8cc-5851-bf35-2c1b4ab889f8" (reference "TP29") (unit 1)))))
+  (wire (pts (xy 243.84 106.68) (xy 238.76 106.68)) (stroke (width 0) (type default)) (uuid "017fc01b-9823-5a68-ade9-9271ff94b523"))
+  (global_label "VDD_DDR4" (shape bidirectional) (at 238.76 106.68 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8691a515-c44c-5311-88dc-73396b4c9687")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 225.63 106.68 0) (effects (font (size 1.27 1.27)) (justify right)) (hide yes)))
+  (symbol (lib_id "antmicroTestPoints:TP_1mm_SMD") (at 302.26 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "84bf4064-1cfc-5ddc-95b7-4025ab5b6943")
+    (property "Reference" "TP30" (at 302.26 109.22 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "TP_1mm_SMD" (at 302.26 102.87 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "antmicro-footprints:TP_SMD_1mm" (at 302.26 100.33 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "" (at 302.26 97.79 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "" (at 302.26 95.25 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Manufacturer" "" (at 302.26 92.71 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "1aec4458-e82e-50e5-9b1b-20080c5acc0e"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/0b0234f8-c8cc-5851-bf35-2c1b4ab889f8" (reference "TP30") (unit 1)))))
+  (wire (pts (xy 302.26 106.68) (xy 297.18 106.68)) (stroke (width 0) (type default)) (uuid "0a17de08-919c-5595-98dc-6b5e95e8f3d2"))
+  (global_label "VPP_DDR4" (shape bidirectional) (at 297.18 106.68 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "399356d8-72e6-5c6a-973c-a2dfaaec00be")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 284.05 106.68 0) (effects (font (size 1.27 1.27)) (justify right)) (hide yes)))
+  (symbol (lib_id "antmicroTestPoints:TP_1mm_SMD") (at 360.68 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "74664f0d-d581-514f-944d-8e5349833ecc")
+    (property "Reference" "TP31" (at 360.68 109.22 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "TP_1mm_SMD" (at 360.68 102.87 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "antmicro-footprints:TP_SMD_1mm" (at 360.68 100.33 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "" (at 360.68 97.79 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "" (at 360.68 95.25 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Manufacturer" "" (at 360.68 92.71 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "7a9c58c5-b9c9-5f7a-abcd-fc5ad52bc960"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/0b0234f8-c8cc-5851-bf35-2c1b4ab889f8" (reference "TP31") (unit 1)))))
+  (wire (pts (xy 360.68 106.68) (xy 355.6 106.68)) (stroke (width 0) (type default)) (uuid "a13ee223-98c3-5171-886c-35d2a3b0f2cd"))
+  (label "EN_DDR4" (at 355.6 106.68 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "030e7988-ce00-5f56-9d6c-fb9b9344efe4"))
   (symbol (lib_id "dramtester_ic:TPS22990") (at 38.1 139.7 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "814bb181-e429-5204-8647-97a51088e7a3")
     (property "Reference" "U59" (at 38.1 133.35 0) (effects (font (size 1.27 1.27))))
     (property "Value" "TPS22990" (at 38.1 135.89 0) (effects (font (size 1.27 1.27))))

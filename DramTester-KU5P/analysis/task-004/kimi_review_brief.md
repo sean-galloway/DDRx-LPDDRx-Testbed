@@ -104,11 +104,14 @@ breaks, and how bad it is. Do not report style.
 
 All in `/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/analysis/task-004/`. Each check has a negative control.
 
-Run them with the repo's venv interpreter,
-`/mnt/data/github/DDRx-LPDDRx-Testbed/.venv/bin/python <script>`, from that
-directory. `check_dimm_footprints.py` and `check_ic_footprints.py` need
-pymupdf, which the system `python3` does not have (they stop with
-`ModuleNotFoundError`).
+Run them from that directory. Two interpreters are needed:
+
+- `check_dimm_footprints.py` and `check_ic_footprints.py` need pymupdf: run
+  them with the repo's venv,
+  `/mnt/data/github/DDRx-LPDDRx-Testbed/.venv/bin/python <script>`.
+- `check_antmicro_footprints.py` needs KiCad's `pcbnew` module: run it with
+  the system `python3`, which KiCad installs it into.
+- The others run with either.
 
 - `check_netlist.py`: every socket pin is on its FPGA ball, rail or strap net.
   The interlock enable logic is evaluated over 4096 input combinations. GTY
