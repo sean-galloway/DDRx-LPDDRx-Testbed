@@ -178,8 +178,9 @@ def check_interlock(nets: dict, parts: list, sel: dict, ddr5_fets: dict) -> list
 def interlock_logic(nets: dict, parts: list) -> list[str]:
     """Evaluate the interlock from the netlist for every input combination and compare with the
     spec (chapter 4): EN_<g> high exactly when the master switch is on, VDD_DIMM reports power
-    good, the FPGA selects g, and VDD_DIMM and VDDQ are both inside g's window; the DDR5 enable
-    FETs' sources reach GND exactly when the master switch is on and VDDQ is inside DDR5's window.
+    good, the FPGA selects g and no other legacy socket, and VDD_DIMM and VDDQ are both inside g's
+    window; the DDR5 enable FETs' sources reach GND exactly when the master switch is on, no legacy
+    socket is selected and VDDQ is inside DDR5's window (BUG-001 cross-inhibit).
 
     Node model (open-drain wired-AND): a net is high when a resistor ties it to +3V3 or to a high
     select ball and nothing pulls it low; pull-downs are a TPS3700 output whose window is violated,
@@ -244,16 +245,73 @@ def interlock_logic(nets: dict, parts: list) -> list[str]:
                 break
             val = new
         for g in gens:
-            want = m_on and pg and sel[g] and vdd_ok[g] and vcco_ok[g]
+            alone = not any(sel[h] for h in gens if h != g)
+            want = m_on and pg and sel[g] and alone and vdd_ok[g] and vcco_ok[g]
             if bool(val[en[g]]) != bool(want):
                 errs.append(f"{bits}: EN {g} {val[en[g]]}, expect {int(bool(want))}")
         rtn = val.get(where.get(("Q25", "2")), 0) == 0 and any(
             where.get((q, "3")) == where.get(("Q25", "2")) and val.get(where.get((q, "1")), 0) and
             where.get((q, "2")) == "GND" for q in fets)
-        if rtn != bool(m_on and ok5):
+        want5 = bool(m_on and ok5 and not any(sel.values()))
+        if rtn != want5:
             errs.append(f"{bits}: DDR5 enable return {'grounded' if rtn else 'open'}, expect "
-                        f"{'grounded' if m_on and ok5 else 'open'}")
+                        f"{'grounded' if want5 else 'open'}")
     return errs
+
+
+# TPS3700 SBVS187G Electrical Characteristics: VIT+ 396-404 mV, VIT- 387-400 mV, I(INA+) +-25 nA,
+# I(INB-) +-15 nA; dividers 0.1 %. Each generation's supply (V) and the margin checked around it.
+VIT_RISE, VIT_FALL, I_A, I_B, R_TOL = (0.396, 0.404), (0.387, 0.400), 25e-9, 15e-9, 0.001
+GEN_V = {"DDR5": (1.1,), "DDR4": (1.2,), "DDR3": (1.35, 1.5), "DDR2": (1.8,)}
+V_MARGIN = 0.01
+
+
+def _ohms(name: str) -> float:
+    return float(name.replace("k", ".")) * 1000
+
+
+def window_edges(rs: tuple[str, str, str]) -> dict[str, tuple[float, float]]:
+    """(min, max) over every corner of: lower edge rising/falling, upper edge rising/falling (volts).
+    OUTA releases when INA+ > VIT+ and asserts when INA+ < VIT-; OUTB asserts when INB- > VIT+ and
+    releases when INB- < VIT- (Table 1)."""
+    import itertools
+    edges = defaultdict(list)
+    nom = [_ohms(x) for x in rs]
+    for k in itertools.product((-1, 1), repeat=5):
+        r1, r2, r3 = (v * (1 + R_TOL * d) for v, d in zip(nom, k[:3]))
+        rt = r1 + r2 + r3
+        ia, ib = I_A * k[3], I_B * k[4]
+        tha, thb = r1 * (r2 + r3) / rt, (r1 + r2) * r3 / rt
+        for tag, vits in (("rise", VIT_RISE), ("fall", VIT_FALL)):
+            for vit in vits:
+                edges[f"lower_{tag}"].append((vit + ia * tha) * rt / (r2 + r3))
+                edges[f"upper_{tag}"].append((vit + ib * thb) * rt / r3)
+    return {k: (min(v), max(v)) for k, v in edges.items()}
+
+
+def window_corners(windows: dict) -> tuple[list[str], list[str]]:
+    """Each window accepts its generation's supplies +-V_MARGIN on a rising approach at every corner,
+    and rejects every higher generation's supply -V_MARGIN. Returns (errors, notes)."""
+    errs, notes = [], []
+    top = max(v for vs in GEN_V.values() for v in vs)
+    for g, rs in windows.items():
+        e = window_edges(rs)
+        for v in GEN_V[g]:
+            lo, hi = v * (1 - V_MARGIN), v * (1 + V_MARGIN)
+            if not lo > e["lower_rise"][1]:
+                errs.append(f"{g}: {lo:.4f} V not above the lower edge's worst rising point {e['lower_rise'][1]:.4f}")
+            if not hi < e["upper_rise"][0]:
+                errs.append(f"{g}: {hi:.4f} V not below the upper edge's worst rising point {e['upper_rise'][0]:.4f}")
+            if hi >= e["upper_fall"][0]:
+                notes.append(f"{g}: from above, {hi:.4f} V may stay rejected (upper edge releases as low as "
+                             f"{e['upper_fall'][0]:.4f} V): approach it from below")
+        own = max(GEN_V[g])
+        for h, vs in GEN_V.items():
+            for v in vs:
+                if own < v <= top and not v * (1 - V_MARGIN) > e["upper_rise"][1]:
+                    errs.append(f"{g}: {h} at {v * (1 - V_MARGIN):.4f} V not above the upper edge's worst "
+                                f"point {e['upper_rise'][1]:.4f}")
+    return errs, notes
 
 
 TX_226 = ("N4", "N5", "L4", "L5", "J4", "J5", "G4", "G5", "M6", "M7")    # TX pairs and MGTREFCLK1_226
@@ -333,6 +391,19 @@ def main() -> int:
     bad_n[mn].discard((qpg, "2")); bad_n["GND"].add((qpg, "2"))
     lctl = interlock_logic(bad_n, iparts)
     print(f"NEGATIVE-CONTROL ({qpg} source on GND, master switch bypassed): {len(lctl)} errors (must be > 0)")
+    # negative control: one cross-inhibit FET's drain on GND instead of EN_DDR4 (DDR3 select no longer inhibits DDR4)
+    qx = next(r for r, l, _, c in iparts if l.endswith("BSS138PW") and c["1"][1] == "ILK_SEL_DDR3"
+              and c["3"][1] == "EN_DDR4")
+    en4 = next(k for k, v in nets.items() if (qx, "3") in v)
+    bad_x = {k: set(v) for k, v in nets.items()}
+    bad_x[en4].discard((qx, "3")); bad_x["GND"].add((qx, "3"))
+    xctl = interlock_logic(bad_x, iparts)
+    print(f"NEGATIVE-CONTROL ({qx} drain on GND, cross-inhibit removed): {len(xctl)} errors (must be > 0)")
+    cerrs, cnotes = window_corners(ilk.WINDOW)
+    print(f"Window corners: {len(ilk.WINDOW)} windows, every resistor/threshold/input-current corner; "
+          f"{len(cerrs)} errors" + "".join(f"\n  ERROR {e}" for e in cerrs) + "".join(f"\n  NOTE {n}" for n in cnotes))
+    cctl, _ = window_corners({**ilk.WINDOW, "DDR5": ("37k", "1k26", "19k1")})
+    print(f"NEGATIVE-CONTROL (DDR5 R1 37k instead of 33k6): {len(cctl) - len(cerrs)} new errors (must be >= 2)")
     from drop_blocks import RX_226
     gerrs = check_gty(nets, RX_226)
     print(f"GTY quad 226: {len(RX_226)} receiver and {len(TX_226)} TX/refclk balls checked; {len(gerrs)} errors"
@@ -341,7 +412,8 @@ def main() -> int:
     print(f"NEGATIVE-CONTROL (TX ball N4 expected on GND): {len(gctl) - len(gerrs)} new errors (must be 1)")
     ok = (not gerrs and len(gctl) - len(gerrs) == 1 and not errs and len(ctl) - len(errs) == 2 and len(ctl2) - len(errs) == 1
           and not verrs and len(vctl) > len(verrs) and len(sctl_v) > len(verrs) and not terrs and len(tctl) > len(terrs)
-          and not ierrs and len(ictl) - len(ierrs) >= 2 and not lerrs and len(lctl) > 0
+          and not ierrs and len(ictl) - len(ierrs) >= 2 and not lerrs and len(lctl) > 0 and len(xctl) > 0
+          and not cerrs and len(cctl) - len(cerrs) >= 2
           and not serrs and len(sctl) > len(serrs))
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1

@@ -60,7 +60,12 @@
    and ECC. No module, or more than one: stop and report.
 4. Set VDDQ (and so VCCO 64-66) to that generation's level, then enable the
    module's rails in its standard's power-up order, then check the
-   power-good signals.
+   power-good signals. Select only that socket: a second select disables
+   both (Interlock). When changing generation, first set VDDQ and VDD to
+   their lowest settings, then raise them to the new level. A window
+   comparator's upper edge has hysteresis, so a supply lowered from above
+   can stay rejected; the DDR5 window can stay closed at 1.1 V after VDDQ
+   was at 1.2 V.
 5. Release the memory pins and start the controller and PHY for that
    generation (one bitstream per generation, or one with all four PHYs; a
    gateware choice, not a board one).
@@ -88,8 +93,13 @@ nothing would stop it. The board's check cannot be bypassed by software
 
   : Interlock windows
 
-  The windows do not overlap, so at most one socket can be enabled at a
-  time whatever software does;
+  Each window accepts its generation's supply and rejects every higher
+  generation's supply, so a socket cannot be powered from a higher
+  generation's level whatever software does;
+- at most one socket can be enabled at a time, whatever software does and
+  whatever the voltages: the socket selects inhibit each other in hardware
+  (corrected 2026-12-17, DramTester-KU5P BUG-001; the windows alone do not
+  ensure this, see "Window accuracy" below);
 - the switch enables are also gated by the regulator power-good and by the
   master-enable switch, and a switch opens as soon as either voltage leaves
   its window;
@@ -106,15 +116,34 @@ requirement. TASK-004 builds it as follows (sheet "DIMM interlock"):
   socket select (through 4.7k, with 47k to ground, so an unconfigured FPGA
   enables nothing), and an inhibit transistor. The VDD switch's power-good
   output enables that socket's VTT regulator, so VTT follows VDD.
+- **Cross-inhibit:** each legacy socket's enable is also pulled low by one
+  transistor (BSS138) per other legacy socket, gated by that socket's
+  select. The DDR5 enable is pulled low by three more, one per legacy
+  select. A socket is enabled only while it alone is selected, and DDR5
+  only while no legacy socket is selected. Two selects at once enable
+  neither socket. Each select line has its own 47k to ground, so these
+  gates are held off while the FPGA is unconfigured. `check_netlist.py`
+  evaluates the enables from the netlist over all 4096 input combinations.
 - **Master enable and power good:** one slide switch. The inhibit line is
   released only while the switch is on and the VDD regulator reports power
   good. The DDR5 socket's VCCO comparator and the master switch gate a
   transistor in series with Antmicro's 12 V and 3.3 V management-switch
   drivers.
 - **Window accuracy:** each nominal trip point is the table's window edge
-  (0.1 % dividers, E192 values, within 0.1 % of the edge). The comparator's
-  reference is 1 %, so each edge can move about 1.3 %. Adjacent windows
-  10-20 mV apart can touch at their edges. A voltage that passes two
-  adjacent windows lies between them, and that suits both modules. The
-  hazard the interlock exists for, a 1.8 V VCCO on a 1.1 V or 1.2 V
-  module, is rejected with a wide margin.
+  (0.1 % dividers, E192 values, within 0.1 % of the edge). The TPS3700's
+  rising threshold is 396-404 mV and its falling threshold 387-400 mV
+  (SBVS187G, Electrical Characteristics). With the dividers' tolerance and
+  the input currents, each edge's rising trip point can move up to 1.23 %
+  either way, and its falling point down to 3.47 % below nominal. Adjacent
+  windows therefore overlap at their tolerance corners (DDR5/DDR4 near
+  1.14 V, DDR4/DDR3 near 1.27 V). The cross-inhibit, not the windows, keeps sockets exclusive.
+  `check_netlist.py` checks every window at every corner of resistor,
+  threshold and input current:
+  - each generation's supply (DDR5 1.1 V, DDR4 1.2 V, DDR3L 1.35 V, DDR3
+    1.5 V, DDR2 1.8 V), +-1 %, is accepted when approached from below;
+  - every higher generation's supply, -1 %, is rejected.
+
+  The hazard the interlock exists for, a 1.8 V VCCO on a 1.1 V or 1.2 V
+  module, is rejected with a wide margin. The windows are not guard-banded
+  inward: with 3.47 % of falling travel, DDR4's lower edge cannot both stay
+  above 1.14 V and accept 1.2 V +-1 %.

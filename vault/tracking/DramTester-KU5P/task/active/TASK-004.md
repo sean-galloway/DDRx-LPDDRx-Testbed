@@ -537,3 +537,14 @@ scope (spec chapter 1); these are hooks only.
 - BUG-002 fixed the same day: R323 (1 ohm, 0.5 W 0805) and C397 (1 nF)
   from SW to GND on the VDD sheet. `check_netlist.py` checks the branch,
   with a negative control.
+- BUG-001 fixed the same day (the Micro Architect chose the cross-inhibit):
+  - Each legacy select inhibits the other legacy sockets and DDR5
+    (Q36-Q44), and each select has a 47k pull-down (R324-R326).
+  - `check_netlist.py` now also checks every window at every tolerance
+    corner, with a negative control.
+  - Spec chapter 4 is updated.
+  - Found on the way: the DDR5 window can stay closed at 1.1 V when VDDQ is
+    lowered from above, so generation changes go by way of the lowest
+    setting (chapter 4, selection sequence).
+- Step 4: both review defects are fixed. ISSUE-001 (VPP/VDD power-down) and
+  ISSUE-002 (DDR2 pin 173) stay open as verification items.

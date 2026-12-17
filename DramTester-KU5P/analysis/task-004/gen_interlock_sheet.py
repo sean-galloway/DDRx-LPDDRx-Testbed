@@ -14,6 +14,9 @@ Per legacy socket g (DDR4, DDR3, DDR2):
     select     the FPGA's ILK_SEL_<g> (bank 84, 3.3 V) through 4.7k into EN_<g>, 47k to GND: off
                while the FPGA is unconfigured (PUDC_B is strapped high, so the pin floats).
     inhibit    a BSS138 drains EN_<g> while ILK_INH is high.
+    cross      one BSS138 per other legacy socket h drains EN_<g> while ILK_SEL_<h> is high, so two
+               selects at once enable neither (BUG-001). ILK_SEL_<g> has its own 47k to GND, so those
+               gates are held low while the FPGA is unconfigured.
 
 DDR4 also: TPS22918 (SLVSD76C) VPP switch, +2V5_AUX to VPP_DDR4, ON = EN_DDR4. CT open (fastest
 rise, so VPP leads VDD up), QOD open (no quick discharge). CIN 1 uF, 10 uF on VPP_DDR4.
@@ -27,6 +30,11 @@ Shared:
                with gate MASTER_n drains it too while the master switch is off. DDR5_ILK_OK gates
                a BSS138 in series with the sources of Antmicro's Q25 (VIN_BULK_EN) and Q26
                (VIN_MGMT_EN): the 12 V and 3.3 V management switches close only inside the window.
+               Three more BSS138s drain DDR5_ILK_OK while any legacy select is high (BUG-001), so
+               DDR5 is enabled only while no legacy socket is selected.
+
+At most one socket is enabled at a time by the selects alone, whatever the voltages (DramTester-KU5P
+BUG-001: the TPS3700's 1 % reference and hysteresis let adjacent windows overlap at their corners).
 
 Windows (nominal trip points = the spec's window edges; E192 0.1 % thin film):
 
@@ -34,8 +42,10 @@ Windows (nominal trip points = the spec's window edges; E192 0.1 % thin film):
     DDR4  1.1403-1.2593 V  28k / 1.43k / 13.7k     DDR5  1.0601-1.1301 V  33.6k / 1.26k / 19.1k
 
 Each edge moves with the TPS3700's 1 % reference, the resistors' 0.1 % and the input current
-(25 nA into under 15k): about +-1.3 %. Adjacent windows 10-20 mV apart can therefore touch at
-their edges; a voltage that passes two adjacent windows lies between them and suits both modules.
+(25 nA into under 15k): up to +-1.23 % rising, and down to -3.47 % falling (VIT- 387 mV min).
+Adjacent windows can therefore overlap; the cross-inhibit, not the windows, keeps sockets
+exclusive. check_netlist.py checks the windows at every corner: each generation's own voltage
++-1 % is accepted on a rising approach, and every higher generation's voltage -1 % is rejected.
 
 The script also edits three of Antmicro's sheets, each rerun replacing its own items by uuid:
 global labels on the FPGA balls (fpga-hd-banks), Q25/Q26 sources onto DDR5_EN_RTN (ddr5-rdimm),
@@ -77,6 +87,10 @@ WINDOW = {"DDR2": ("37k", "1k2", "10k2"), "DDR3": ("45k9", "3k97", "16k9"),
           "DDR4": ("28k", "1k43", "13k7"), "DDR5": ("33k6", "1k26", "19k1")}
 SEL_BALLS = {"AB15": "ILK_SEL_DDR4", "AB14": "ILK_SEL_DDR3", "AC13": "ILK_SEL_DDR2"}
 FIRST = {"U": 55, "Q": 30, "SW": 6, "R": 288, "C": 379}
+# parts added after the first numbering (BUG-001 cross-inhibit) take free references from here,
+# so the earlier parts keep theirs: prefix "Q+" or "R+" in a row
+EXTRA = {"Q+": 36, "R+": 324}
+ROW_GAP = 12.7          # a row starting with this number gets that much extra space above it (mm)
 # Antmicro's DDR5 enable FETs: (ref, source point on ddr5-rdimm.kicad_sch, the GND junction it was wired to)
 DDR5_FETS = {"Q25": ((226.06, 55.88), (226.06, 60.96)), "Q26": ((226.06, 106.68), (226.06, 110.49))}
 
@@ -111,7 +125,10 @@ def socket(g: str) -> list[list[tuple[str, str, dict]]]:
             ("Q", FET, {"1": (LBL, "ILK_INH"), "3": en, "2": gnd})]
     if g != "DDR2":
         row1.append(("R", R10K, two(v33, pg)))
-    rows = [row1, window(f"VDD_{g}", vin, g, en), window(f"VCCO_{g}", (PWR, "VDDQ"), g, en)]
+    # on the VCCO row, columns 5-7: nothing above them, so the FETs' drain labels run up clear
+    q1, q2 = [("Q+", FET, {"1": (GL, f"ILK_SEL_{h}"), "3": en, "2": gnd}) for h in GENS if h != g]
+    cross = [q1, ("R+", R47K, two((GL, f"ILK_SEL_{g}"), gnd)), q2]
+    rows = [row1, window(f"VDD_{g}", vin, g, en), window(f"VCCO_{g}", (PWR, "VDDQ"), g, en) + cross]
     if g == "DDR4":
         rows.append([("U", VPP_SW, {"1": (PWR, "+2V5_AUX"), "2": gnd, "3": en, "4": (NC, ""), "5": (NC, ""),
                                     "6": (GL, "VPP_DDR4")}),
@@ -129,20 +146,29 @@ def shared() -> list[list[tuple[str, str, dict]]]:
     ddr5 = window("VCCO_DDR5", (PWR, "VDDQ"), "DDR5", ok) + [
         ("R", R10K, two(v33, ok)), ("Q", FET, {"1": mn, "3": ok, "2": gnd}),
         ("Q", FET, {"1": ok, "3": (GL, "DDR5_EN_RTN"), "2": gnd})]
-    return [master, ddr5]
+    # a row with ROW_GAP of extra headroom: the drain labels run up past the window row above
+    # None leaves column 0 (the IC column) empty: a FET's gate label there would cross the border
+    ddr5_cross = [ROW_GAP, None] + [("Q+", FET, {"1": (GL, f"ILK_SEL_{h}"), "3": ok, "2": gnd}) for h in GENS]
+    return [master, ddr5, ddr5_cross]
 
 
 def parts() -> list[tuple[str, str, tuple[float, float], dict]]:
     """Placed parts: one band per socket (then the shared band), one row per group, passives 58.42 mm apart."""
-    nxt = dict(FIRST)
+    nxt = dict(FIRST) | dict(EXTRA)
     out = []
     bands = [socket(g) for g in GENS] + [shared()]
     y = 30.48
     for band in bands:
         for row in band:
-            for j, (pre, lib, conn) in enumerate(row):
+            if row and row[0] == ROW_GAP:
+                y += ROW_GAP
+                row = row[1:]
+            for j, item in enumerate(row):
+                if item is None:
+                    continue
+                pre, lib, conn = item
                 x = 38.1 if j == 0 else 127.0 + 58.42 * (j - 1)   # room for 5.08 mm stubs and labels
-                out.append((f"{pre}{nxt[pre]}", lib, (x, y), conn))
+                out.append((f"{pre.rstrip('+')}{nxt[pre]}", lib, (x, y), conn))
                 nxt[pre] += 1
             y += 25.4
         y += 7.62
