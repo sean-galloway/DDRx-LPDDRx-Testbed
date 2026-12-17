@@ -511,3 +511,26 @@ scope (spec chapter 1); these are hooks only.
   is unchanged in connectivity). ERC: only the MODE2 waiver. Rendered and
   read: no label covers a pin number or another label.
 
+
+### 2026-12-17: step 4, external review (Kimi)
+
+- The brief now says to run the check scripts with `.venv/bin/python`. Two
+  of them need pymupdf, which the system interpreter does not have.
+- The review is `DramTester-KU5P/analysis/task-004/kimi_review.md`
+  (reviewed at 58dc801). Its two open verification items, V1 and V2, are now
+  issues:
+  - DramTester-KU5P ISSUE-001: the DDR4 VPP/VDD power-down order. The circuit
+    favours VPP staying above VDD, but without module shutdown currents
+    there is no proof that holds for every load. Measure it at bring-up, or
+    split the enables.
+  - DramTester-KU5P ISSUE-002: DDR2 pin 173, A15 or NC. Confirm it against
+    JESD21-C and the target high-density modules.
+- Its two major findings, each checked against the local data sheet, are
+  now bugs:
+  - DramTester-KU5P BUG-001 (F1): the interlock windows overlap at the
+    TPS3700's tolerance corners (VIT+ 396-404 mV). The DDR5/DDR4 gap is
+    10 mV, so the spec's "at most one socket" guarantee does not hold.
+  - DramTester-KU5P BUG-002 (F2): there is no R-C snubber on U51's switch
+    node. SLUSE15A section 8.2.2.8 says one "must be placed".
+- Kimi found no other defects. Step 4 stays open until both bugs are fixed
+  and re-checked.
