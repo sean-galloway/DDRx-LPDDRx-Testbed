@@ -12,16 +12,15 @@ by construction rather than by discipline.
 
 | State | Count | What |
 |---|---|---|
-| [open/](open/) | 2 | accepted, not started |
+| [open/](open/) | 1 | accepted, not started |
 | [active/](active/) | 0 | in progress right now |
-| [closed/](closed/) | 0 | done (kept for history) |
+| [closed/](closed/) | 1 | done (kept for history) |
 | [dropped/](dropped/) | 0 | ended without completing |
 | [deferred/](deferred/) | 0 | parked pending a named condition |
 
 ## Open
 
 - **BUG-001** ([page](open/BUG-001.md)) — interlock windows overlap at TPS3700 tolerance corners (P1).
-- **BUG-002** ([page](open/BUG-002.md)) — U51 TPS546B24A has no switch-node R-C snubber (P2).
 
 ## Active
 
@@ -33,4 +32,4 @@ by construction rather than by discipline.
 
 ## Closed
 
-(none)
+- **BUG-002** ([page](closed/BUG-002.md)) — U51 TPS546B24A has no switch-node R-C snubber (P2). Fixed 2026-12-17: R323 1 ohm 0.5 W + C397 1 nF.

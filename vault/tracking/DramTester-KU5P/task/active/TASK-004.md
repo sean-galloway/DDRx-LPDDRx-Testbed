@@ -534,3 +534,6 @@ scope (spec chapter 1); these are hooks only.
     node. SLUSE15A section 8.2.2.8 says one "must be placed".
 - Kimi found no other defects. Step 4 stays open until both bugs are fixed
   and re-checked.
+- BUG-002 fixed the same day: R323 (1 ohm, 0.5 W 0805) and C397 (1 nF)
+  from SW to GND on the VDD sheet. `check_netlist.py` checks the branch,
+  with a negative control.

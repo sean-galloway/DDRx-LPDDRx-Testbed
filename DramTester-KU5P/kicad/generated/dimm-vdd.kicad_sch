@@ -2492,6 +2492,245 @@
 			)
 			(embedded_fonts no)
 		)
+    (symbol "dramtester_ic:C_1n_0402"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 20.32 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "C_1n_0402"
+				(at 20.32 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "antmicro-footprints:C_0402_1005Metric"
+				(at 20.32 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R71H102KA01%23"
+				(at 20.32 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Description" "SMD Multilayer Ceramic Capacitor, 1000 pF, 50 V, 0402 [1005 Metric], ± 10%, X7R, GRM Series"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "GRM155R71H102KA01D"
+				(at 20.32 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Manufacturer" "Murata"
+				(at 20.32 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "License" "Apache-2.0"
+				(at 20.32 -22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Author" "Antmicro"
+				(at 20.32 -25.4 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Val" "1n"
+				(at 20.32 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Voltage" "50V"
+				(at 20.32 -27.94 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Dielectric" "X7R"
+				(at 20.32 -30.48 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "ki_keywords" "0402, SMT, CAPACITOR, PASSIVE, CERAMIC, MLCC"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_1n_0402_0_1"
+				(polyline
+					(pts
+						(xy 2.032 -1.524) (xy 2.032 1.524)
+					)
+					(stroke
+						(width 0.3048)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.048 -1.524) (xy 3.048 1.524)
+					)
+					(stroke
+						(width 0.3302)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1n_0402_1_1"
+				(pin passive line
+					(at 0 0 0)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.032)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
     (symbol "dramtester_ic:R_17k8_0402"
 			(pin_numbers
 				(hide yes)
@@ -2667,6 +2906,220 @@
 				)
 			)
 			(symbol "R_17k8_0402_1_1"
+				(pin passive line
+					(at 0 0 0)
+					(length 0.635)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 0.635)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+    (symbol "dramtester_ic:R_1R_0805"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 20.32 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "R_1R_0805"
+				(at 20.32 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "antmicro-footprints:R_0805_2012Metric"
+				(at 20.32 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Datasheet" "https://www.futureelectronics.com/p/passives--resistors--fixed-resistors/erj-p6wj1r0v-panasonic-7091524"
+				(at 20.32 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Description" "Anti-surge thick film chip resistor 1 ohm 5 % 0.5 W 0805"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "ERJ-P6WJ1R0V"
+				(at 20.32 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Manufacturer" "Panasonic"
+				(at 20.32 -22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "License" "Apache-2.0"
+				(at 20.32 -25.4 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Author" "Antmicro"
+				(at 20.32 -27.94 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Val" "1R"
+				(at 20.32 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Tolerance" "1%"
+				(at 20.32 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "ki_keywords" "0805, SMT, RESISTOR, PASSIVE"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_1R_0805_0_1"
+				(rectangle
+					(start 0.635 0.889)
+					(end 4.445 -0.889)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1R_0805_1_1"
 				(pin passive line
 					(at 0 0 0)
 					(length 0.635)
@@ -4384,6 +4837,32 @@
   (wire (pts (xy 322.58 60.96) (xy 327.66 60.96)) (stroke (width 0) (type default)) (uuid "2abf5d48-d9bb-5a48-8de4-41b4659d39dd"))
   (global_label "VDD_DIMM_ALERT_n" (shape bidirectional) (at 327.66 60.96 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "81339a86-0b94-542d-9ae8-33e33e31e117")
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 349.79 60.96 0) (effects (font (size 1.27 1.27)) (justify left)) (hide yes)))
+  (symbol (lib_id "dramtester_ic:R_1R_0805") (at 317.5 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4c3fc6ea-f682-5a58-a6fa-1bca3e674af1")
+    (property "Reference" "R323" (at 317.5 73.66 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R_1R_0805" (at 317.5 67.31 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "antmicro-footprints:R_0805_2012Metric" (at 317.5 64.77 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "https://www.futureelectronics.com/p/passives--resistors--fixed-resistors/erj-p6wj1r0v-panasonic-7091524" (at 317.5 62.23 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "ERJ-P6WJ1R0V" (at 317.5 59.69 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Manufacturer" "Panasonic" (at 317.5 57.15 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "9cb3658a-1fe1-5f02-9c0b-41fdfcc46d28"))
+    (pin "2" (uuid "ecbeeb4e-5de7-5de2-91bf-8948095aef05"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "R323") (unit 1)))))
+  (wire (pts (xy 317.5 71.12) (xy 312.42 71.12)) (stroke (width 0) (type default)) (uuid "5ffdcc03-f9d2-52ff-982b-4c41888fbc2e"))
+  (label "SW" (at 312.42 71.12 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e2c73923-faab-54b5-815e-4c3bbff59dbc"))
+  (wire (pts (xy 322.58 71.12) (xy 327.66 71.12)) (stroke (width 0) (type default)) (uuid "aaee9451-1105-5a48-b3fc-cd556516c6ea"))
+  (label "SNUB" (at 327.66 71.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "282ba5ad-a7d6-541a-abf6-c7c9a8039b2c"))
+  (symbol (lib_id "dramtester_ic:C_1n_0402") (at 317.5 81.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "39779ee8-809a-572b-8f94-a79e2d1c0fee")
+    (property "Reference" "C397" (at 317.5 83.82 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "C_1n_0402" (at 317.5 77.47 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "antmicro-footprints:C_0402_1005Metric" (at 317.5 74.93 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "https://www.murata.com/products/productdetail?partno=GRM155R71H102KA01%23" (at 317.5 72.39 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "GRM155R71H102KA01D" (at 317.5 69.85 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Manufacturer" "Murata" (at 317.5 67.31 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "6f6552c7-9899-5343-af6c-b4b4b8e80d69"))
+    (pin "2" (uuid "ca1181e7-f090-58f3-b6de-69ad9f5ee7f6"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "C397") (unit 1)))))
+  (wire (pts (xy 317.5 81.28) (xy 312.42 81.28)) (stroke (width 0) (type default)) (uuid "8bbfafda-1de1-541f-b3a2-4559cc4a228c"))
+  (label "SNUB" (at 312.42 81.28 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f0270e53-b245-53a6-9f7d-2a96f9bf5e84"))
   (wire (pts (xy 104.14 81.28) (xy 109.22 81.28)) (stroke (width 0) (type default)) (uuid "4ab69221-db9a-5545-a44f-ece21b563fa4"))
   (wire (pts (xy 63.5 50.8) (xy 58.42 50.8)) (stroke (width 0) (type default)) (uuid "81d7a243-b5a8-5dbd-ba61-d4191cb0b496"))
   (wire (pts (xy 104.14 60.96) (xy 109.22 60.96)) (stroke (width 0) (type default)) (uuid "6fed7549-abd8-5163-999e-9e2d68272385"))
@@ -4422,6 +4901,7 @@
   (wire (pts (xy 322.58 40.64) (xy 327.66 40.64)) (stroke (width 0) (type default)) (uuid "ca8b6eba-7b37-525a-81c6-374ebb30a05a"))
   (wire (pts (xy 317.5 50.8) (xy 312.42 50.8)) (stroke (width 0) (type default)) (uuid "982b451a-b347-55bb-a3b1-3ca057e81167"))
   (wire (pts (xy 317.5 60.96) (xy 312.42 60.96)) (stroke (width 0) (type default)) (uuid "e6687667-0854-5e44-b1d4-ba23d3ad87ee"))
+  (wire (pts (xy 322.58 81.28) (xy 327.66 81.28)) (stroke (width 0) (type default)) (uuid "96d0402d-5633-5355-8156-5de0651791e5"))
   (symbol (lib_id "antmicropower:+3V3") (at 312.42 50.8 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "348ef07c-4e8f-5d20-91a1-c2f636104736")
     (property "Reference" "#PWR09501" (at 312.42 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Value" "+3V3" (at 312.42 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
@@ -4608,67 +5088,74 @@
     (property "Datasheet" "" (at 327.66 40.64 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "fe63de31-745e-580a-9967-a22bf94ebb1a"))
     (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09526") (unit 1)))))
+  (symbol (lib_id "antmicropower:GND") (at 327.66 81.28 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "549d54b9-8830-5322-b240-41ad4aea59a0")
+    (property "Reference" "#PWR09527" (at 327.66 81.28 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Value" "GND" (at 327.66 81.28 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Footprint" "" (at 327.66 81.28 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Datasheet" "" (at 327.66 81.28 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (pin "1" (uuid "ab372b48-5c4c-5e9a-8c0c-59f4cbb186b3"))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09527") (unit 1)))))
   (symbol (lib_id "antmicropower:VDC") (at 58.42 50.8 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "165b0489-4868-5272-8d8f-f41208a504e0")
-    (property "Reference" "#PWR09527" (at 58.42 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Reference" "#PWR09528" (at 58.42 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Value" "VDC" (at 58.42 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Footprint" "" (at 58.42 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Datasheet" "" (at 58.42 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "714bbfdc-b4e3-5e90-9035-624b605eb931"))
-    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09527") (unit 1)))))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09528") (unit 1)))))
   (symbol (lib_id "antmicropower:VDC") (at 210.82 30.48 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9b06a1cc-9590-5d36-b0e0-40ad9be8d3af")
-    (property "Reference" "#PWR09528" (at 210.82 30.48 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Reference" "#PWR09529" (at 210.82 30.48 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Value" "VDC" (at 210.82 30.48 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Footprint" "" (at 210.82 30.48 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Datasheet" "" (at 210.82 30.48 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "2c5f4d28-eeb5-5bac-86b5-6d96257e6bf6"))
-    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09528") (unit 1)))))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09529") (unit 1)))))
   (symbol (lib_id "antmicropower:VDC") (at 210.82 40.64 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "42f7d59f-6171-5f98-941d-fe913e337e6c")
-    (property "Reference" "#PWR09529" (at 210.82 40.64 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Reference" "#PWR09530" (at 210.82 40.64 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Value" "VDC" (at 210.82 40.64 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Footprint" "" (at 210.82 40.64 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Datasheet" "" (at 210.82 40.64 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "5955bde1-acdc-535e-8fd8-77ed5e975d31"))
-    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09529") (unit 1)))))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09530") (unit 1)))))
   (symbol (lib_id "antmicropower:VDC") (at 210.82 50.8 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "19361fe0-1fc8-5592-aaee-b0c52025ca83")
-    (property "Reference" "#PWR09530" (at 210.82 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Reference" "#PWR09531" (at 210.82 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Value" "VDC" (at 210.82 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Footprint" "" (at 210.82 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Datasheet" "" (at 210.82 50.8 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "5811cec4-3aba-54bb-bda9-1920d4f44244"))
-    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09530") (unit 1)))))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09531") (unit 1)))))
   (symbol (lib_id "antmicropower:VDC") (at 210.82 60.96 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c078f174-b316-5c62-bdea-eaa5889a389c")
-    (property "Reference" "#PWR09531" (at 210.82 60.96 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Reference" "#PWR09532" (at 210.82 60.96 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Value" "VDC" (at 210.82 60.96 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Footprint" "" (at 210.82 60.96 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Datasheet" "" (at 210.82 60.96 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "85f8c133-fd38-5835-98e7-d1562878b61c"))
-    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09531") (unit 1)))))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09532") (unit 1)))))
   (symbol (lib_id "antmicropower:VDC") (at 210.82 71.12 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d12abc52-7603-556d-81ec-53492c150e19")
-    (property "Reference" "#PWR09532" (at 210.82 71.12 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Reference" "#PWR09533" (at 210.82 71.12 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Value" "VDC" (at 210.82 71.12 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Footprint" "" (at 210.82 71.12 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Datasheet" "" (at 210.82 71.12 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "4dd771f2-c53b-5b34-99a9-0f3b1688340f"))
-    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09532") (unit 1)))))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09533") (unit 1)))))
   (symbol (lib_id "antmicropower:VDC") (at 210.82 81.28 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8ba0fd32-2219-51c5-840d-8a8ab3d98ea0")
-    (property "Reference" "#PWR09533" (at 210.82 81.28 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Reference" "#PWR09534" (at 210.82 81.28 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Value" "VDC" (at 210.82 81.28 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Footprint" "" (at 210.82 81.28 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Datasheet" "" (at 210.82 81.28 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "e93576c6-c0b8-5df0-b664-f8893a623047"))
-    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09533") (unit 1)))))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09534") (unit 1)))))
   (symbol (lib_id "antmicropower:VDC") (at 210.82 91.44 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6d6b7f9e-eb06-5c1f-806a-89e368d9feec")
-    (property "Reference" "#PWR09534" (at 210.82 91.44 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Reference" "#PWR09535" (at 210.82 91.44 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Value" "VDC" (at 210.82 91.44 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Footprint" "" (at 210.82 91.44 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Datasheet" "" (at 210.82 91.44 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "c264307c-99ef-5baa-a261-b262c2a0442e"))
-    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09534") (unit 1)))))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09535") (unit 1)))))
   (symbol (lib_id "antmicropower:VDC") (at 210.82 101.6 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "de1d12d1-48b5-54e7-a0ab-d7a785b42b51")
-    (property "Reference" "#PWR09535" (at 210.82 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "Reference" "#PWR09536" (at 210.82 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Value" "VDC" (at 210.82 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Footprint" "" (at 210.82 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Datasheet" "" (at 210.82 101.6 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "f2a5354e-35d9-5181-8fbd-b79cd0c71fbb"))
-    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09535") (unit 1)))))
+    (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/da251816-d37e-554d-90cd-521c42c23662" (reference "#PWR09536") (unit 1)))))
 )

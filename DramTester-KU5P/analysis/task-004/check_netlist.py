@@ -293,6 +293,10 @@ def main() -> int:
     bad_parts = [(r, l, xy, {**c, "1": c["2"]} if r == "R269" else c) for r, l, xy, c in parts]   # VSEL bottom to GND twice
     vctl = check_vdd(nets, bad_parts)
     print(f"NEGATIVE-CONTROL (R269 expected GND-GND): {len(vctl) - len(verrs)} new errors (must be >= 1)")
+    # BUG-002: the SW snubber must be on the netlist; expecting its capacitor on VDC must fail
+    bad_snub = [(r, l, xy, {**c, "2": ("pwr", "VDC")} if r == "C397" else c) for r, l, xy, c in parts]
+    sctl_v = check_vdd(nets, bad_snub)
+    print(f"NEGATIVE-CONTROL (snubber C397 expected on VDC): {len(sctl_v) - len(verrs)} new errors (must be >= 1)")
     import gen_vtt_sheet
     tparts = gen_vtt_sheet.parts()
     terrs = check_vdd(nets, tparts, {})
@@ -336,7 +340,7 @@ def main() -> int:
     gctl = check_gty(nets, RX_226 + ("N4",))
     print(f"NEGATIVE-CONTROL (TX ball N4 expected on GND): {len(gctl) - len(gerrs)} new errors (must be 1)")
     ok = (not gerrs and len(gctl) - len(gerrs) == 1 and not errs and len(ctl) - len(errs) == 2 and len(ctl2) - len(errs) == 1
-          and not verrs and len(vctl) > len(verrs) and not terrs and len(tctl) > len(terrs)
+          and not verrs and len(vctl) > len(verrs) and len(sctl_v) > len(verrs) and not terrs and len(tctl) > len(terrs)
           and not ierrs and len(ictl) - len(ierrs) >= 2 and not lerrs and len(lctl) > 0
           and not serrs and len(sctl) > len(serrs))
     print("PASS" if ok else "FAIL")

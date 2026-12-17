@@ -10,7 +10,7 @@ rail the per-socket load switches share. Values, all from SLUSE15A:
              MSEL1 17.8k/26.1k: 650 kHz, compensation 9 (I 3, V 4)             Tables 7-8/9
     power    TI's 12 V example (section 8.2): SLC1175-301ME 300 nH; out 2 x 330 uF T520B +
              6 x 100 uF; in 4 x 22 uF 25 V + 3 x 10 nF; BOOT 100 nF; VDD5 4.7 uF; BP1V5 1 uF to
-             DRTN; AVIN 10 ohm + 1 uF
+             DRTN; AVIN 10 ohm + 1 uF; SW snubber 1 ohm (0.5 W, 94 mW dissipated) + 1 nF  8.2.2.8
     pins     stand-alone per Table 7-5: BCX_CLK/DAT to PGND, VSHARE and SYNC open, GOSNS to ground
              at the regulation point; EN/UVLO on the sequencer's EN3 (the IO rails' enable)
 
@@ -84,6 +84,9 @@ def parts() -> list[tuple[str, str, tuple[float, float], dict]]:
             ("R273", R10K, two((LBL, "ADRSEL"), (PWR, "GND"))),
             ("R274", R10K, two((PWR, "+3V3"), (GL, "VDD_DIMM_PG"))),
             ("R275", R10K, two((PWR, "+3V3"), (GL, "VDD_DIMM_ALERT_n")))]
+    # switch-node snubber, SW -> 1 ohm -> 1 nF -> PGND (SLUSE15A 8.2.2.8; DramTester-KU5P BUG-002)
+    col += [("R323", "dramtester_ic:R_1R_0805", two((LBL, "SW"), (LBL, "SNUB"))),
+            ("C397", "dramtester_ic:C_1n_0402", two((LBL, "SNUB"), (PWR, "GND")))]
     for i, (ref, lib, conn) in enumerate(col):          # passives in three columns right of the IC
         out.append((ref, lib, (215.9 + 50.8 * (i // 12), 30.48 + 10.16 * (i % 12)), conn))
     return out

@@ -205,12 +205,41 @@ def precision(name: str, text: str) -> str:
     return "  " + b
 
 
+# The TPS546B24A switch-node snubber resistor (SLUSE15A 8.2.2.8: 1 ohm, "power rating ... larger than
+# the power dissipation ... with sufficient margin"). It dissipates about C * V^2 * f = 1 nF * (12 V)^2
+# * 650 kHz = 94 mW, so TI's 0.125 W 0805 has too little margin. Panasonic ERJ-P6WJ1R0V: 1 ohm 5 %,
+# 0.5 W, 0805 anti-surge thick film (ERJ-P6W series; the part listing, the Datasheet field below,
+# was checked 2026-12-17). Antmicro's R_0R002_0805 symbol (Apache-2.0, footprint
+# R_0805_2012Metric) with the part changed.
+SNUBBER_R = ("R_1R_0805", "1R", "ERJ-P6WJ1R0V", "Panasonic",
+             "Anti-surge thick film chip resistor 1 ohm 5 % 0.5 W 0805",
+             "https://www.futureelectronics.com/p/passives--resistors--fixed-resistors/erj-p6wj1r0v-panasonic-7091524")
+
+
+def snubber_resistor() -> str:
+    import re
+    from gen_socket_sheets import board_symbol
+    new, val, mpn, mfr, descr, ds = SNUBBER_R
+    old = "antmicroResistorsmisc:R_0R002_0805"
+    b = board_symbol(old)
+    b = b.replace(f'(symbol "{old}"', f'(symbol "{new}"', 1)
+    b = b.replace("R_0R002_0805_", f"{new}_").replace('"R_0R002_0805"', f'"{new}"')
+    b = b.replace("PA0805FRE470R002L", mpn).replace('"YAGEO"', f'"{mfr}"')
+    b = re.sub(r'\(property "Description" "[^"]*"', f'(property "Description" "{descr}"', b)
+    b = re.sub(r'\(property "Datasheet" "[^"]*"', f'(property "Datasheet" "{ds}"', b)
+    b = re.sub(r'\(property "Val" "0R002"', f'(property "Val" "{val}"', b)
+    if mpn not in b or f'"{new}"' not in b or "0R002" in b:
+        raise SystemExit(f"{new}: clone did not take")
+    return "  " + b
+
+
 def main() -> None:
     lib = ['(kicad_symbol_lib (version 20231120) (generator "gen_ic_symbols.py")']
     lib += [symbol(ic) for ic in ICS]
     lib += [resistor(n, txt, code) for n, (txt, code) in RESISTORS.items()]
     lib += [capacitor(n, *v) for n, v in CAPACITORS.items()]
     lib += [precision(n, txt) for n, txt in PRECISION.items()]
+    lib += [snubber_resistor()]
     OUT.write_text("\n".join(lib + [")"]) + "\n")
     for ic in ICS:
         print(f"{ic.name}: {sum(1 for p in ic.left + ic.right if p[0])} pins")

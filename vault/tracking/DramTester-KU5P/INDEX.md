@@ -96,7 +96,7 @@ state. Moving an item between states is `git mv`. Each lane carries its own
 | Lane | open | active | closed | dropped | deferred |
 |---|---|---|---|---|---|
 | [task/](task/INDEX.md) | 2 | 3 | 2 | 1 | 3 |
-| [bug/](bug/INDEX.md) | 2 | 0 | 0 | 0 | 0 |
+| [bug/](bug/INDEX.md) | 1 | 0 | 1 | 0 | 0 |
 | [issue/](issue/INDEX.md) | 2 | 0 | 0 | 0 | 0 |
 
 Open counts exclude the reserved `-000` template in each lane.
