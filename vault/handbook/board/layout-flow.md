@@ -14,7 +14,7 @@ pcb-router flow, otherwise follow the recommended setup-then-route plan).
 |---|---|---|
 | 1. Board follows the schematic | `analysis/task-005/sync_board.py` | `check_board.py`: parts, footprints, symbol paths and every pad net against the netlist, plus KiCad DRC with schematic parity |
 | 2. Outline, stackup, net classes, length rules | `set_netclasses.py` (patterns in `netclasses.py`), `grow_outline.py`, `gen_length_rules.py` | `check_netclasses.py`: KiCad's resolved class against the expected one, no unused pattern; KiCad DRC (the skew rules; a tightened copy must fire on every byte) |
-| 3. Placement | scripted, parts parked below the outline by step 1 | courtyard DRC |
+| 3. Placement | `place_sockets.py` (sockets), `place_parked.py` (the added parts: power stage to targets, the rest by net anchors on a free-space raster) | courtyard DRC; `check_board.py` |
 | 4. Routing drafts | pcb-router | KiCad DRC per round (built in) |
 | 5. Length matching | a length report (pcb-router does none) | the UG583 rules |
 

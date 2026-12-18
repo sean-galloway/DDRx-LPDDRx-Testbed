@@ -229,10 +229,39 @@ Step 2 done except ISSUE-003 (stackup thickness) and the CK-to-DQS limit.
   (step 2: 16; the 4 new are R11, R12, R13, R19 against J20), skew 50 (the
   bus is cut between the breakout and the sockets until step 4).
 
-Still to do in step 3:
+### 2026-12-18: step 3, first-pass placement of the added parts
 
-- the bracket-LED group (D1-D3, light pipe H2, Q1-Q3, R11-R13, R16,
-  R19) at the left edge: its resistor row touches J20;
-- the user-LED drivers: the cut took Q4-Q6 up with D4-D8 and R40-R46,
-  Q7 and Q8 (USR_LED2, USR_LED1) stayed below;
-- the 162 parts TASK-004 added, still parked below the board.
+- **Decided (Micro Architect, 2026-12-18): "follow recommendations"** -
+  the VDD power stage goes in the column at the left end of the sockets
+  (option 1 of three; the others were clearing Antmicro's inner routing in
+  the middle, or hand placement in KiCad).
+- Why a column: the regulator U51 and the load switches have plated
+  thermal vias, so they need room clear on all 12 layers; Antmicro's inner
+  routing leaves 19.4 % of the board clear on every layer, largest square
+  12 mm (top side alone: 36.5 %, 14.8 mm). The column x 101-112,
+  y 75-111 is clear on every layer and sits beside all four sockets' ends.
+- `place_parked.py` places the 162 parked parts plus the 5 bracket-LED
+  resistors that touched J20, on F.Cu:
+  - the power stage first, to hand-chosen targets (nearest legal spot,
+    all within 1.5 mm): 12 V input capacitors, U51, L11, the 330 uF
+    polymers, then the VDD load switches U62, U59, U55 at the socket ends;
+  - then every other part nearest the centroid of the placed pads on its
+    local nets (at most 40 pads; decoupling capacitors fall back to the
+    parts of their sheet that share their rail), largest first, ICs
+    preferring a spot with twice their satellites' area free;
+  - free space is a 0.25 mm raster: courtyards, F.Cu copper and graphics
+    (the copper logo), vias; parts with plated holes also clear B.Cu and
+    inner copper; test points stay out of the gaps between sockets.
+  - Median distance to anchor 5.1 mm; 9 of 162 over 25 mm.
+- DRC at baseline: courtyards 16 (Antmicro's net ties), clearance 8,
+  shorts 5; `check_board.py` PASS. Not written unless every part places.
+
+For review in KiCad (a draft, not final):
+
+- the VTT regulators U52-U54 are 40-60 mm from the sockets' VTT pins;
+- Q7 and Q8 (USR_LED2, USR_LED1) stay below the sockets while their LEDs
+  moved to the top edge: long, slow LED tracks in step 4;
+- passives in the 2-3 mm gaps between sockets (capacitors and resistors
+  only; test points excluded);
+- the 12 V feed: VDC reaches the board on the right (In9 area), U51's
+  input capacitors are at the far left.
