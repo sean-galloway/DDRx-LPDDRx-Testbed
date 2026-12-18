@@ -14,7 +14,7 @@
 {\LARGE\bfseries DDR Platform Specification\par}
 \vspace{1cm}
 
-{\Large\bfseries DramTester-KU5P 0.1\par}
+{\Large\bfseries DramTester-KU5P 0.2\par}
 \vspace{2cm}
 
 {\large December 2026\par}

@@ -13,8 +13,8 @@ by construction rather than by discipline.
 | State | Count | What |
 |---|---|---|
 | [open/](open/) | 2 | accepted, not started |
-| [active/](active/) | 3 | in progress right now |
-| [closed/](closed/) | 2 | done (kept for history) |
+| [active/](active/) | 2 | in progress right now |
+| [closed/](closed/) | 3 | done (kept for history) |
 | [dropped/](dropped/) | 1 | ended without completing |
 | [deferred/](deferred/) | 3 | parked pending a named condition |
 
@@ -29,8 +29,7 @@ then TASK-004, TASK-005, TASK-006. TASK-002 closed 2026-12-12: drop-in.
 
 ## Active
 
-- **TASK-004** ([page](active/TASK-004.md)) — DDR platform schematic: pin map + per-generation XDC done (Vivado I/O DRC clean, negative control armed); socket sheets, supplies, interlock next.
-- **TASK-003** ([page](active/TASK-003.md)) — DDR platform specification (draft 0.1; choices 1, 6, 8, 10 settled, SI chapter added; choice 11 open): DDR5 RDIMM + DDR4/DDR3/DDR2 sockets on shared pins, SPD-driven rail and VCCO selection, ECC modules, JTAG/UART, clocks.
+- **TASK-003** ([page](active/TASK-003.md)) — DDR platform specification (draft 0.2, rebuilt 2026-12-17; choices 1, 6, 8, 10 settled, SI chapter added; choice 11 open): DDR5 RDIMM + DDR4/DDR3/DDR2 sockets on shared pins, SPD-driven rail and VCCO selection, ECC modules, JTAG/UART, clocks.
 - **TASK-009** ([page](active/TASK-009.md)) — signal-integrity study: preliminary result in the DDR spec chapter 6 (order DDR2-DDR3-DDR4-DDR5 from the FPGA); connector/IBIS models and JEDEC masks still to replace the assumptions.
 
 ## Deferred
@@ -45,5 +44,6 @@ then TASK-004, TASK-005, TASK-006. TASK-002 closed 2026-12-12: drop-in.
 
 ## Closed
 
+- **TASK-004** ([page](closed/TASK-004.md)) — DDR platform schematic captured: legacy sockets, supplies, interlock with cross-inhibit, FPGA pin map and per-generation XDC; external review and re-review closed (BUG-001 to BUG-004); closed 2026-12-17.
 - **TASK-002** ([page](closed/TASK-002.md)) — XCKU5P-2FFVB676E is a drop-in for the XCAU25P: 656 balls identical, 20 NC balls become GTY quad 227, 0 changes on used balls; same image size and static power; closed 2026-12-12.
 - **TASK-001** ([page](closed/TASK-001.md)) — Antmicro RDIMM tester imported as the DDR platform working copy `DramTester-KU5P/kicad/`, KiCad 10.0.7, connectivity identical to the reference; closed 2026-12-12.

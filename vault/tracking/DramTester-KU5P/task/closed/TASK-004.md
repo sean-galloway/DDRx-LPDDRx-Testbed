@@ -1,7 +1,7 @@
 # TASK-004: schematic capture for the XCKU5P carrier in KiCad
 
 **Priority:** P1
-**Status:** active
+**Status:** closed
 **Owner:** TBD
 
 Filed 2026-12-06 at the Micro Architect's request (area created the same day; see the area INDEX for the decisions settled at creation).
@@ -588,3 +588,20 @@ Report: `analysis/task-004/kimi_rereview.md`, at `83f1fe9`. Three findings:
 - Kimi confirmed the rest: FPGA select load 0.772 mA, BSS138PW gate drive,
   the corner equations, the guard-band argument, the snubber values.
 - All seven check scripts PASS; ERC only the MODE2 waiver.
+
+### 2026-12-17: closed (Micro Architect)
+
+Closed without a third review. The re-review's changes since `83f1fe9`
+(the DDR5 divider, the checker budget, R323's tolerance) are covered by
+`check_netlist.py` at every tolerance corner, with the DDR5 negative
+control firing. The spec is rebuilt as draft 0.2
+(`docs/DramTester_DDR_Platform_Spec_v0.2.pdf`, 47 pages; 0.1 moved to
+`docs/Archived/`).
+
+Carried forward:
+
+- ISSUE-001 (DDR4 VPP/VDD power-down) is deferred to bring-up, with its
+  procedure in the issue.
+- Snubber tuning (R323/C397) from the measured switch-node waveform at
+  bring-up (BUG-002).
+- Layout is TASK-005.

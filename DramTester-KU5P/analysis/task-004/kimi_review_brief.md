@@ -5,7 +5,7 @@ Board: DramTester-KU5P DDR platform. This is Antmicro's DDR5 RDIMM tester
 socket, a DDR3 socket and a DDR2 socket next to the existing DDR5 socket,
 with their supplies, SPD bus and power interlock. The Micro Architect is the
 project owner. Task record:
-`/mnt/data/github/DDRx-LPDDRx-Testbed/vault/tracking/DramTester-KU5P/task/active/TASK-004.md`
+`/mnt/data/github/DDRx-LPDDRx-Testbed/vault/tracking/DramTester-KU5P/task/closed/TASK-004.md`
 (read it first: it records every decision and ruling, with sources).
 
 Repo root: `/mnt/data/github/DDRx-LPDDRx-Testbed`. The paths below are full
@@ -136,7 +136,7 @@ Spec and design notes:
   - `/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/docs/ddr_platform_spec/ch03_pin_plan/03_pin_plan.md`
   - `/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/docs/ddr_platform_spec/ch04_power/04_power.md`
   - `/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/docs/ddr_platform_spec/ch07_open/07_open.md`
-  - The PDF of the spec: `/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/docs/DramTester_DDR_Platform_Spec_v0.1.pdf`
+  - The PDF of the spec: `/mnt/data/github/DDRx-LPDDRx-Testbed/DramTester-KU5P/docs/Archived/DramTester_DDR_Platform_Spec_v0.1.pdf`
 - Shared pin map note: `/mnt/data/github/DDRx-LPDDRx-Testbed/vault/handbook/board/shared-pin-map.md`
 
 FPGA:

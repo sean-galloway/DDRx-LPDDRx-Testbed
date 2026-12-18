@@ -106,7 +106,7 @@ title_page:
   logo_width: 2.5
   company: "DDRx / LPDDRx Testbed"
   title: "DDR Platform Specification"
-  subtitle: "DramTester-KU5P 0.1"
+  subtitle: "DramTester-KU5P 0.2"
   date: "December 2026"
   company_color: primary
   title_color: secondary

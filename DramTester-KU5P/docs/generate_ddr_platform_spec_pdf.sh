@@ -8,7 +8,7 @@ set -euo pipefail
 # --style routes the PDF through LibreOffice; the LoF/LoT/LoW lists come from
 # the styles YAML `lists:` block, not from CLI flags.
 # ------------------------------------------------------------
-REV="0.1"
+REV="0.2"
 DOC="ddr_platform_spec"
 ASSETS="${DOC}/assets"
 INDEX="${DOC}/${DOC}_index.md"

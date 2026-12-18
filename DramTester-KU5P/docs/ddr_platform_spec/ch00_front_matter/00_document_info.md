@@ -94,5 +94,6 @@ pins.
 | Version | Date | Notes |
 |---------|------|-------|
 | 0.1 | 2026-12-12 | First draft for the Micro Architect's review |
+| 0.2 | 2026-12-17 | Schematic capture (TASK-004): per-socket interlock with window comparators, select cross-inhibit and master enable; TPS546B24A VDD; 2.5 V auxiliary rail; Ethernet, HDMI, SD and HyperRAM dropped; board outline may grow 10-30 %. Interlock windows corner-checked after the external review (BUG-001, BUG-003) |
 
 : Revision history
