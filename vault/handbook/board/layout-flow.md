@@ -67,3 +67,9 @@ the 26 x 26 BGA, 15 buses including Antmicro's DDR5 routing.
   when no field value changed. For a field-only change (a Value or MPN),
   edit the field in the schematic and the same field in the board file, then
   run `check_board.py`: the parity check catches a mismatch.
+- The first `pcbnew.SaveBoard()` of a board last written by another tool
+  reorders it (about 90,000 changed lines here, 2026-12-18) and drops each
+  footprint's `Footprint` property, which the library ID in
+  `(footprint "lib:name"` already carries; a second save changes nothing.
+  Commit that normalising save on its own, checked, before a scripted edit,
+  so the edit's diff stays readable.
