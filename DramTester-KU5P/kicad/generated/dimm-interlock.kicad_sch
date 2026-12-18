@@ -3480,220 +3480,6 @@
 			)
 			(embedded_fonts no)
 		)
-    (symbol "dramtester_ic:R_1k26_0402"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "R"
-				(at 20.32 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(thickness 0.15)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Value" "R_1k26_0402"
-				(at 20.32 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(thickness 0.15)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Footprint" "antmicro-footprints:R_0402_1005Metric"
-				(at 20.32 -15.24 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(thickness 0.15)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Datasheet" "https://www.yageo.com/upload/media/product/app/datasheet/rchip/pyu-rt_1-to-0.01_rohs_l.pdf"
-				(at 20.32 -17.78 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(thickness 0.15)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Description" "SMD Chip Resistor, 1.26 kohm, ± 0.1%, 62.5 mW, 0402 [1005 Metric], Thin Film, High-Precision"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "RT0402BRD071K26L"
-				(at 20.32 -20.32 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(thickness 0.15)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Manufacturer" "YAGEO"
-				(at 20.32 -22.86 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(thickness 0.15)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "License" "Apache-2.0"
-				(at 20.32 -25.4 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(thickness 0.15)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Author" "Antmicro"
-				(at 20.32 -27.94 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(thickness 0.15)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Val" "1k26"
-				(at 20.32 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(thickness 0.15)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Tolerance" "0.1%"
-				(at 20.32 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "ki_keywords" "0402, SMT, RESISTOR, PASSIVE"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "R_1k26_0402_0_1"
-				(rectangle
-					(start 0.635 0.889)
-					(end 4.445 -0.889)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "R_1k26_0402_1_1"
-				(pin passive line
-					(at 0 0 0)
-					(length 0.635)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 0.635)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
     (symbol "dramtester_ic:R_1k2_0402"
 			(pin_numbers
 				(hide yes)
@@ -4122,6 +3908,220 @@
 			)
 			(embedded_fonts no)
 		)
+    (symbol "dramtester_ic:R_1k78_0402"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 20.32 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "R_1k78_0402"
+				(at 20.32 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "antmicro-footprints:R_0402_1005Metric"
+				(at 20.32 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Datasheet" "https://www.yageo.com/upload/media/product/app/datasheet/rchip/pyu-rt_1-to-0.01_rohs_l.pdf"
+				(at 20.32 -17.78 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Description" "SMD Chip Resistor, 1.78 kohm, ± 0.1%, 62.5 mW, 0402 [1005 Metric], Thin Film, High-Precision"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "RT0402BRD071K78L"
+				(at 20.32 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Manufacturer" "YAGEO"
+				(at 20.32 -22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "License" "Apache-2.0"
+				(at 20.32 -25.4 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Author" "Antmicro"
+				(at 20.32 -27.94 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Val" "1k78"
+				(at 20.32 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(thickness 0.15)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Tolerance" "0.1%"
+				(at 20.32 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "ki_keywords" "0402, SMT, RESISTOR, PASSIVE"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_1k78_0402_0_1"
+				(rectangle
+					(start 0.635 0.889)
+					(end 4.445 -0.889)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1k78_0402_1_1"
+				(pin passive line
+					(at 0 0 0)
+					(length 0.635)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 0.635)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
     (symbol "dramtester_ic:R_28k_0402"
 			(pin_numbers
 				(hide yes)
@@ -4336,7 +4336,7 @@
 			)
 			(embedded_fonts no)
 		)
-    (symbol "dramtester_ic:R_33k6_0402"
+    (symbol "dramtester_ic:R_34k_0402"
 			(pin_numbers
 				(hide yes)
 			)
@@ -4360,7 +4360,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Value" "R_33k6_0402"
+			(property "Value" "R_34k_0402"
 				(at 20.32 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4399,7 +4399,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Description" "SMD Chip Resistor, 33.6 kohm, ± 0.1%, 62.5 mW, 0402 [1005 Metric], Thin Film, High-Precision"
+			(property "Description" "SMD Chip Resistor, 34 kohm, ± 0.1%, 62.5 mW, 0402 [1005 Metric], Thin Film, High-Precision"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4410,7 +4410,7 @@
 					)
 				)
 			)
-			(property "MPN" "RT0402BRD0733K6L"
+			(property "MPN" "RT0402BRD0734KL"
 				(at 20.32 -20.32 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4462,7 +4462,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Val" "33k6"
+			(property "Val" "34k"
 				(at 20.32 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4497,7 +4497,7 @@
 					)
 				)
 			)
-			(symbol "R_33k6_0402_0_1"
+			(symbol "R_34k_0402_0_1"
 				(rectangle
 					(start 0.635 0.889)
 					(end 4.445 -0.889)
@@ -4510,7 +4510,7 @@
 					)
 				)
 			)
-			(symbol "R_33k6_0402_1_1"
+			(symbol "R_34k_0402_1_1"
 				(pin passive line
 					(at 0 0 0)
 					(length 0.635)
@@ -6816,24 +6816,24 @@
   (label "WB_VCCO_DDR5" (at 33.02 337.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "07535c44-8fa8-5252-b406-2a81eb858d36"))
   (wire (pts (xy 68.58 335.28) (xy 73.66 335.28)) (stroke (width 0) (type default)) (uuid "55e27f56-9d1d-504e-bab1-eca51401cee3"))
   (label "DDR5_ILK_OK" (at 73.66 335.28 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "991f8af2-4165-5533-a4b7-5d8385dd8584"))
-  (symbol (lib_id "dramtester_ic:R_33k6_0402") (at 127 332.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e960fd11-6c0d-556c-8c44-12acb35a5105")
+  (symbol (lib_id "dramtester_ic:R_34k_0402") (at 127 332.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e960fd11-6c0d-556c-8c44-12acb35a5105")
     (property "Reference" "R316" (at 127 335.28 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "R_33k6_0402" (at 127 328.93 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R_34k_0402" (at 127 328.93 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "antmicro-footprints:R_0402_1005Metric" (at 127 326.39 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Datasheet" "https://www.yageo.com/upload/media/product/app/datasheet/rchip/pyu-rt_1-to-0.01_rohs_l.pdf" (at 127 323.85 0) (effects (font (size 1.27 1.27))) (hide yes))
-    (property "MPN" "RT0402BRD0733K6L" (at 127 321.31 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "RT0402BRD0734KL" (at 127 321.31 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Manufacturer" "YAGEO" (at 127 318.77 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "05c1d1d5-2ab9-55ce-8c2b-f32a16bc85b3"))
     (pin "2" (uuid "2b9ec65e-1335-5ffc-94d3-b29016e8a4bc"))
     (instances (project "data-center-rdimm-ddr5-tester" (path "/1faa6543-e26a-4449-8bac-ee14b9f19e5f/00000000-0000-0000-0000-000060225b0c/0b0234f8-c8cc-5851-bf35-2c1b4ab889f8" (reference "R316") (unit 1)))))
   (wire (pts (xy 132.08 332.74) (xy 137.16 332.74)) (stroke (width 0) (type default)) (uuid "8c9bac5f-d17e-5e59-bd9e-351960c15944"))
   (label "WA_VCCO_DDR5" (at 137.16 332.74 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "43c3808f-c3cf-5e3e-b58b-8ef8aa0f2f01"))
-  (symbol (lib_id "dramtester_ic:R_1k26_0402") (at 185.42 332.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "43ebaef0-b81d-5d5e-ba2e-0b882f7942e7")
+  (symbol (lib_id "dramtester_ic:R_1k78_0402") (at 185.42 332.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "43ebaef0-b81d-5d5e-ba2e-0b882f7942e7")
     (property "Reference" "R317" (at 185.42 335.28 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "R_1k26_0402" (at 185.42 328.93 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R_1k78_0402" (at 185.42 328.93 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "antmicro-footprints:R_0402_1005Metric" (at 185.42 326.39 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Datasheet" "https://www.yageo.com/upload/media/product/app/datasheet/rchip/pyu-rt_1-to-0.01_rohs_l.pdf" (at 185.42 323.85 0) (effects (font (size 1.27 1.27))) (hide yes))
-    (property "MPN" "RT0402BRD071K26L" (at 185.42 321.31 0) (effects (font (size 1.27 1.27))) (hide yes))
+    (property "MPN" "RT0402BRD071K78L" (at 185.42 321.31 0) (effects (font (size 1.27 1.27))) (hide yes))
     (property "Manufacturer" "YAGEO" (at 185.42 318.77 0) (effects (font (size 1.27 1.27))) (hide yes))
     (pin "1" (uuid "4be8fcc8-8623-5d1f-9983-9a8205695864"))
     (pin "2" (uuid "bdef6676-2c2c-572e-a276-c35503d567ec"))

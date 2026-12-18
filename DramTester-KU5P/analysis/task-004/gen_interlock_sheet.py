@@ -41,13 +41,15 @@ BUG-001: the TPS3700's 1 % reference and hysteresis let adjacent windows overlap
 Windows (nominal trip points = the spec's window edges; E192 0.1 % thin film):
 
     DDR2  1.6982-1.8980 V  37k / 1.2k / 10.2k      DDR3  1.2797-1.5804 V  45.9k / 3.97k / 16.9k
-    DDR4  1.1403-1.2593 V  28k / 1.43k / 13.7k     DDR5  1.0601-1.1301 V  33.6k / 1.26k / 19.1k
+    DDR4  1.1403-1.2593 V  28k / 1.43k / 13.7k     DDR5  1.0513-1.1493 V  34k / 1.78k / 19.1k
 
-Each edge moves with the TPS3700's 1 % reference, the resistors' 0.1 % and the input current
-(25 nA into under 15k): up to +-1.23 % rising, and down to -3.47 % falling (VIT- 387 mV min).
-Adjacent windows can therefore overlap; the cross-inhibit, not the windows, keeps sockets
-exclusive. check_netlist.py checks the windows at every corner: each generation's own voltage
-+-1 % is accepted on a rising approach, and every higher generation's voltage -1 % is rejected.
+Each edge moves with the TPS3700's 1 % reference, the resistors' 0.1 % + 25 ppm/C over 100 C and
+the input current (25 nA into under 15k): up to +-1.6 % rising, and -3.8 % to +0.6 % falling
+(VIT- 387 mV min). Adjacent windows can therefore overlap; the cross-inhibit, not the windows,
+keeps sockets exclusive. check_netlist.py checks the windows at every corner: each generation's
+own voltage +-1.5 % (the VDDQ regulator's setpoint error) is accepted on a rising approach, and
+every higher generation's voltage -1.5 % is rejected. DDR5 is 1.05-1.15 V, not 1.06-1.13 V, so that
+1.1 V +1.5 % is accepted (BUG-003).
 
 The script also edits three of Antmicro's sheets, each rerun replacing its own items by uuid:
 global labels on the FPGA balls (fpga-hd-banks), Q25/Q26 sources onto DDR5_EN_RTN (ddr5-rdimm),
@@ -87,7 +89,7 @@ TP = "antmicroTestPoints:TP_1mm_SMD"
 
 GENS = ("DDR4", "DDR3", "DDR2")
 WINDOW = {"DDR2": ("37k", "1k2", "10k2"), "DDR3": ("45k9", "3k97", "16k9"),
-          "DDR4": ("28k", "1k43", "13k7"), "DDR5": ("33k6", "1k26", "19k1")}
+          "DDR4": ("28k", "1k43", "13k7"), "DDR5": ("34k", "1k78", "19k1")}
 SEL_BALLS = {"AB15": "ILK_SEL_DDR4", "AB14": "ILK_SEL_DDR3", "AC13": "ILK_SEL_DDR2"}
 FIRST = {"U": 55, "Q": 30, "SW": 6, "R": 288, "C": 379}
 # parts added after the first numbering (BUG-001 cross-inhibit) take free references from here,

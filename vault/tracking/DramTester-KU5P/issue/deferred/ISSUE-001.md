@@ -54,8 +54,18 @@ points (`gen_interlock_sheet.py`, DDR4 VPP row):
   - the select released (software);
   - SW6, the master switch, off;
   - a window trip, by setting VDDQ out of the DDR4 window.
-- **Pass:** VPP_DDR4 >= VDD_DDR4 at every sample after EN_DDR4 falls. Record
-  the margin at the closest point.
+
+  These all start with EN_DDR4 falling. Added after the re-review
+  (2026-12-17, `kimi_rereview.md` section 5), because "at all times" also
+  covers power lost upstream of the switches:
+  - whole-board input power removed;
+  - VDD_DIMM alone turned off (TPS546B24A disabled over PMBus);
+  - +2V5_AUX alone turned off, where the fixture allows it.
+
+  For these, trigger on the falling rail rather than TP31, and keep a
+  pre-trigger record so the whole decay is on screen.
+- **Pass:** VPP_DDR4 >= VDD_DDR4 at every sample, from before the trigger
+  until both rails reach 0 V. Record the margin at the closest point.
 - **Fail:** take option 2. Give VPP its own enable that releases only after
   VDD_DDR4 has fallen. A separate enable needs its own window comparators,
   or it has to be derived from EN_DDR4 and a VDD_DDR4 detector. That is a

@@ -62,10 +62,11 @@
    module's rails in its standard's power-up order, then check the
    power-good signals. Select only that socket: a second select disables
    both (Interlock). When changing generation, first set VDDQ and VDD to
-   their lowest settings, then raise them to the new level. A window
-   comparator's upper edge has hysteresis, so a supply lowered from above
-   can stay rejected; the DDR5 window can stay closed at 1.1 V after VDDQ
-   was at 1.2 V.
+   their lowest settings, let them settle, then raise them to the new
+   level. A window comparator's upper edge has hysteresis, so a supply
+   lowered from above can stay rejected: at the regulators' setpoint error
+   (Window accuracy, below) every window can stay closed at its own supply
+   after that supply was higher.
 5. Release the memory pins and start the controller and PHY for that
    generation (one bitstream per generation, or one with all four PHYs; a
    gateware choice, not a board one).
@@ -89,7 +90,7 @@ nothing would stop it. The board's check cannot be bypassed by software
   | DDR2 | 1.7-1.9 V |
   | DDR3 / DDR3L | 1.28-1.58 V |
   | DDR4 | 1.14-1.26 V |
-  | DDR5 (VCCO only; the module makes its own VDD) | 1.06-1.13 V |
+  | DDR5 (VCCO only; the module makes its own VDD) | 1.05-1.15 V |
 
   : Interlock windows
 
@@ -99,7 +100,10 @@ nothing would stop it. The board's check cannot be bypassed by software
 - at most one socket can be enabled at a time, whatever software does and
   whatever the voltages: the socket selects inhibit each other in hardware
   (corrected 2026-12-17, DramTester-KU5P BUG-001; the windows alone do not
-  ensure this, see "Window accuracy" below);
+  ensure this, see "Window accuracy" below). This holds with every part
+  of the interlock working: the board is not single-fault tolerant (an
+  open inhibit transistor removes that inhibit), so software selects one
+  socket at a time as well (Kimi re-review F1, 2026-12-17);
 - the switch enables are also gated by the regulator power-good and by the
   master-enable switch, and a switch opens as soon as either voltage leaves
   its window;
@@ -130,20 +134,28 @@ requirement. TASK-004 builds it as follows (sheet "DIMM interlock"):
   transistor in series with Antmicro's 12 V and 3.3 V management-switch
   drivers.
 - **Window accuracy:** each nominal trip point is the table's window edge
-  (0.1 % dividers, E192 values, within 0.1 % of the edge). The TPS3700's
-  rising threshold is 396-404 mV and its falling threshold 387-400 mV
-  (SBVS187G, Electrical Characteristics). With the dividers' tolerance and
-  the input currents, each edge's rising trip point can move up to 1.23 %
-  either way, and its falling point down to 3.47 % below nominal. Adjacent
-  windows therefore overlap at their tolerance corners (DDR5/DDR4 near
-  1.14 V, DDR4/DDR3 near 1.27 V). The cross-inhibit, not the windows, keeps sockets exclusive.
-  `check_netlist.py` checks every window at every corner of resistor,
-  threshold and input current:
+  (0.1 % thin-film dividers, E192 values, within 0.13 % of the edge). The
+  TPS3700's rising threshold is 396-404 mV and its falling threshold
+  387-400 mV (SBVS187G, Electrical Characteristics). The dividers are
+  0.1 % and 25 ppm/C, taken as 0.35 % each over 100 C from 25 C. With
+  the input currents, each edge's rising trip point can move up to 1.6 %
+  either way, and its falling point from 3.8 % below to 0.6 % above
+  nominal. Adjacent windows therefore overlap at their tolerance corners
+  (DDR5/DDR4 and DDR4/DDR3). The cross-inhibit, not the windows, keeps
+  sockets exclusive. The supplies are checked at their setpoint error:
+  VDDQ +-1.5 % (MPM54304 buck 3 feedback accuracy, Rev. 1.0 p. 7) and VDD
+  +-0.8 % (TPS546B24A output accuracy at 1 V, SLUSE15A p. 8); one divider
+  serves both comparators, so the larger is used. `check_netlist.py`
+  checks every window at every corner of resistor, threshold and input
+  current:
   - each generation's supply (DDR5 1.1 V, DDR4 1.2 V, DDR3L 1.35 V, DDR3
-    1.5 V, DDR2 1.8 V), +-1 %, is accepted when approached from below;
-  - every higher generation's supply, -1 %, is rejected.
+    1.5 V, DDR2 1.8 V), +-1.5 %, is accepted when approached from below;
+  - every higher generation's supply, -1.5 %, is rejected.
 
-  The hazard the interlock exists for, a 1.8 V VCCO on a 1.1 V or 1.2 V
-  module, is rejected with a wide margin. The windows are not guard-banded
-  inward: with 3.47 % of falling travel, DDR4's lower edge cannot both stay
-  above 1.14 V and accept 1.2 V +-1 %.
+  The DDR5 window was widened to 1.05-1.15 V for this (corrected
+  2026-12-17, DramTester-KU5P BUG-003): at 1.06-1.13 V a 1.1 V VDDQ
+  +1.5 % could be rejected and DDR5 not start. The hazard the interlock
+  exists for, a 1.8 V VCCO on a 1.1 V or 1.2 V module, is rejected with a
+  wide margin. The windows are not guard-banded inward: with 3.8 % of
+  falling travel, DDR4's lower edge cannot both stay above 1.14 V and
+  accept 1.2 V -1.5 %.

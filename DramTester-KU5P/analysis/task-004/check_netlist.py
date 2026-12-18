@@ -260,10 +260,15 @@ def interlock_logic(nets: dict, parts: list) -> list[str]:
 
 
 # TPS3700 SBVS187G Electrical Characteristics: VIT+ 396-404 mV, VIT- 387-400 mV, I(INA+) +-25 nA,
-# I(INB-) +-15 nA; dividers 0.1 %. Each generation's supply (V) and the margin checked around it.
-VIT_RISE, VIT_FALL, I_A, I_B, R_TOL = (0.396, 0.404), (0.387, 0.400), 25e-9, 15e-9, 0.001
+# I(INB-) +-15 nA. Dividers: Yageo RT0402BRD07 thin film, 0.1 % and 25 ppm/C (RT ordering code "D"),
+# each taken independently over 100 C from 25 C (-40 to 125 C, the range the TPS3700 is specified over).
+VIT_RISE, VIT_FALL, I_A, I_B = (0.396, 0.404), (0.387, 0.400), 25e-9, 15e-9
+R_TOL = 0.001 + 25e-6 * 100
+# Each generation's supply (V) and its setpoint error. The windows watch VDDQ (MPM54304 buck 3:
+# VFB3 +-1.5 %, Rev. 1.0 p. 7) and VDD_DIMM (TPS546B24A: VOUT(ACC) 0.992-1.008 V at 1 V, SLUSE15A p. 8);
+# one divider serves both, so the larger, 1.5 %, is checked.
 GEN_V = {"DDR5": (1.1,), "DDR4": (1.2,), "DDR3": (1.35, 1.5), "DDR2": (1.8,)}
-V_MARGIN = 0.01
+V_MARGIN = 0.015
 
 
 def _ohms(name: str) -> float:
@@ -402,8 +407,8 @@ def main() -> int:
     cerrs, cnotes = window_corners(ilk.WINDOW)
     print(f"Window corners: {len(ilk.WINDOW)} windows, every resistor/threshold/input-current corner; "
           f"{len(cerrs)} errors" + "".join(f"\n  ERROR {e}" for e in cerrs) + "".join(f"\n  NOTE {n}" for n in cnotes))
-    cctl, _ = window_corners({**ilk.WINDOW, "DDR5": ("37k", "1k26", "19k1")})
-    print(f"NEGATIVE-CONTROL (DDR5 R1 37k instead of 33k6): {len(cctl) - len(cerrs)} new errors (must be >= 2)")
+    cctl, _ = window_corners({**ilk.WINDOW, "DDR5": ("37k", "1k78", "19k1")})
+    print(f"NEGATIVE-CONTROL (DDR5 R1 37k instead of 34k): {len(cctl) - len(cerrs)} new errors (must be >= 2)")
     from drop_blocks import RX_226
     gerrs = check_gty(nets, RX_226)
     print(f"GTY quad 226: {len(RX_226)} receiver and {len(TX_226)} TX/refclk balls checked; {len(gerrs)} errors"

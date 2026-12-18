@@ -3083,7 +3083,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Tolerance" "1%"
+			(property "Tolerance" "5%"
 				(at 20.32 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)

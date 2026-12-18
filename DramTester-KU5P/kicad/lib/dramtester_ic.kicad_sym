@@ -3323,7 +3323,7 @@
 			)
 			(embedded_fonts no)
 		)
-  (symbol "R_33k6_0402"
+  (symbol "R_34k_0402"
 			(pin_numbers
 				(hide yes)
 			)
@@ -3347,7 +3347,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Value" "R_33k6_0402"
+			(property "Value" "R_34k_0402"
 				(at 20.32 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3386,7 +3386,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Description" "SMD Chip Resistor, 33.6 kohm, ± 0.1%, 62.5 mW, 0402 [1005 Metric], Thin Film, High-Precision"
+			(property "Description" "SMD Chip Resistor, 34 kohm, ± 0.1%, 62.5 mW, 0402 [1005 Metric], Thin Film, High-Precision"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3397,7 +3397,7 @@
 					)
 				)
 			)
-			(property "MPN" "RT0402BRD0733K6L"
+			(property "MPN" "RT0402BRD0734KL"
 				(at 20.32 -20.32 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3449,7 +3449,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Val" "33k6"
+			(property "Val" "34k"
 				(at 20.32 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3484,7 +3484,7 @@
 					)
 				)
 			)
-			(symbol "R_33k6_0402_0_1"
+			(symbol "R_34k_0402_0_1"
 				(rectangle
 					(start 0.635 0.889)
 					(end 4.445 -0.889)
@@ -3497,7 +3497,7 @@
 					)
 				)
 			)
-			(symbol "R_33k6_0402_1_1"
+			(symbol "R_34k_0402_1_1"
 				(pin passive line
 					(at 0 0 0)
 					(length 0.635)
@@ -3537,7 +3537,7 @@
 			)
 			(embedded_fonts no)
 		)
-  (symbol "R_1k26_0402"
+  (symbol "R_1k78_0402"
 			(pin_numbers
 				(hide yes)
 			)
@@ -3561,7 +3561,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Value" "R_1k26_0402"
+			(property "Value" "R_1k78_0402"
 				(at 20.32 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3600,7 +3600,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Description" "SMD Chip Resistor, 1.26 kohm, ± 0.1%, 62.5 mW, 0402 [1005 Metric], Thin Film, High-Precision"
+			(property "Description" "SMD Chip Resistor, 1.78 kohm, ± 0.1%, 62.5 mW, 0402 [1005 Metric], Thin Film, High-Precision"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3611,7 +3611,7 @@
 					)
 				)
 			)
-			(property "MPN" "RT0402BRD071K26L"
+			(property "MPN" "RT0402BRD071K78L"
 				(at 20.32 -20.32 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3663,7 +3663,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Val" "1k26"
+			(property "Val" "1k78"
 				(at 20.32 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3698,7 +3698,7 @@
 					)
 				)
 			)
-			(symbol "R_1k26_0402_0_1"
+			(symbol "R_1k78_0402_0_1"
 				(rectangle
 					(start 0.635 0.889)
 					(end 4.445 -0.889)
@@ -3711,7 +3711,7 @@
 					)
 				)
 			)
-			(symbol "R_1k26_0402_1_1"
+			(symbol "R_1k78_0402_1_1"
 				(pin passive line
 					(at 0 0 0)
 					(length 0.635)
@@ -4103,7 +4103,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Tolerance" "1%"
+			(property "Tolerance" "5%"
 				(at 20.32 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)

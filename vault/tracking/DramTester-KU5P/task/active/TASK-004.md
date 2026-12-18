@@ -568,3 +568,23 @@ scope (spec chapter 1); these are hooks only.
 - Step 4 is done apart from that re-review. Once it comes back clean,
   TASK-004 can close; ISSUE-001 then carries over to bring-up.
 
+
+### 2026-12-17: re-review (Kimi) and its findings
+
+Report: `analysis/task-004/kimi_rereview.md`, at `83f1fe9`. Three findings:
+
+- **F1, single fault in the cross-inhibit:** accepted as a documented limit (Micro Architect, 2026-12-17),
+  not a defect. The spec's Interlock section now says exclusivity holds
+  with every interlock part working; an open inhibit transistor removes
+  that inhibit, so software selects one socket at a time as well. Single-
+  fault tolerance would need a redesigned select chain.
+- **F2, setpoint error:** BUG-003. The window check now uses the VDDQ
+  regulator's 1.5 % (MPM54304 VFB3) and the divider resistors' 25 ppm/C.
+  DDR5 failed (RED), so its divider is now 34k / 1.78k / 19.1k, window
+  1.05-1.15 V, with 15.3 mV worst-case margin each side.
+- **F3, R323 tolerance field:** BUG-004, fixed.
+- Section 5: ISSUE-001's procedure gains pre-trigger capture and the
+  upstream power-loss cases (whole board, VDD_DIMM, +2V5_AUX).
+- Kimi confirmed the rest: FPGA select load 0.772 mA, BSS138PW gate drive,
+  the corner equations, the guard-band argument, the snubber values.
+- All seven check scripts PASS; ERC only the MODE2 waiver.

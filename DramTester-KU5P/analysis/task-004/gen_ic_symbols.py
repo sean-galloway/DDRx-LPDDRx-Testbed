@@ -188,7 +188,7 @@ def capacitor(name: str, text: str, val: str, diel: str, mpn: str) -> str:
 # (RT0402BRD07 + value + L, as in Antmicro's entry). E192 values.
 PRECISION = {"37k": "37 kohm", "1k2": "1.2 kohm", "10k2": "10.2 kohm", "45k9": "45.9 kohm",
              "3k97": "3.97 kohm", "16k9": "16.9 kohm", "28k": "28 kohm", "1k43": "1.43 kohm",
-             "13k7": "13.7 kohm", "33k6": "33.6 kohm", "1k26": "1.26 kohm", "19k1": "19.1 kohm"}
+             "13k7": "13.7 kohm", "34k": "34 kohm", "1k78": "1.78 kohm", "19k1": "19.1 kohm"}
 
 
 def precision(name: str, text: str) -> str:
@@ -211,7 +211,7 @@ def precision(name: str, text: str) -> str:
 # 0.5 W, 0805 anti-surge thick film (ERJ-P6W series; the part listing, the Datasheet field below,
 # was checked 2026-12-17). Antmicro's R_0R002_0805 symbol (Apache-2.0, footprint
 # R_0805_2012Metric) with the part changed.
-SNUBBER_R = ("R_1R_0805", "1R", "ERJ-P6WJ1R0V", "Panasonic",
+SNUBBER_R = ("R_1R_0805", "1R", "5%", "ERJ-P6WJ1R0V", "Panasonic",
              "Anti-surge thick film chip resistor 1 ohm 5 % 0.5 W 0805",
              "https://www.futureelectronics.com/p/passives--resistors--fixed-resistors/erj-p6wj1r0v-panasonic-7091524")
 
@@ -219,7 +219,7 @@ SNUBBER_R = ("R_1R_0805", "1R", "ERJ-P6WJ1R0V", "Panasonic",
 def snubber_resistor() -> str:
     import re
     from gen_socket_sheets import board_symbol
-    new, val, mpn, mfr, descr, ds = SNUBBER_R
+    new, val, tol, mpn, mfr, descr, ds = SNUBBER_R
     old = "antmicroResistorsmisc:R_0R002_0805"
     b = board_symbol(old)
     b = b.replace(f'(symbol "{old}"', f'(symbol "{new}"', 1)
@@ -228,7 +228,8 @@ def snubber_resistor() -> str:
     b = re.sub(r'\(property "Description" "[^"]*"', f'(property "Description" "{descr}"', b)
     b = re.sub(r'\(property "Datasheet" "[^"]*"', f'(property "Datasheet" "{ds}"', b)
     b = re.sub(r'\(property "Val" "0R002"', f'(property "Val" "{val}"', b)
-    if mpn not in b or f'"{new}"' not in b or "0R002" in b:
+    b = re.sub(r'\(property "Tolerance" "[^"]*"', f'(property "Tolerance" "{tol}"', b)
+    if mpn not in b or f'"{new}"' not in b or "0R002" in b or f'"Tolerance" "{tol}"' not in b:
         raise SystemExit(f"{new}: clone did not take")
     return "  " + b
 

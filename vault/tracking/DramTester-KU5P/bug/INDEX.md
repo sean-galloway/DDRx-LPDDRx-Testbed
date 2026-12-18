@@ -2,7 +2,7 @@
 
 # DramTester-KU5P — bugs
 
-**Next ID: BUG-003** — never recycle a number, even when its item closed.
+**Next ID: BUG-005** — never recycle a number, even when its item closed.
 
 A DEFECT with a reproduction: something behaves wrongly and we can say what correct looks like. If you cannot state the expected behaviour, it is an ISSUE, not a bug.
 
@@ -14,7 +14,7 @@ by construction rather than by discipline.
 |---|---|---|
 | [open/](open/) | 0 | accepted, not started |
 | [active/](active/) | 0 | in progress right now |
-| [closed/](closed/) | 2 | done (kept for history) |
+| [closed/](closed/) | 4 | done (kept for history) |
 | [dropped/](dropped/) | 0 | ended without completing |
 | [deferred/](deferred/) | 0 | parked pending a named condition |
 
@@ -34,3 +34,5 @@ by construction rather than by discipline.
 
 - **BUG-001** ([page](closed/BUG-001.md)) — interlock windows overlap at TPS3700 tolerance corners (P1). Fixed 2026-12-17: select cross-inhibit (Q36-Q44, R324-R326); windows corner-checked.
 - **BUG-002** ([page](closed/BUG-002.md)) — U51 TPS546B24A has no switch-node R-C snubber (P2). Fixed 2026-12-17: R323 1 ohm 0.5 W + C397 1 nF.
+- **BUG-003** ([page](closed/BUG-003.md)) — DDR5 window can reject a valid VDDQ at the regulator's setpoint error (P2). Fixed 2026-12-17: DDR5 divider 34k/1.78k/19.1k; checker at 1.5 % and resistor drift.
+- **BUG-004** ([page](closed/BUG-004.md)) — R323 symbol carries the wrong tolerance (P3). Fixed 2026-12-17.
