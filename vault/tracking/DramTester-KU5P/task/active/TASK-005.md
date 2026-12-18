@@ -209,3 +209,30 @@ impedance table before the trace widths are final.
   reference outside its one- and two-slot topologies.
 
 Step 2 done except ISSUE-003 (stackup thickness) and the CK-to-DQS limit.
+
+### 2026-12-18: step 3 started, the four sockets
+
+- Board file normalised by one plain pcbnew load-and-save (KiCad reorders
+  items and drops each footprint's `Footprint` property, which the
+  footprint's library ID already carries; a second save changes nothing).
+  `check_board.py` PASS and DRC identical before and after.
+- `place_sockets.py`: everything above y = 111.7 mm (just below Antmicro's
+  DDR5 socket J2) moved up 30.48 mm with J2: 30 footprints, 1163 tracks,
+  324 vias, 4 zones, 32 graphics; 203 tracks straddling the cut deleted.
+  DDR4 J18, DDR3 J19 and DDR2 J20 placed in the vacated band at J2's
+  180 deg (shared-net pads 5.8-7.3 mm from J2's on average; 62 mm at
+  0 deg), x by median pad alignment. Pad-row centrelines: DDR2 108.244,
+  DDR3 98.084, DDR4 87.924, DDR5 77.764 mm (10.16 mm apart; DDR2 on the
+  old J2 line, so the FPGA breakout keeps its length). 76 old J2 escape
+  vias inside J20's footprint deleted; zones refilled.
+- DRC: shorts 5 and clearance 8 (both at or below step 2), courtyards 20
+  (step 2: 16; the 4 new are R11, R12, R13, R19 against J20), skew 50 (the
+  bus is cut between the breakout and the sockets until step 4).
+
+Still to do in step 3:
+
+- the bracket-LED group (D1-D3, light pipe H2, Q1-Q3, R11-R13, R16,
+  R19) at the left edge: its resistor row touches J20;
+- the user-LED drivers: the cut took Q4-Q6 up with D4-D8 and R40-R46,
+  Q7 and Q8 (USR_LED2, USR_LED1) stayed below;
+- the 162 parts TASK-004 added, still parked below the board.
