@@ -1,0 +1,64 @@
+---
+title: Layout flow - schematic sync, placement, pcb-router, length check
+summary: How the DDR platform board is laid out (TASK-005) - the scripted schematic-to-board sync and its checker, pcb-router for routing drafts and what it cannot do, and the pcbnew traps that crash a script.
+---
+
+# Layout flow
+
+Adopted for DramTester-KU5P TASK-005 (Micro Architect, 2026-12-17: add the
+pcb-router flow, otherwise follow the recommended setup-then-route plan).
+
+## The steps
+
+| Step | Tool | Checked by |
+|---|---|---|
+| 1. Board follows the schematic | `analysis/task-005/sync_board.py` | `check_board.py`: parts, footprints, symbol paths and every pad net against the netlist, plus KiCad DRC with schematic parity |
+| 2. Outline, stackup, net classes, length rules | scripts in `analysis/task-005/` | KiCad DRC |
+| 3. Placement | scripted, parts parked below the outline by step 1 | courtyard DRC |
+| 4. Routing drafts | pcb-router | KiCad DRC per round (built in) |
+| 5. Length matching | a length report (pcb-router does none) | the UG583 rules |
+
+: Layout steps
+
+kicad-cli has no "Update PCB from Schematic", so step 1 is a script. It
+does what KiCad's update does: delete parts gone from the schematic,
+replace changed footprints in place, add new parts (parked in rows below
+the board, one row per sheet), set every pad net, the symbol path, the
+symbol's fields and its BOM/DNP flags. Copper on a renamed net follows the
+rename; copper on a net that is gone is deleted. Copper left shorting a pad
+whose net changed is left for the DRC to find, not guessed at.
+
+## pcb-router
+
+[embeddedci-com/pcb-router](https://github.com/embeddedci-com/pcb-router),
+0.1.2 at `ef3db3f`, installed into the repo `.venv` from the local checkout
+`/mnt/data/github/pcb-router` (`.venv/bin/pip install /mnt/data/github/pcb-router`).
+It runs in any python; its board scripts run in KiCad's (`/usr/bin/python3`).
+
+What it does for this board: BGA escapes from U34, buses between two parts,
+power balls onto their planes, finish rounds checked by KiCad's DRC, and a
+per-net "why still open" report. It never writes the input board; the result
+is `route-out/routed.kicad_pcb`.
+
+What it does not do, by its own README (Limits):
+
+- **no length matching** - step 5 is ours;
+- placement is ours; it only nudges small parts up to 1.5 mm;
+- through vias only, one via size;
+- **pin swaps are off for this board.** The FPGA balls are fixed by the
+  shared four-socket pin map ([[shared-pin-map]]); a swap would break the
+  other generations' XDCs. Give the U34 banks no `flexible` group.
+
+`detect` on Antmicro's board (2026-12-17): 12 copper layers, U34 found as
+the 26 x 26 BGA, 15 buses including Antmicro's DDR5 routing.
+
+## pcbnew traps (all hit 2026-12-17 writing `sync_board.py`)
+
+- `BOARD.Remove()` on many footprints breaks the SWIG bindings: about 200
+  removals in, every later call fails with `'SwigPyObject' object has no
+  attribute ...`. Use `BOARD.Delete()`.
+- `FOOTPRINT.Flip()` on a footprint not yet added to a board segfaults.
+  `BOARD.Add()` it first.
+- `pcbnew.SaveBoard()` also rewrites the `.kicad_pro` beside the board,
+  dropping its schematic settings section and the DRC exclusions. Save the
+  project file's bytes before and write them back after.
