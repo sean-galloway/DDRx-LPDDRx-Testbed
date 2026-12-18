@@ -23,6 +23,7 @@ directories below and cite them by document number and section.
 | LPDDR5 (out of scope for the carrier) | JESD209-5C | `/mnt/data/github/dfi-specs/JESD209-5C.pdf` |
 | DFI 2.1.1, 3.1, 4.0, 5.2, 6.0 | - | `/mnt/data/github/dfi-specs/DDR_PHY_Interface_Specification_v*.pdf` |
 | DDR5 testbed documentation | Antmicro | `../antmicro/reference-designs/ddr5-testbed/doc/ddr5-testbed.pdf` |
+| UltraScale PCB design | UG583 v1.29, 2025-12-23 (downloaded 2026-12-17 for TASK-005) | `/mnt/data/github/cold_storage/AmdDocs/ug583-ultrascale-pcb-design.pdf` |
 | LiteDRAM (DDR3/DDR4 `USPDDRPHY`) | `enjoy-digital/litedram` @ `ebf40cc` | `../antmicro/reference-designs/litedram/` |
 
 : Reference documents on this machine
@@ -40,7 +41,6 @@ Files" for UltraScale+ devices):
 | DS931 Artix UltraScale+ data sheet | TASK-002 (the XCAU25P side of the diff) |
 | UG571 UltraScale SelectIO | TASK-002/003: HP bank VCCO range, byte-lane (QBC/DBC) DQS rules |
 | PG150 UltraScale memory IP | TASK-003/004: memory pin-placement rules the I/O-planning DRC enforces |
-| UG583 UltraScale PCB design | TASK-005 routing, length matching, decoupling |
 | UG576 (GTH) and UG578 (GTY) transceiver guides | TASK-002 MGT supply differences |
 | UG570 UltraScale configuration | TASK-004 configuration and JTAG pins |
 | Xilinx Power Estimator (XPE) for UltraScale+ | TASK-002 power budget |
