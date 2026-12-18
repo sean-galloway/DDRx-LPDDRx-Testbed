@@ -34555,7 +34555,7 @@
 				)
 			)
 		)
-		(property "Value" "XCAU25P-2FFVB676I"
+		(property "Value" "XCKU5P-2FFVB676E"
 			(at 214.63 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -34605,7 +34605,7 @@
 				)
 			)
 		)
-		(property "MPN" "XCAU25P-2FFVB676I"
+		(property "MPN" "XCKU5P-2FFVB676E"
 			(at 262.89 55.245 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36715,7 +36715,7 @@
 				)
 			)
 		)
-		(property "Value" "XCAU25P-2FFVB676I"
+		(property "Value" "XCKU5P-2FFVB676E"
 			(at 12.7 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -36765,7 +36765,7 @@
 				)
 			)
 		)
-		(property "MPN" "XCAU25P-2FFVB676I"
+		(property "MPN" "XCKU5P-2FFVB676E"
 			(at 60.96 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43591,7 +43591,7 @@
 				)
 			)
 		)
-		(property "Value" "XCAU25P-2FFVB676I"
+		(property "Value" "XCKU5P-2FFVB676E"
 			(at 12.7 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -43641,7 +43641,7 @@
 				)
 			)
 		)
-		(property "MPN" "XCAU25P-2FFVB676I"
+		(property "MPN" "XCKU5P-2FFVB676E"
 			(at 60.96 146.685 0)
 			(show_name no)
 			(do_not_autoplace no)

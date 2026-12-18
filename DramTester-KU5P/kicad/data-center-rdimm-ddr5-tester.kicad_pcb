@@ -558369,7 +558369,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "XCAU25P-2FFVB676I"
+		(property "Value" "XCKU5P-2FFVB676E"
 			(at 0 15.5 90)
 			(layer "F.Fab")
 			(uuid "2b306543-79ee-477e-b930-783a15d5630e")
@@ -558405,7 +558405,7 @@
 				)
 			)
 		)
-		(property "MPN" "XCAU25P-2FFVB676I"
+		(property "MPN" "XCKU5P-2FFVB676E"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

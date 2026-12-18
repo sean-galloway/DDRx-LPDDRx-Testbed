@@ -120,3 +120,29 @@ times count in both the totals and the skews, at the midrange)
   (XCKU5P-2FFVB676E), although its listings sit at or just over the
   $3,000 limit; the -1 grade was not adopted, so its memory data rates
   (DS922) need no check.
+
+### 2026-12-18: step 2, net classes; BUG-005
+
+- **BUG-005 (closed):** U34's Value and MPN still read Antmicro's
+  XCAU25P-2FFVB676I (12 symbol units and the footprint), so a BOM would
+  have ordered the wrong FPGA. Now XCKU5P-2FFVB676E; the board file was
+  edited for the 2 fields only (a re-sync renews every field UUID, see
+  [[layout-flow]]).
+- **Net classes** (`netclasses.py`, `set_netclasses.py`,
+  `check_netclasses.py`): Antmicro's classes and rules unchanged. Their 154
+  patterns (identical to upstream's) had 107 that match no net here:
+  Ethernet, HDMI, SD, HyperRAM, GTX lanes and pre-rename supply paths;
+  dropped. Added 22: CS, PAR and DDR4's A17 and C2 into the CA class
+  (50 ohm SE), the USB pair and QSPI data under their renamed sheets, the
+  renamed FPGA rails, the DC-DC sense and local nodes, the DIMM rails
+  (VDDQ, VDD_DIMM, VDD_DDR2/3/4, VPP_DDR4, VTT_DDR3/4, VDDSPD) into
+  Supply, and DDR4_12V into 12V. `+12V` stays in Default: in the 12V class
+  (0.2 mm) Antmicro's 0.15 mm routing gives 24 clearance errors.
+- `check_netclasses.py` PASS: 793 nets, 69 patterns, 174 nets checked
+  against expected classes, KiCad's resolution and the script's matcher
+  agree on every net, no pattern unused; negative control 1. The unchanged
+  project fails it (107 unused patterns).
+- DRC unchanged from step 1 (clearance 10, shorts 5, courtyards 16).
+
+Still to do in step 2: board outline, stackup record, UG583 length rules
+as KiCad rules.

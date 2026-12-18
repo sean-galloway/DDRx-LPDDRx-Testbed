@@ -768,82 +768,6 @@
     "netclass_assignments": null,
     "netclass_patterns": [
       {
-        "netclass": "100Ohm-diff",
-        "pattern": "/Ethernet/ETH1_N"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/Ethernet/ETH1_P"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/Ethernet/ETH2_N"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/Ethernet/ETH2_P"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/Ethernet/ETH3_N"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/Ethernet/ETH3_P"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/Ethernet/ETH4_N"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/Ethernet/ETH4_P"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/FPGA bank 12/HyperRAM.CK_N"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/FPGA bank 12/HyperRAM.CK_P"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/FPGA bank 16/HDMI.CLK_N"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/FPGA bank 16/HDMI.CLK_P"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/FPGA bank 16/HDMI.D0_N"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/FPGA bank 16/HDMI.D0_P"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/FPGA bank 16/HDMI.D1_N"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/FPGA bank 16/HDMI.D1_P"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/FPGA bank 16/HDMI.D2_N"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/FPGA bank 16/HDMI.D2_P"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/HDMI + SD Card/HDMI_OUT_CONN*"
-      },
-      {
         "netclass": "12V",
         "pattern": "/Supply/12V_PCIE_fused"
       },
@@ -858,74 +782,6 @@
       {
         "netclass": "12V",
         "pattern": "VDC"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.MDC"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.MDIO"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.REF_CLK"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.RXC"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.RXD0"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.RXD1"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.RXD2"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.RXD3"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.RX_CTL"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.TXC"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.TXD0"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.TXD1"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.TXD2"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.TXD3"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.TX_CTL"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.~{INT}"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/Ethernet/ETH.~{RESET}"
       },
       {
         "netclass": "50Ohm-se",
@@ -952,136 +808,12 @@
         "pattern": "/FPGA Config/FLASH.~{CS}"
       },
       {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 12/HyperRAM.DQ0"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 12/HyperRAM.DQ1"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 12/HyperRAM.DQ2"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 12/HyperRAM.DQ3"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 12/HyperRAM.DQ4"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 12/HyperRAM.DQ5"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 12/HyperRAM.DQ6"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 12/HyperRAM.DQ7"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 12/HyperRAM.RWDS"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 12/HyperRAM.~{CS}"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 12/HyperRAM.~{RESET}"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 16/GCLK100"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 16/SD.CD"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 16/SD.CLK"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 16/SD.CMD"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 16/SD.DAT0"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 16/SD.DAT1"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 16/SD.DAT2"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/FPGA bank 16/SD.DAT3"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/HyperRAM + QSPI Flash/IO0"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/HyperRAM + QSPI Flash/IO1"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/HyperRAM + QSPI Flash/IO2"
-      },
-      {
-        "netclass": "50Ohm-se",
-        "pattern": "/HyperRAM + QSPI Flash/IO3"
-      },
-      {
         "netclass": "85Ohm-diff_PCIe",
         "pattern": "/FPGA MGT Interface/GTR_REFCLK0_N"
       },
       {
         "netclass": "85Ohm-diff_PCIe",
         "pattern": "/FPGA MGT Interface/GTR_REFCLK0_P"
-      },
-      {
-        "netclass": "85Ohm-diff_PCIe",
-        "pattern": "/FPGA MGT Interface/GTX_TX0_N"
-      },
-      {
-        "netclass": "85Ohm-diff_PCIe",
-        "pattern": "/FPGA MGT Interface/GTX_TX0_P"
-      },
-      {
-        "netclass": "85Ohm-diff_PCIe",
-        "pattern": "/FPGA MGT Interface/GTX_TX1_N"
-      },
-      {
-        "netclass": "85Ohm-diff_PCIe",
-        "pattern": "/FPGA MGT Interface/GTX_TX1_P"
-      },
-      {
-        "netclass": "85Ohm-diff_PCIe",
-        "pattern": "/FPGA MGT Interface/GTX_TX2_N"
-      },
-      {
-        "netclass": "85Ohm-diff_PCIe",
-        "pattern": "/FPGA MGT Interface/GTX_TX2_P"
-      },
-      {
-        "netclass": "85Ohm-diff_PCIe",
-        "pattern": "/FPGA MGT Interface/GTX_TX3_N"
-      },
-      {
-        "netclass": "85Ohm-diff_PCIe",
-        "pattern": "/FPGA MGT Interface/GTX_TX3_P"
       },
       {
         "netclass": "85Ohm-diff_PCIe",
@@ -1156,30 +888,6 @@
         "pattern": "/FPGA MGT Interface/PCIE.TXD3_P"
       },
       {
-        "netclass": "90Ohm-diff",
-        "pattern": "/Debug FTDI/DBG_USB_N"
-      },
-      {
-        "netclass": "90Ohm-diff",
-        "pattern": "/Debug FTDI/DBG_USB_P"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "+1V0"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "+1V0_MGTAVCC"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "+1V1"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "+1V2"
-      },
-      {
         "netclass": "Supply",
         "pattern": "+1V2_MGTAVTT"
       },
@@ -1198,130 +906,6 @@
       {
         "netclass": "Supply",
         "pattern": "+5V"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Debug FTDI/VBUS"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Ethernet/AVDDH"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Ethernet/AVDDL"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Ethernet/AVDDL_PLL"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V0_BS"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V0_FB"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V0_REG"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V0_SS"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V0_SW"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V0_VCC"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V1_SEN_+"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V1_SEN_-"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V1_local"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V2_SEN_+"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V2_SEN_-"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V2_local"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V7"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V7_SEN_+"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V7_SEN_-"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V7_local"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V8_SEN_+"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V8_SEN_-"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/1V8_local"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/3V3_SEN_+"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/3V3_SEN_-"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/3V3_local"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/5V_SEN_+"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/5V_SEN_-"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/5V_local"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/spare"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "/Supply/spare_local"
       },
       {
         "netclass": "Supply",
@@ -1365,23 +949,99 @@
       },
       {
         "netclass": "100Ohm-diff",
-        "pattern": "/FPGA MGT Interface/HDMI_OUT.*"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "/FPGA MGT Interface/HDMI_IN.*"
-      },
-      {
-        "netclass": "100Ohm-diff",
-        "pattern": "*HDMI_FPGA.RX*"
-      },
-      {
-        "netclass": "100Ohm-diff",
         "pattern": "*HDMI_REC_CLK*"
       },
       {
         "netclass": "100Ohm-diff",
         "pattern": "*GCLK*"
+      },
+      {
+        "netclass": "50Ohm-se",
+        "pattern": "/DDR5 RDIMM/?.CS*"
+      },
+      {
+        "netclass": "50Ohm-se",
+        "pattern": "/DDR5 RDIMM/?.PAR"
+      },
+      {
+        "netclass": "50Ohm-se",
+        "pattern": "/DDR5 RDIMM/CTRL.MEM_A17"
+      },
+      {
+        "netclass": "50Ohm-se",
+        "pattern": "/DDR5 RDIMM/CTRL.MEM_C2"
+      },
+      {
+        "netclass": "90Ohm-diff",
+        "pattern": "/Debug FTDI + VNA/DBG_USB_?"
+      },
+      {
+        "netclass": "50Ohm-se",
+        "pattern": "/QSPI Flash/IO?"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "+0V85"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "+0V9_MGTAVCC"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "+1V8_MGTVCCAUX"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "+2V5_AUX"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "/Supply/DC-DC */*_SEN_?"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "/Supply/DC-DC */*_local"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "VDDQ"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "VDD_DIMM"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "VDD_DDR2"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "VDD_DDR3"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "VDD_DDR4"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "VPP_DDR4"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "VTT_DDR3"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "VTT_DDR4"
+      },
+      {
+        "netclass": "Supply",
+        "pattern": "VDDSPD"
+      },
+      {
+        "netclass": "12V",
+        "pattern": "DDR4_12V"
       }
     ]
   },

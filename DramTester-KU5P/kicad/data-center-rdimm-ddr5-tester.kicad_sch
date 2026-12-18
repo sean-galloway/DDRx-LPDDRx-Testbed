@@ -350,7 +350,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "FPGA\nArtix US+\nXCAU25P"
+	(text "FPGA\nKintex US+\nXCKU5P"
 		(exclude_from_sim no)
 		(at 201.295 141.605 0)
 		(effects

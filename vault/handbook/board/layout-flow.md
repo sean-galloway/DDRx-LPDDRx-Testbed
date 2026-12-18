@@ -13,7 +13,7 @@ pcb-router flow, otherwise follow the recommended setup-then-route plan).
 | Step | Tool | Checked by |
 |---|---|---|
 | 1. Board follows the schematic | `analysis/task-005/sync_board.py` | `check_board.py`: parts, footprints, symbol paths and every pad net against the netlist, plus KiCad DRC with schematic parity |
-| 2. Outline, stackup, net classes, length rules | scripts in `analysis/task-005/` | KiCad DRC |
+| 2. Outline, stackup, net classes, length rules | `set_netclasses.py` (patterns in `netclasses.py`); outline and length rules to come | `check_netclasses.py`: KiCad's resolved class against the expected one, no unused pattern; KiCad DRC |
 | 3. Placement | scripted, parts parked below the outline by step 1 | courtyard DRC |
 | 4. Routing drafts | pcb-router | KiCad DRC per round (built in) |
 | 5. Length matching | a length report (pcb-router does none) | the UG583 rules |
@@ -62,3 +62,8 @@ the 26 x 26 BGA, 15 buses including Antmicro's DDR5 routing.
 - `pcbnew.SaveBoard()` also rewrites the `.kicad_pro` beside the board,
   dropping its schematic settings section and the DRC exclusions. Save the
   project file's bytes before and write them back after.
+- Re-running `sync_board.py` on an already-synced board gives every
+  footprint field a new UUID (about 43,000 changed lines, 2026-12-18), even
+  when no field value changed. For a field-only change (a Value or MPN),
+  edit the field in the schematic and the same field in the board file, then
+  run `check_board.py`: the parity check catches a mismatch.
