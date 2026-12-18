@@ -144,5 +144,68 @@ times count in both the totals and the skews, at the midrange)
   project fails it (107 unused patterns).
 - DRC unchanged from step 1 (clearance 10, shorts 5, courtyards 16).
 
-Still to do in step 2: board outline, stackup record, UG583 length rules
-as KiCad rules.
+### 2026-12-18: step 2, board outline
+
+- **Decided (Micro Architect, 2026-12-18): "grow the top edge".** The
+  sockets stack outward from the FPGA (DDR2, DDR3, DDR4, DDR5) at the
+  10.16 mm pitch of the SI model (spec chapter 6); DDR2 takes the DDR5
+  socket's place, so Antmicro's FPGA-to-first-socket routing keeps its
+  length. Three pitches: +30.48 mm, 165 x 128.73 mm without the PCIe
+  fingers, +31 % on spec choice 12's 16,211 mm2 (just over its 30 %).
+  Taller than a PCIe full-height card (111.15 mm, CEM via secondary
+  sources: Altium's edge-card guide, the PCIe form-factor table); a
+  standing DIMM already exceeds the 20.32 mm slot width, so the card was a
+  bench or riser card before.
+  Rejected: a ~9.8 mm pitch to stay at 30 % (1.5 mm between DDR2/DDR3
+  socket bodies, heat-spreader clash, SI re-run) and sockets between the
+  DDR5 socket and the FPGA (tears up Antmicro's DDR breakout).
+- `grow_outline.py` moved the y = 100 points of the Edge.Cuts lines (4)
+  and of the full-board GND (In1/3/5/7/10) and +3V3 (In8) planes (4) to
+  y = 69.52, as a text edit (8 lines; a pcbnew save rewrites ~108,000).
+  It stops unless exactly those points move. Zone fills are stale until
+  the next refill. The VDC area on In9 (x 231.6-265) also reaches the old
+  top edge; left as is for placement to decide.
+- Board bounding box 165.12 x 133.29 mm; `check_board.py` PASS, DRC
+  unchanged (no edge errors).
+
+### 2026-12-18: step 2, stackup record
+
+Antmicro's stackup is kept (12 copper layers, 6 x PR1080 0.07 mm prepreg,
+5 x Isola 370HR 0.1 mm core, ENIG). It sums to 1.19 mm against a 1.61 mm
+board thickness: ISSUE-003, to settle with the PCB vendor's stackup and
+impedance table before the trace widths are final.
+
+### 2026-12-18: step 2, UG583 matching rules
+
+- **Package flight times are already on the board.** U34 has a pad-to-die
+  length on 370 pads, all 150 memory-bus pads included. Vivado 2025.1's
+  package pins (`MIN_DELAY`/`MAX_DELAY`, fs; its CSV export gives the same
+  in ps, "Package Pin Delay Version: PRODUCTION 1.0 6/9/2016") show each is
+  Antmicro's midrange delay / 6.6732 ps/mm (UG583's 169.5 ps/in; ratio
+  6.6729-6.6736 over the 370), and the XCKU5P-FFVB676 delays equal the
+  XCAU25P's on all 370 pads. No change needed.
+- **Byte groups from the FPGA lanes** (Vivado PIN_FUNC T0-T3, U/L, against
+  U34's pad nets): byte i = DQ 8i..8i+7 with DQSi (lower nibble) and
+  DQS(i+5) (upper); ECC byte = CB0-7 with DQS4 and DQS9; 10 bytes.
+- `gen_length_rules.py` writes 13 skew rules into the `.kicad_dru`
+  between marker lines (Antmicro's 12 width rules untouched): DQ to DQS
+  per byte 58 mil, DQS and CK P to N 12 mil, CA/CS/PAR/A17/C2 to CK 47 mil
+  (UG583 Tables 40-41, 43-44). KiCad bounds the spread, at least as tight
+  as UG583's "+-".
+- DRC: Antmicro's DDR5 routing passes all of them; 2 skew errors, A17 and
+  C2 (added by TASK-004, not routed). Control: byte rules at 0.01 mm and
+  pair rules at 0.001 mm fire on all 10 bytes and all 20 DQS pairs; CK P
+  and N are both 62.639 mm, so that rule has nothing to flag.
+- **Not encoded, open:** UG583's CK to DQS +-150 ps. Antmicro's working
+  board has CK 62.6 mm and A.DQS0 113.0 mm of track (about 340 ps apart,
+  board only). UG583's tables are for AMD's memory IP; the spec's PHYs are
+  RTLDesignSherpa's, LiteDRAM's `USPDDRPHY` and Antmicro's DDR5 gateware
+  (chapter 2), whose write leveling sets the limit. To settle with the PHY
+  owners before routing is final.
+- **Absolute lengths** are left to the step 5 report: KiCad measures a
+  whole net, and each bus net runs on through all four sockets. Limits to
+  check there: TASK-009's 115 mm to the first socket and UG583's totals
+  (DDR4 data 6.0 in, DDR3 CA 6.15 in, both including the package) as a
+  reference outside its one- and two-slot topologies.
+
+Step 2 done except ISSUE-003 (stackup thickness) and the CK-to-DQS limit.

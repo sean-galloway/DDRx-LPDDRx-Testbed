@@ -99,3 +99,72 @@
 	(condition "A.NetClass == '80Ohm-diff_DQS' && A.insideCourtyard('U34')")
 	(layer inner)
 )
+
+# --- BEGIN TASK-005 UG583 length rules (gen_length_rules.py) ---
+
+(rule "UG583_DQ_DQS_A_byte0"
+# DQ/DM to DQS within the byte: 58 mil (UG583 Tables 40, 43)
+	(condition "A.NetName == '/DDR5 RDIMM/A.DQ0' || A.NetName == '/DDR5 RDIMM/A.DQ1' || A.NetName == '/DDR5 RDIMM/A.DQ2' || A.NetName == '/DDR5 RDIMM/A.DQ3' || A.NetName == '/DDR5 RDIMM/A.DQ4' || A.NetName == '/DDR5 RDIMM/A.DQ5' || A.NetName == '/DDR5 RDIMM/A.DQ6' || A.NetName == '/DDR5 RDIMM/A.DQ7' || A.NetName == '/DDR5 RDIMM/A.DQS0_P' || A.NetName == '/DDR5 RDIMM/A.DQS0_N' || A.NetName == '/DDR5 RDIMM/A.DQS5_P' || A.NetName == '/DDR5 RDIMM/A.DQS5_N'")
+	(constraint skew (max 1.4732mm)))
+
+(rule "UG583_DQ_DQS_A_byte1"
+# DQ/DM to DQS within the byte: 58 mil (UG583 Tables 40, 43)
+	(condition "A.NetName == '/DDR5 RDIMM/A.DQ8' || A.NetName == '/DDR5 RDIMM/A.DQ9' || A.NetName == '/DDR5 RDIMM/A.DQ10' || A.NetName == '/DDR5 RDIMM/A.DQ11' || A.NetName == '/DDR5 RDIMM/A.DQ12' || A.NetName == '/DDR5 RDIMM/A.DQ13' || A.NetName == '/DDR5 RDIMM/A.DQ14' || A.NetName == '/DDR5 RDIMM/A.DQ15' || A.NetName == '/DDR5 RDIMM/A.DQS1_P' || A.NetName == '/DDR5 RDIMM/A.DQS1_N' || A.NetName == '/DDR5 RDIMM/A.DQS6_P' || A.NetName == '/DDR5 RDIMM/A.DQS6_N'")
+	(constraint skew (max 1.4732mm)))
+
+(rule "UG583_DQ_DQS_A_byte2"
+# DQ/DM to DQS within the byte: 58 mil (UG583 Tables 40, 43)
+	(condition "A.NetName == '/DDR5 RDIMM/A.DQ16' || A.NetName == '/DDR5 RDIMM/A.DQ17' || A.NetName == '/DDR5 RDIMM/A.DQ18' || A.NetName == '/DDR5 RDIMM/A.DQ19' || A.NetName == '/DDR5 RDIMM/A.DQ20' || A.NetName == '/DDR5 RDIMM/A.DQ21' || A.NetName == '/DDR5 RDIMM/A.DQ22' || A.NetName == '/DDR5 RDIMM/A.DQ23' || A.NetName == '/DDR5 RDIMM/A.DQS2_P' || A.NetName == '/DDR5 RDIMM/A.DQS2_N' || A.NetName == '/DDR5 RDIMM/A.DQS7_P' || A.NetName == '/DDR5 RDIMM/A.DQS7_N'")
+	(constraint skew (max 1.4732mm)))
+
+(rule "UG583_DQ_DQS_A_byte3"
+# DQ/DM to DQS within the byte: 58 mil (UG583 Tables 40, 43)
+	(condition "A.NetName == '/DDR5 RDIMM/A.DQ24' || A.NetName == '/DDR5 RDIMM/A.DQ25' || A.NetName == '/DDR5 RDIMM/A.DQ26' || A.NetName == '/DDR5 RDIMM/A.DQ27' || A.NetName == '/DDR5 RDIMM/A.DQ28' || A.NetName == '/DDR5 RDIMM/A.DQ29' || A.NetName == '/DDR5 RDIMM/A.DQ30' || A.NetName == '/DDR5 RDIMM/A.DQ31' || A.NetName == '/DDR5 RDIMM/A.DQS3_P' || A.NetName == '/DDR5 RDIMM/A.DQS3_N' || A.NetName == '/DDR5 RDIMM/A.DQS8_P' || A.NetName == '/DDR5 RDIMM/A.DQS8_N'")
+	(constraint skew (max 1.4732mm)))
+
+(rule "UG583_DQ_DQS_A_ecc"
+# DQ/DM to DQS within the byte: 58 mil (UG583 Tables 40, 43)
+	(condition "A.NetName == '/DDR5 RDIMM/A.CB0' || A.NetName == '/DDR5 RDIMM/A.CB1' || A.NetName == '/DDR5 RDIMM/A.CB2' || A.NetName == '/DDR5 RDIMM/A.CB3' || A.NetName == '/DDR5 RDIMM/A.CB4' || A.NetName == '/DDR5 RDIMM/A.CB5' || A.NetName == '/DDR5 RDIMM/A.CB6' || A.NetName == '/DDR5 RDIMM/A.CB7' || A.NetName == '/DDR5 RDIMM/A.DQS4_P' || A.NetName == '/DDR5 RDIMM/A.DQS4_N' || A.NetName == '/DDR5 RDIMM/A.DQS9_P' || A.NetName == '/DDR5 RDIMM/A.DQS9_N'")
+	(constraint skew (max 1.4732mm)))
+
+(rule "UG583_DQ_DQS_B_byte0"
+# DQ/DM to DQS within the byte: 58 mil (UG583 Tables 40, 43)
+	(condition "A.NetName == '/DDR5 RDIMM/B.DQ0' || A.NetName == '/DDR5 RDIMM/B.DQ1' || A.NetName == '/DDR5 RDIMM/B.DQ2' || A.NetName == '/DDR5 RDIMM/B.DQ3' || A.NetName == '/DDR5 RDIMM/B.DQ4' || A.NetName == '/DDR5 RDIMM/B.DQ5' || A.NetName == '/DDR5 RDIMM/B.DQ6' || A.NetName == '/DDR5 RDIMM/B.DQ7' || A.NetName == '/DDR5 RDIMM/B.DQS0_P' || A.NetName == '/DDR5 RDIMM/B.DQS0_N' || A.NetName == '/DDR5 RDIMM/B.DQS5_P' || A.NetName == '/DDR5 RDIMM/B.DQS5_N'")
+	(constraint skew (max 1.4732mm)))
+
+(rule "UG583_DQ_DQS_B_byte1"
+# DQ/DM to DQS within the byte: 58 mil (UG583 Tables 40, 43)
+	(condition "A.NetName == '/DDR5 RDIMM/B.DQ8' || A.NetName == '/DDR5 RDIMM/B.DQ9' || A.NetName == '/DDR5 RDIMM/B.DQ10' || A.NetName == '/DDR5 RDIMM/B.DQ11' || A.NetName == '/DDR5 RDIMM/B.DQ12' || A.NetName == '/DDR5 RDIMM/B.DQ13' || A.NetName == '/DDR5 RDIMM/B.DQ14' || A.NetName == '/DDR5 RDIMM/B.DQ15' || A.NetName == '/DDR5 RDIMM/B.DQS1_P' || A.NetName == '/DDR5 RDIMM/B.DQS1_N' || A.NetName == '/DDR5 RDIMM/B.DQS6_P' || A.NetName == '/DDR5 RDIMM/B.DQS6_N'")
+	(constraint skew (max 1.4732mm)))
+
+(rule "UG583_DQ_DQS_B_byte2"
+# DQ/DM to DQS within the byte: 58 mil (UG583 Tables 40, 43)
+	(condition "A.NetName == '/DDR5 RDIMM/B.DQ16' || A.NetName == '/DDR5 RDIMM/B.DQ17' || A.NetName == '/DDR5 RDIMM/B.DQ18' || A.NetName == '/DDR5 RDIMM/B.DQ19' || A.NetName == '/DDR5 RDIMM/B.DQ20' || A.NetName == '/DDR5 RDIMM/B.DQ21' || A.NetName == '/DDR5 RDIMM/B.DQ22' || A.NetName == '/DDR5 RDIMM/B.DQ23' || A.NetName == '/DDR5 RDIMM/B.DQS2_P' || A.NetName == '/DDR5 RDIMM/B.DQS2_N' || A.NetName == '/DDR5 RDIMM/B.DQS7_P' || A.NetName == '/DDR5 RDIMM/B.DQS7_N'")
+	(constraint skew (max 1.4732mm)))
+
+(rule "UG583_DQ_DQS_B_byte3"
+# DQ/DM to DQS within the byte: 58 mil (UG583 Tables 40, 43)
+	(condition "A.NetName == '/DDR5 RDIMM/B.DQ24' || A.NetName == '/DDR5 RDIMM/B.DQ25' || A.NetName == '/DDR5 RDIMM/B.DQ26' || A.NetName == '/DDR5 RDIMM/B.DQ27' || A.NetName == '/DDR5 RDIMM/B.DQ28' || A.NetName == '/DDR5 RDIMM/B.DQ29' || A.NetName == '/DDR5 RDIMM/B.DQ30' || A.NetName == '/DDR5 RDIMM/B.DQ31' || A.NetName == '/DDR5 RDIMM/B.DQS3_P' || A.NetName == '/DDR5 RDIMM/B.DQS3_N' || A.NetName == '/DDR5 RDIMM/B.DQS8_P' || A.NetName == '/DDR5 RDIMM/B.DQS8_N'")
+	(constraint skew (max 1.4732mm)))
+
+(rule "UG583_DQ_DQS_B_ecc"
+# DQ/DM to DQS within the byte: 58 mil (UG583 Tables 40, 43)
+	(condition "A.NetName == '/DDR5 RDIMM/B.CB0' || A.NetName == '/DDR5 RDIMM/B.CB1' || A.NetName == '/DDR5 RDIMM/B.CB2' || A.NetName == '/DDR5 RDIMM/B.CB3' || A.NetName == '/DDR5 RDIMM/B.CB4' || A.NetName == '/DDR5 RDIMM/B.CB5' || A.NetName == '/DDR5 RDIMM/B.CB6' || A.NetName == '/DDR5 RDIMM/B.CB7' || A.NetName == '/DDR5 RDIMM/B.DQS4_P' || A.NetName == '/DDR5 RDIMM/B.DQS4_N' || A.NetName == '/DDR5 RDIMM/B.DQS9_P' || A.NetName == '/DDR5 RDIMM/B.DQS9_N'")
+	(constraint skew (max 1.4732mm)))
+
+(rule "UG583_DQS_pairs"
+# DQS P to N: 12 mil (UG583 Tables 40, 43)
+	(condition "A.NetName == '/DDR5 RDIMM/A.DQS0_P' || A.NetName == '/DDR5 RDIMM/A.DQS0_N' || A.NetName == '/DDR5 RDIMM/A.DQS1_P' || A.NetName == '/DDR5 RDIMM/A.DQS1_N' || A.NetName == '/DDR5 RDIMM/A.DQS2_P' || A.NetName == '/DDR5 RDIMM/A.DQS2_N' || A.NetName == '/DDR5 RDIMM/A.DQS3_P' || A.NetName == '/DDR5 RDIMM/A.DQS3_N' || A.NetName == '/DDR5 RDIMM/A.DQS4_P' || A.NetName == '/DDR5 RDIMM/A.DQS4_N' || A.NetName == '/DDR5 RDIMM/A.DQS5_P' || A.NetName == '/DDR5 RDIMM/A.DQS5_N' || A.NetName == '/DDR5 RDIMM/A.DQS6_P' || A.NetName == '/DDR5 RDIMM/A.DQS6_N' || A.NetName == '/DDR5 RDIMM/A.DQS7_P' || A.NetName == '/DDR5 RDIMM/A.DQS7_N' || A.NetName == '/DDR5 RDIMM/A.DQS8_P' || A.NetName == '/DDR5 RDIMM/A.DQS8_N' || A.NetName == '/DDR5 RDIMM/A.DQS9_P' || A.NetName == '/DDR5 RDIMM/A.DQS9_N' || A.NetName == '/DDR5 RDIMM/B.DQS0_P' || A.NetName == '/DDR5 RDIMM/B.DQS0_N' || A.NetName == '/DDR5 RDIMM/B.DQS1_P' || A.NetName == '/DDR5 RDIMM/B.DQS1_N' || A.NetName == '/DDR5 RDIMM/B.DQS2_P' || A.NetName == '/DDR5 RDIMM/B.DQS2_N' || A.NetName == '/DDR5 RDIMM/B.DQS3_P' || A.NetName == '/DDR5 RDIMM/B.DQS3_N' || A.NetName == '/DDR5 RDIMM/B.DQS4_P' || A.NetName == '/DDR5 RDIMM/B.DQS4_N' || A.NetName == '/DDR5 RDIMM/B.DQS5_P' || A.NetName == '/DDR5 RDIMM/B.DQS5_N' || A.NetName == '/DDR5 RDIMM/B.DQS6_P' || A.NetName == '/DDR5 RDIMM/B.DQS6_N' || A.NetName == '/DDR5 RDIMM/B.DQS7_P' || A.NetName == '/DDR5 RDIMM/B.DQS7_N' || A.NetName == '/DDR5 RDIMM/B.DQS8_P' || A.NetName == '/DDR5 RDIMM/B.DQS8_N' || A.NetName == '/DDR5 RDIMM/B.DQS9_P' || A.NetName == '/DDR5 RDIMM/B.DQS9_N'")
+	(constraint skew (max 0.3048mm) (within_diff_pairs)))
+
+(rule "UG583_CK_pair"
+# CK P to N: 12 mil (UG583 Tables 41, 44)
+	(condition "A.NetName == '/DDR5 RDIMM/CTRL.CK_P' || A.NetName == '/DDR5 RDIMM/CTRL.CK_N'")
+	(constraint skew (max 0.3048mm) (within_diff_pairs)))
+
+(rule "UG583_CA_CK"
+# address/command/control to CK: 47 mil (UG583 Tables 41, 44)
+	(condition "A.NetName == '/DDR5 RDIMM/A.CA0' || A.NetName == '/DDR5 RDIMM/A.CA1' || A.NetName == '/DDR5 RDIMM/A.CA2' || A.NetName == '/DDR5 RDIMM/A.CA3' || A.NetName == '/DDR5 RDIMM/A.CA4' || A.NetName == '/DDR5 RDIMM/A.CA5' || A.NetName == '/DDR5 RDIMM/A.CA6' || A.NetName == '/DDR5 RDIMM/A.CS0_c' || A.NetName == '/DDR5 RDIMM/A.CS1_c' || A.NetName == '/DDR5 RDIMM/A.PAR' || A.NetName == '/DDR5 RDIMM/B.CA0' || A.NetName == '/DDR5 RDIMM/B.CA1' || A.NetName == '/DDR5 RDIMM/B.CA2' || A.NetName == '/DDR5 RDIMM/B.CA3' || A.NetName == '/DDR5 RDIMM/B.CA4' || A.NetName == '/DDR5 RDIMM/B.CA5' || A.NetName == '/DDR5 RDIMM/B.CA6' || A.NetName == '/DDR5 RDIMM/B.CS0_c' || A.NetName == '/DDR5 RDIMM/B.CS1_c' || A.NetName == '/DDR5 RDIMM/B.PAR' || A.NetName == '/DDR5 RDIMM/CTRL.MEM_A17' || A.NetName == '/DDR5 RDIMM/CTRL.MEM_C2' || A.NetName == '/DDR5 RDIMM/CTRL.CK_P' || A.NetName == '/DDR5 RDIMM/CTRL.CK_N'")
+	(constraint skew (max 1.1938mm)))
+
+# --- END TASK-005 UG583 length rules ---
