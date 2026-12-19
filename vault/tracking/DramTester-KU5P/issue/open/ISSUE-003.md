@@ -42,3 +42,12 @@ no-action (thickness lands where no signal layer references it) or a task
 to re-derive the trace widths and re-run TASK-009. Needs the vendor
 chosen for this board; pcb-vendors/ has MacroFab and PCBWay for the
 smaller boards.
+
+## Also for the vendor: via drill (2026-12-18, TASK-005 step 4)
+
+All 2491 vias on Antmicro's board are 0.45 mm with a 0.1 mm drill
+(`(drill 0.1)` in the board file; every netclass's via is 0.45/0.1). On
+a 1.61 mm board that is a 16:1 aspect ratio for a mechanical through
+hole. Ask the vendor for its minimum through-drill at this thickness; new
+vias from pcb-router are 0.45/0.2 mm (`route.json`) until that answer.
+

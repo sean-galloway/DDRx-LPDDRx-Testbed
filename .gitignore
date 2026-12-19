@@ -7,3 +7,6 @@ docs/templates/*.docx
 
 # Vendor data sheets: local reference only, never committed (licensing)
 references/vendor-datasheets/
+
+# pcb-router output (TASK-005), regenerated from route.json
+route-out/

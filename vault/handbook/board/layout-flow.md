@@ -15,7 +15,7 @@ pcb-router flow, otherwise follow the recommended setup-then-route plan).
 | 1. Board follows the schematic | `analysis/task-005/sync_board.py` | `check_board.py`: parts, footprints, symbol paths and every pad net against the netlist, plus KiCad DRC with schematic parity |
 | 2. Outline, stackup, net classes, length rules | `set_netclasses.py` (patterns in `netclasses.py`), `grow_outline.py`, `gen_length_rules.py` | `check_netclasses.py`: KiCad's resolved class against the expected one, no unused pattern; KiCad DRC (the skew rules; a tightened copy must fire on every byte) |
 | 3. Placement | `place_sockets.py` (sockets), `place_parked.py` (the added parts: power stage to targets, the rest by net anchors on a free-space raster) | courtyard DRC; `check_board.py` |
-| 4. Routing drafts | pcb-router | KiCad DRC per round (built in) |
+| 4. Routing drafts | `route_bus.py` (the shared bus, extending Antmicro's copper); pcb-router for the rest | KiCad DRC against the baseline; `check_board.py` |
 | 5. Length matching | a length report (pcb-router does none) | the UG583 rules |
 
 : Layout steps
@@ -51,6 +51,22 @@ What it does not do, by its own README (Limits):
 
 `detect` on Antmicro's board (2026-12-17): 12 copper layers, U34 found as
 the 26 x 26 BGA, 15 buses including Antmicro's DDR5 routing.
+
+## Routing the shared bus (2026-12-18)
+
+- pcb-router's bus stage routes a whole net between its terminals and rips
+  the net's existing copper: unusable on nets whose FPGA routing is
+  Antmicro's and length matched. Its `window` must hold every terminal of
+  a net, or the net fails as "blocked". Its `planes` stage runs unless
+  `"planes": false`, even with `"fanout": []`.
+- `route_bus.py` extends the existing copper instead. Its traps: a pad of
+  shape CUSTOM has its anchor as `GetSize()` (use the bounding box); NPTH
+  pads have no copper layers but are board edge (0.2 mm); arc tracks need
+  their real curve; `GetConnectedItems(pad)` (one argument) gives the
+  copper truly joined to a pad, where nearby stubs may not be.
+- kicad-cli's JSON gave exactly 499 unconnected items and 199
+  `track_dangling` on every run of 2026-12-18, routed or not: read it as
+  a cap and count per net, not the total.
 
 ## pcbnew traps (all hit 2026-12-17 writing `sync_board.py`)
 

@@ -265,3 +265,39 @@ For review in KiCad (a draft, not final):
   only; test points excluded);
 - the 12 V feed: VDC reaches the board on the right (In9 area), U51's
   input capacitors are at the far left.
+
+### 2026-12-18: step 4, the shared bus drafted through the four sockets
+
+- **pcb-router first (not kept).** A bus stage per socket pair failed all
+  145 nets after 5.5 h: the routing window left out the FPGA, and a net with
+  a terminal outside the window cannot route. Without the window, one net
+  (A.DQ0) routed, but the bus stage re-routes the whole net: it ripped
+  Antmicro's 87.5 mm FPGA-to-DDR5 route and laid a 116 mm tree, in ~35 min.
+  That loses Antmicro's length matching, and 145 nets would take days.
+- **`route_bus.py` instead (Micro Architect: yes).** After the socket move
+  every bus net was in pieces: FPGA copper ending at y ~112, DDR5 escape
+  ending at y ~81, no copper on J18-J20. The script grows each net as a
+  chain from the copper KiCad's connectivity joins to the FPGA ball,
+  nearest terminal next (J20, J19, J18, then the DDR5 copper), with a grid
+  A* (0.05 mm, 45-degree moves, through vias) on In2/In4/In6, In9 and F.Cu
+  at higher cost. Obstacles: all other-net copper with the 0.1 mm clearance,
+  NPTH holes (the key slot is an oval) at the 0.2 mm edge clearance, via
+  holes 0.25 mm apart. Antmicro's copper is not moved; 350 dead pieces of
+  bus nets (joined to no pad) are deleted.
+- Nets: every DIMM net of U34 that reaches J18, J19 or J20: 150, including
+  B.DQS4 (J20 and J2 only) and MEM_A17, MEM_C2, MEM_SAVE_n (legacy only).
+- Result: 149 of 150 joined; 7471 segments, 593 vias (0.45/0.2 mm,
+  ISSUE-003); about 7 min. DRC: no new clearance, short, hole or edge
+  errors (clearance 8 and shorts 5 are Antmicro's, at C333/C334);
+  `check_board.py` PASS. Skew errors 50 -> 109: the chains add length.
+
+Open for step 4 hand finishing and step 5:
+
+- CTRL.MEM_C2: no path from its FPGA ball (187, 142) to J18 pin 235;
+- 12 dangling stubs of Antmicro's cut escapes that a chain joins along
+  their length (A.DQ1, A.DQ4, A.DQ5, A.DQS0_P/N, ...): need a track split;
+- strobe and clock pairs routed as two nets, not coupled; tracks are
+  grid steps, to tidy;
+- length matching (step 5);
+- the board file is 83 MB (GitHub refuses files over 100 MB).
+
