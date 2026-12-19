@@ -67,6 +67,15 @@ the 26 x 26 BGA, 15 buses including Antmicro's DDR5 routing.
 - kicad-cli's JSON gave exactly 499 unconnected items and 199
   `track_dangling` on every run of 2026-12-18, routed or not: read it as
   a cap and count per net, not the total.
+  For true totals ask pcbnew: `GetConnectivity().GetUnconnectedCount(True)`
+  after `RecalculateRatsnest()`, and
+  `CONNECTIVITY_DATA.TestTrackEndpointDangling(track, False, pos)` per
+  track (2026-12-19: 628 unconnected and 424 dangling where the JSON said
+  499 and 199).
+- To clean up copper, use KiCad's connectivity, not your own geometry
+  test. A hand-written "open end" test in `trim_stubs` disconnected 9 bus
+  nets on its first run (2026-12-19). The version kept uses KiCad's
+  dangling test and refuses to save if the unconnected count rises.
 
 ## pcbnew traps (all hit 2026-12-17 writing `sync_board.py`)
 

@@ -301,3 +301,46 @@ Open for step 4 hand finishing and step 5:
 - length matching (step 5);
 - the board file is 83 MB (GitHub refuses files over 100 MB).
 
+
+### 2026-12-19: step 4, cut stubs trimmed; MEM_C2 routed
+
+- **The DRC JSON caps `track_dangling` at 199**, as it caps unconnected
+  items at 499: the "12 dangling stubs" of 2026-12-18 were the ones that
+  fit under the cap. KiCad's own test
+  (`CONNECTIVITY_DATA.TestTrackEndpointDangling`) counts 108 dangling bus
+  tracks and 316 others on the 2026-12-18 board.
+- **Why they were left:** `route_bus.py`'s `prune_stubs` kept any piece
+  whose body touched other copper of its net, and the neighbour at the
+  piece's own joined end always does. Replaced by `trim_stubs`: KiCad's
+  dangling test picks the open end, which is cut back to the nearest
+  junction on the body (another track's end, a via or a pad that touches
+  it), or the piece is deleted when only its far end is joined; repeat to a
+  fixed point. `route_bus.py --trim --write` runs it alone and refuses to
+  write if KiCad's unconnected count rises. A first version with its own
+  "open end" test disconnected 9 bus nets on a scratch copy (bus
+  unconnected 7 -> 16) and was discarded.
+- Result: 312 pieces deleted, 64 shortened; dangling bus tracks 108 -> 6:
+  one arc on A.CA0 at (196.8, 117.2) (In9, a junction on its body, for hand
+  finishing) and the I2C/other bus-prefix nets not in the FPGA bus list.
+  Skew 109 -> 111: the stubs counted in KiCad's net length, so the lengths
+  are now the real ones (step 5).
+- **CTRL.MEM_C2 routed.** Its ball (U34 M24) has only its dogbone via at
+  (186.5, 141.5), boxed in on In2/In4/In6/In9/F.Cu (the search fails in
+  1 s). `route_bus.py --nets 'CTRL\.MEM_C2$' --extra-layers B.Cu --write`:
+  3.0 mm on B.Cu to a via at (185.5, 138.9), then In4/In6/In2; 59.7 mm,
+  6 vias, 0.1 mm wide throughout (the B.Cu piece is a breakout neck, like
+  Antmicro's F.Cu necks). Unconnected 628 -> 627.
+- DRC after both: clearance 8, shorts 5, courtyards 16 (all unchanged),
+  skew 111; `check_board.py` PASS. The refill for MEM_C2's vias rewrites
+  the zone fills (~144k changed lines).
+
+Open for step 4 hand finishing and step 5:
+
+- the A.CA0 arc stub;
+- strobe and clock pairs routed as two nets, not coupled; tracks are
+  grid steps, to tidy;
+- the rest of the board: 627 unconnected (DRC lists 499; GND, +3V3 and
+  the DIMM rails lead), 316 dangling non-bus tracks (GND, +1V8, +3V3,
+  +2V5_AUX lead) - pcb-router's planes stage and hand routing;
+- length matching (step 5);
+- the board file is 86 MB (GitHub refuses files over 100 MB).

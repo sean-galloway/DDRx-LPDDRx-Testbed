@@ -567,51 +567,89 @@ def remove_dead(b, nets: list[str]) -> int:
     return len(dead)
 
 
-def prune_stubs(b, nets: list[str]) -> int:
-    """Delete, until none is left, bus-net track pieces with an end touching nothing of
-    their net (no pad, via or other track): the cut ends of Antmicro's escapes that the
-    chain joined elsewhere. A piece that is a pad's only link is never one of these."""
+def _contacts(t, o) -> list:
+    """Points where item o (joined to track t) touches t."""
+    if o.Type() == pcbnew.PCB_VIA_T:
+        q = o.GetPosition()
+        return [q] if t.HitTest(q, o.GetBoundingBox().GetWidth() // 2) else []
+    if o.Type() == pcbnew.PCB_PAD_T:
+        return [q for q in (t.GetStart(), t.GetEnd()) if o.HitTest(q)] or \
+               ([o.GetPosition()] if t.HitTest(o.GetPosition(), 0) else [])
+    if o.Type() in (pcbnew.PCB_TRACE_T, pcbnew.PCB_ARC_T) and o.GetLayer() == t.GetLayer():
+        return [q for q in (o.GetStart(), o.GetEnd()) if t.HitTest(q, 0)] + \
+               [q for q in (t.GetStart(), t.GetEnd()) if o.HitTest(q, 0)]
+    return []
+
+
+def trim_stubs(b, nets: list[str], log: list[str] | None = None) -> tuple[int, int]:
+    """Cut every dangling bus-net track end back to the nearest junction on its body.
+
+    "Dangling" is KiCad's own test (CONNECTIVITY_DATA.TestTrackEndpointDangling, the
+    one DRC's track_dangling uses). The cut ends of Antmicro's escapes are such ends:
+    where a chain joined the piece along its body, the piece is shortened to that
+    junction; where only its other end is joined, the piece is deleted and the pass
+    repeats on what is left. A dangling arc with a junction on its body is reported,
+    not cut. Returns (tracks deleted, tracks shortened).
+    """
     want = set(nets)
-    pads = {}
-    for f in b.GetFootprints():
-        for p in f.Pads():
-            if p.GetNetname() in want:
-                pads.setdefault(p.GetNetname(), []).append(p)
-    removed = 0
-    while True:
-        by_net = {}
+    deleted = shortened = 0
+    reported: set[str] = set()
+    tried: set[tuple] = set()
+    for _ in range(100):
+        b.BuildConnectivity()
+        conn = b.GetConnectivity()
+        dead, cut = [], []
         for t in b.GetTracks():
-            if t.GetNetname() in want:
-                by_net.setdefault(t.GetNetname(), []).append(t)
-        dead = []
-        for n, items in by_net.items():
-            for t in items:
-                if t.Type() == pcbnew.PCB_VIA_T:
+            if t.Type() == pcbnew.PCB_VIA_T or t.GetNetname() not in want:
+                continue
+            pos = pcbnew.VECTOR2I(0, 0)
+            if not conn.TestTrackEndpointDangling(t, False, pos):
+                continue
+            S, T = t.GetStart(), t.GetEnd()
+            k = 0 if (S - pos).EuclideanNorm() <= (T - pos).EuclideanNorm() else 1
+            E, F = (S, T) if k == 0 else (T, S)
+            ex, ey, fx, fy = mm(E.x), mm(E.y), mm(F.x), mm(F.y)
+            ln = math.hypot(fx - ex, fy - ey)
+            tid = t.m_Uuid.AsString()
+            best = ln
+            for o in conn.GetConnectedItems(t):
+                if o.m_Uuid.AsString() == tid:
                     continue
-                for end in (t.GetStart(), t.GetEnd()):
-                    if any(p.HitTest(end) and p.IsOnLayer(t.GetLayer()) for p in pads.get(n, [])):
-                        continue
-                    if any(o is not t and (o.Type() == pcbnew.PCB_VIA_T or o.GetLayer() == t.GetLayer())
-                           and o.HitTest(end, 0) for o in items):
-                        continue
-                    # an open end: the piece is a stub only if nothing joins its body
-                    # (a route may end on the middle of it) and no pad touches it
-                    others = [q for o in items if o is not t
-                              for q in ((o.GetPosition(),) if o.Type() == pcbnew.PCB_VIA_T
-                                        else (o.GetStart(), o.GetEnd()))
-                              if o.Type() == pcbnew.PCB_VIA_T or o.GetLayer() == t.GetLayer()]
-                    if any(t.HitTest(q, 0) for q in others):
-                        break
-                    if any(p.IsOnLayer(t.GetLayer()) and (t.HitTest(p.GetPosition(), 0) or
-                           p.HitTest(t.GetStart()) or p.HitTest(t.GetEnd())) for p in pads.get(n, [])):
-                        break
-                    dead.append(t)
-                    break
-        if not dead:
-            return removed
+                for q in _contacts(t, o):
+                    d = ((mm(q.x) - ex) * (fx - ex) + (mm(q.y) - ey) * (fy - ey)) / ln if ln else 0.0
+                    if d > 1e-3:              # a touch at E itself does not join it (KiCad says)
+                        best = min(best, d)
+            if best >= ln - 1e-4:
+                dead.append(t)
+            elif t.Type() == pcbnew.PCB_ARC_T:
+                if log is not None and tid not in reported:
+                    reported.add(tid)
+                    log.append(f"{t.GetNetname()}: arc on {t.GetLayerName()} dangles at "
+                               f"({ex:.3f}, {ey:.3f}) with a junction on its body; left")
+            else:
+                r = best / ln
+                cut.append((t, k, pcbnew.VECTOR2I(pcbnew.FromMM(ex + r * (fx - ex)),
+                                                  pcbnew.FromMM(ey + r * (fy - ey)))))
+        if not dead and not cut:
+            return deleted, shortened
         for t in dead:
             b.Delete(t)
-        removed += len(dead)
+        moved = 0
+        for t, k, q in cut:
+            key = (t.m_Uuid.AsString(), k, q.x, q.y)
+            if key in tried:                  # KiCad still calls it dangling: leave it
+                if log is not None:
+                    log.append(f"{t.GetNetname()}: track on {t.GetLayerName()} still dangles "
+                               f"at ({mm(q.x):.3f}, {mm(q.y):.3f}) after a cut; left")
+                continue
+            tried.add(key)
+            (t.SetStart if k == 0 else t.SetEnd)(q)
+            moved += 1
+        if not dead and not moved:
+            return deleted, shortened
+        deleted += len(dead)
+        shortened += moved
+    raise RuntimeError("trim_stubs: no fixed point after 100 passes")
 
 
 def bus_nets(b) -> list[str]:
@@ -626,12 +664,59 @@ def bus_nets(b) -> list[str]:
     return sorted(n for n, refs in seen.items() if "U34" in refs and refs & set(SOCKETS))
 
 
+def save(b, out: Path) -> None:
+    """Save keeping the project file (SaveBoard rewrites it, see layout-flow)."""
+    pro = PROJECT.read_bytes()
+    pcbnew.SaveBoard(str(out), b)
+    PROJECT.write_bytes(pro)
+    print(f"wrote {out}")
+
+
+def unconnected(b) -> int:
+    b.BuildConnectivity()
+    conn = b.GetConnectivity()
+    conn.RecalculateRatsnest()
+    return conn.GetUnconnectedCount(True)
+
+
+def trim_only(a) -> int:
+    b = pcbnew.LoadBoard(str(BOARD))
+    nets = [n for n in bus_nets(b) if re.search(a.nets, n[len(PREFIX):])]
+    log: list[str] = []
+    before = unconnected(b)
+    nd, ns = trim_stubs(b, nets, log)
+    after = unconnected(b)
+    print(f"open bus track ends: {nd} pieces deleted, {ns} shortened")
+    for line in log:
+        print("  " + line)
+    print(f"unconnected (KiCad ratsnest): {before} -> {after}")
+    if after > before:
+        print("REFUSED: the trim disconnected something; board not written")
+        return 1
+    out = BOARD if a.write else (Path(a.out) if a.out else None)
+    if out is None:
+        print("board not written (give --out FILE or --write)")
+        return 0
+    save(b, out)
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=None, help="write the routed board here")
     ap.add_argument("--write", action="store_true", help="write the repo board")
     ap.add_argument("--nets", default=".*", help="regex on the short net name")
+    ap.add_argument("--extra-layers", default="",
+                    help="comma-separated layers also allowed (cost 4), e.g. B.Cu for a ball "
+                         "whose dogbone via is boxed in on the inner layers (CTRL.MEM_C2)")
+    ap.add_argument("--trim", action="store_true",
+                    help="only cut the open bus track ends of the routed board (no routing)")
     a = ap.parse_args()
+    if a.trim:
+        return trim_only(a)
+    global LAYERS, LAYER_COST
+    extra = tuple(x for x in a.extra_layers.split(",") if x)
+    LAYERS, LAYER_COST = LAYERS + extra, LAYER_COST + (4.0,) * len(extra)
     B = Board(BOARD, prune=True)
     nets = [n for n in bus_nets(B.b) if re.search(a.nets, n[len(PREFIX):])]
 
@@ -660,12 +745,13 @@ def main() -> int:
         return 0 if len(done) == len(nets) else 1
     for n, (segs, vias) in done.items():
         write_copper(B.b, n, segs, vias, B.lid)
-    print(f"dangling bus track pieces removed: {prune_stubs(B.b, nets)}")
+    trimlog: list[str] = []
+    nd, ns = trim_stubs(B.b, nets, trimlog)
+    print(f"open bus track ends: {nd} pieces deleted, {ns} shortened")
+    for line in trimlog:
+        print("  " + line)
     pcbnew.ZONE_FILLER(B.b).Fill(B.b.Zones())
-    pro = PROJECT.read_bytes()
-    pcbnew.SaveBoard(str(out), B.b)
-    PROJECT.write_bytes(pro)
-    print(f"wrote {out}")
+    save(B.b, out)
     return 0 if len(done) == len(nets) else 1
 
 
