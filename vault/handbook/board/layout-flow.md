@@ -15,7 +15,7 @@ pcb-router flow, otherwise follow the recommended setup-then-route plan).
 | 1. Board follows the schematic | `analysis/task-005/sync_board.py` | `check_board.py`: parts, footprints, symbol paths and every pad net against the netlist, plus KiCad DRC with schematic parity |
 | 2. Outline, stackup, net classes, length rules | `set_netclasses.py` (patterns in `netclasses.py`), `grow_outline.py`, `gen_length_rules.py` | `check_netclasses.py`: KiCad's resolved class against the expected one, no unused pattern; KiCad DRC (the skew rules; a tightened copy must fire on every byte) |
 | 3. Placement | `place_sockets.py` (sockets), `place_parked.py` (the added parts: power stage to targets, the rest by net anchors on a free-space raster) | courtyard DRC; `check_board.py` |
-| 4. Routing drafts | `route_bus.py` (the shared bus, extending Antmicro's copper); pcb-router for the rest | KiCad DRC against the baseline; `check_board.py` |
+| 4. Routing drafts | `route_bus.py` (the shared bus, extending Antmicro's copper); pcb-router's planes stage (`route.json`) taken by `apply_planes.py`; pcb-router for the rest | KiCad DRC against the baseline; `check_board.py` |
 | 5. Length matching | a length report (pcb-router does none) | the UG583 rules |
 
 : Layout steps
@@ -76,6 +76,27 @@ the 26 x 26 BGA, 15 buses including Antmicro's DDR5 routing.
   test. A hand-written "open end" test in `trim_stubs` disconnected 9 bus
   nets on its first run (2026-12-19). The version kept uses KiCad's
   dangling test and refuses to save if the unconnected count rises.
+
+## pcb-router's planes stage (2026-12-19)
+
+- Keep `route.json` in git, next to the scripts (`analysis/task-005/`).
+  It was not committed on 2026-12-18 and was lost; only
+  `route-out/compiled.json` was left to rebuild it from.
+- `planes.refs` entries are reference names, not patterns: `[".*"]` was
+  escaped to `^(\.\*)$` and matched no part ("fanout: 0 of 0 pads").
+  List the parts by name.
+- The planes stage's hotspot phase rips and re-routes copper that is in
+  its way (an Antmicro INT_CB via). Its courtyard step moves parts even
+  with `"movable_refs": "^$"` (R142). Don't take `routed.kicad_pcb` on a
+  board whose copper you keep. `apply_planes.py` takes only the stage's
+  added items (`routed_0.added.json`) and lets KiCad's DRC drop the bad
+  ones.
+- A board checked outside `kicad/` needs its `.kicad_pro` and
+  `.kicad_dru` beside it with the same name. Without them kicad-cli uses
+  KiCad's default rules (499 false clearance errors).
+- A new via within a via diameter of an old one makes DRC blame the old
+  via against the refilled plane, not the new copper. Check for it
+  separately.
 
 ## pcbnew traps (all hit 2026-12-17 writing `sync_board.py`)
 

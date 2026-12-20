@@ -344,3 +344,49 @@ Open for step 4 hand finishing and step 5:
   +2V5_AUX lead) - pcb-router's planes stage and hand routing;
 - length matching (step 5);
 - the board file is 86 MB (GitHub refuses files over 100 MB).
+
+### 2026-12-19: step 4, plane vias (pcb-router planes stage)
+
+- **Micro Architect: "go ahead with the plane-connection stage".**
+  `route.json` was never committed (only its `route-out/compiled.json`
+  survived); rebuilt from that and now committed, as a planes-only config:
+  vias 0.45/0.2 (ISSUE-003), bus nets protected, parts not movable, no
+  buses, fan-outs, local stage, finish rounds or tidy-up. Nets with an
+  inner-layer pour: GND (In1/3/5/7/10), +3V3 (In8), +1V8, VDDQ (In8 areas),
+  +2V5_AUX (In4 area), VDC (In9 area). Refs: the 142 parts with a pad on
+  those nets that joins no zone (304 pads).
+- pcb-router (~40 min, 10 scenarios, all alike): 200 vias, 366 mm. Its
+  `routed.kicad_pcb` is **not** taken: its hotspot phase ripped an
+  Antmicro INT_CB via at (160.81, 157.95) and re-routed that net, and its
+  courtyard step moved R142 by (0.4, -1.3) mm although `movable_refs` was
+  empty; DRC gate failed on 6 clearance errors of its copper.
+- **`apply_planes.py`** instead adds only the planes stage's own copper on
+  GND, +3V3, +1V8 and VDDQ (`routed_0.added.json`) to the repo board, no
+  rip, no move. KiCad's DRC (with the project's rules) and pcbnew's
+  connectivity judge it; any connected piece in a clearance, short, hole
+  or dangling-track error, a new via that joins no zone, or one within a
+  via diameter of an existing via, is dropped whole. Dropped 7 of 230
+  pieces: the 6 clearance pieces and a GND via 0.43 mm from an existing
+  GND via at (123.88, 118.50).
+- Kept 943 items (191 vias, 223 pieces). Unconnected 627 -> 370 (now
+  under the JSON cap, so exact). DRC otherwise unchanged (clearance 8,
+  shorts 5, courtyards 16, skew 111); dangling tracks unchanged (316
+  other, 6 bus); `check_board.py` PASS.
+
+Plane-net pads still open (44), by cause:
+
+| Net | Pads | Why |
+|---|---|---|
+| VDC | U51.21-25, C339-C345, R267, R322 (14) | U51's column (x 101-112) is far from the VDC area on In9 (x 145-265): the 12 V feed of 2026-12-18 placement review |
+| +2V5_AUX | U50.1/5, U58, C337, C384, R263-R265, J18.284 (9) | the +2V5_AUX area on In4 (x 113-148, y 138-171) is out of reach |
+| +3V3 | U50.8, U56, U63, U65, C338, R261, R266, R276, R277, R319, R320 (11) | no room for a via within 8 mm, or a dropped piece |
+| GND | C338, C363, C365, Q31, Q37, SW6 (6) | dropped pieces (clearance) |
+| VDDQ | C8, R303, R311 (3) | no room within 8 mm |
+| +1V8 | R16 (1) | dropped piece |
+
+: Plane-net pads still unconnected after the plane vias
+
+VDC and +2V5_AUX need a decision (extend a pour, or a track feed); the
+rest is hand finishing. The DIMM rails (VDD_DDR2/3/4, VDD_DIMM, VTT_*,
+VPP_DDR4) have no pour on any layer, so this stage could not reach them:
+their power distribution is still to design.
