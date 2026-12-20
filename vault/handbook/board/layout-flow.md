@@ -15,7 +15,7 @@ pcb-router flow, otherwise follow the recommended setup-then-route plan).
 | 1. Board follows the schematic | `analysis/task-005/sync_board.py` | `check_board.py`: parts, footprints, symbol paths and every pad net against the netlist, plus KiCad DRC with schematic parity |
 | 2. Outline, stackup, net classes, length rules | `set_netclasses.py` (patterns in `netclasses.py`), `grow_outline.py`, `gen_length_rules.py` | `check_netclasses.py`: KiCad's resolved class against the expected one, no unused pattern; KiCad DRC (the skew rules; a tightened copy must fire on every byte) |
 | 3. Placement | `place_sockets.py` (sockets), `place_parked.py` (the added parts: power stage to targets, the rest by net anchors on a free-space raster) | courtyard DRC; `check_board.py` |
-| 4. Routing drafts | `route_bus.py` (the shared bus, extending Antmicro's copper); pcb-router's planes stage (`route.json`) taken by `apply_planes.py`; pcb-router for the rest | KiCad DRC against the baseline; `check_board.py` |
+| 4. Routing drafts | `route_bus.py` (the shared bus, extending Antmicro's copper); pcb-router's planes stage (`route.json`) taken by `apply_planes.py`; `route_local.py` (the added parts' signals, open plane-net pads); `route_bus.py --trim --all-nets` (dead stubs); power by hand | KiCad DRC against the baseline; `check_board.py` |
 | 5. Length matching | a length report (pcb-router does none) | the UG583 rules |
 
 : Layout steps
@@ -97,6 +97,36 @@ the 26 x 26 BGA, 15 buses including Antmicro's DDR5 routing.
 - A new via within a via diameter of an old one makes DRC blame the old
   via against the refilled plane, not the new copper. Check for it
   separately.
+
+## A grid router over the whole board (2026-12-20)
+
+`route_local.py` reuses `route_bus.py`'s A* over the whole board. Its
+first full run failed DRC on obstacles `route_bus.py` never needed,
+because its window stayed inside the outline and on the bus classes:
+
+- **the board edge** (Edge.Cuts, and J10's card-edge cut) at the 0.2 mm
+  copper-to-edge clearance: 7 errors;
+- **other nets' zones** on a routed layer: a track through a small local
+  pour can cut a pad off it;
+- **rule areas**, the board's and the footprints' (`FOOTPRINT.Zones()`;
+  `BOARD.Zones()` leaves those out). A via keepout on any copper layer
+  stops a through via. Paint the outline inflated by the via radius or
+  half the track width, not only the cells inside (a via centred on the
+  edge of the B.Cu keepout at x 105.1);
+- **per-class clearance**: the 12V class needs 0.2 mm (VDC), not the
+  0.1 mm the bus classes use;
+- **hole to hole is for any net**: `route_bus.py` painted a pad hole and
+  its own new vias' holes with their net, so a same-net via could land
+  too close (2 errors; fixed in `route_bus.py`).
+
+Cap the A* (`limit`, cells expanded): with no cap, a net with no path
+searched a box the size of the board on six layers for over 30 minutes.
+At 1M cells a hopeless search stops in under a minute. A larger cap
+mostly finds bad routes (VREF_DDR3 at 8M: 185 segments, 22 vias).
+
+Deleting dangling stubs can lower KiCad's unconnected count (230 to 224
+on 2026-12-20): a loose piece of copper on a net counts as an item still
+to connect.
 
 ## pcbnew traps (all hit 2026-12-17 writing `sync_board.py`)
 

@@ -390,3 +390,56 @@ VDC and +2V5_AUX need a decision (extend a pour, or a track feed); the
 rest is hand finishing. The DIMM rails (VDD_DDR2/3/4, VDD_DIMM, VTT_*,
 VPP_DDR4) have no pour on any layer, so this stage could not reach them:
 their power distribution is still to design.
+
+### 2026-12-20: step 4, the added parts' signals; dead stubs removed
+
+- **Micro Architect: "push to main and continue what is left".** Plane
+  vias committed and pushed (58f4323).
+- **`route_local.py`**: `route_bus.py`'s grid A* over the whole board, on
+  F.Cu, In2, In4, In6, In9 and B.Cu, at the netclass width (0.1 mm). It
+  joins each net's pieces nearest first; existing copper is not moved.
+  Obstacles beyond `route_bus.py`'s: the board edge, other nets' zones on
+  a routed layer (not the In9 VDC plane), board and footprint rule areas,
+  and the 12V class's 0.2 mm clearance ([[layout-flow]]). KiCad's DRC
+  drops any net whose new copper is in an error; the unconnected count
+  must fall.
+- Not routed by it, as power to lay out by hand: the plane nets (except
+  `--planes`, below), the DIMM rails, U51's power loop (SW, BOOT, SNUB,
+  VDD5, AVIN), VIN_BULK, DDR4_12V, DDR5_EN_RTN (Antmicro's 5 shorts) and
+  the `unconnected-` nets (J10's unused 3V3 fingers, U33's spare
+  channel).
+- Signals: 65 nets joined (1875 segments, 218 vias); DONE dropped (a
+  dangling end). `route_bus.py` fix on the way: a pad hole and a new
+  via's hole are now obstacles for any net (hole to hole, 2 errors).
+- `--planes`: 14 open pads on GND, +3V3, +1V8 and VDDQ joined to their
+  plane copper by track (0.4-34.6 mm; the long ones feed TPS3700
+  supervisors and pull-ups). C8, C338, C363 and C365 (decoupling) are
+  left for a via each by hand.
+- `route_bus.py --trim --all-nets`: the dead stubs on all 86 nets with a
+  dangling end (Antmicro copper cut by the sync and the socket move):
+  688 pieces deleted, 29 shortened. Dangling tracks 302 -> 1 (the A.CA0
+  arc).
+- Unconnected 370 -> 217; clearance 8, shorts 5, courtyards 16, skew 111
+  unchanged; `check_board.py` PASS. Board file 89.4 MB.
+
+Still open (217 unconnected, KiCad DRC on the repo board):
+
+| Group | Unconnected | Next |
+|---|---|---|
+| DIMM rails (VDD_DDR2/3/4, VDD_DIMM, VTT_DDR3/4, VPP_DDR4) | 124 | power distribution: Micro Architect's decision |
+| Signals | 36 | by hand: BGA balls with no free escape (ILK_SEL_DDR2/3/4 on U34), the left column round U50/U51 (LSPD I2C, PWR I2C, EN3), the VREF and REFIN nets, DDR4_PRESENCE, DDR5_ILK_OK, the U56 divider, DONE |
+| Plane nets | 34 | VDC 14 and +2V5_AUX 9: Micro Architect's decision; GND 4, VDDQ 3, +3V3 3, +1V8 1 by hand |
+| U51 power loop, 12 V | 20 | by hand, with the DIMM rails |
+| `unconnected-` nets | 3 | none: unused pins KiCad grouped under one no-connect name |
+
+: Open connections after the 2026-12-20 drafts
+
+- **DIMM rail current:** the worst module VDD is 8.0 A (TASK-004, Micron
+  MT36JSZF IDD7). The inner layers are 18 um copper (stackup), about
+  0.96 mohm per square. The load switches (x 102-113) are 55-95 mm from
+  the sockets' VDD pins (x 165-199). An 8 mm strip 80 mm long on one
+  inner layer is 10 squares, about 9.6 mohm, or 77 mV at 8 A: all of
+  DDR3's +-75 mV. One layer is not enough. J19 and J20 are through-hole,
+  so an inner pour reaches their VDD pins; J18's are SMD on F.Cu.
+- **Board file 89.4 MB**, under GitHub's 100 MB limit, which more
+  routing and refills will reach.

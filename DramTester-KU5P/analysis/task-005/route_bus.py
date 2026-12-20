@@ -232,7 +232,7 @@ class Board:
         if pad.GetDrillSize().x > 0:   # hole: via drill to hole 0.25 mm
             rr = mm(pad.GetDrillSize().x) / 2
             paint_shape(self.via, 0, ("seg", mm(p.x), mm(p.y), mm(p.x), mm(p.y), rr),
-                        0.25 + VIA_DRILL / 2 + MARGIN, -1 if not pad.GetNetCode() else code)
+                        0.25 + VIA_DRILL / 2 + MARGIN, -1)   # hole to hole holds for any net
 
     def _paint_track(self, t):
         code = t.GetNetCode() or -1
@@ -275,7 +275,7 @@ class Board:
                 for k in (NARROW, WIDE):
                     paint_shape(self.tr[k], i, shape, CLR + HALF[k] + MARGIN, code)
             paint_shape(self.via, 0, shape, CLR + VIA_D / 2 + MARGIN, code)
-            paint_shape(self.via, 0, ("seg", x, y, x, y, VIA_DRILL / 2), 0.25 + VIA_DRILL / 2 + MARGIN, code)
+            paint_shape(self.via, 0, ("seg", x, y, x, y, VIA_DRILL / 2), 0.25 + VIA_DRILL / 2 + MARGIN, -1)
 
 
 def cell(x: float, y: float) -> tuple[int, int]:
@@ -321,8 +321,8 @@ MOVES = [(1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
          (1, 1, math.sqrt(2)), (1, -1, math.sqrt(2)), (-1, 1, math.sqrt(2)), (-1, -1, math.sqrt(2))]
 
 
-def astar(B: Board, code: int, k: int, src: dict, dst: dict, box, layers_ok):
-    """src/dst: {(l, i, j)}. Returns list of (l, i, j) or None."""
+def astar(B: Board, code: int, k: int, src: dict, dst: dict, box, layers_ok, limit: int | None = None):
+    """src/dst: {(l, i, j)}. Returns list of (l, i, j) or None (also after `limit` expansions)."""
     i0, j0, i1, j1 = box
     tro = B.tr[k].o
     vio = B.via.o[0]
@@ -357,6 +357,8 @@ def astar(B: Board, code: int, k: int, src: dict, dst: dict, box, layers_ok):
         if s in seen:
             continue
         seen.add(s)
+        if limit is not None and len(seen) > limit:
+            return None
         if s in dst:
             path = [s]
             while path[-1] in prev:
@@ -681,12 +683,18 @@ def unconnected(b) -> int:
 
 def trim_only(a) -> int:
     b = pcbnew.LoadBoard(str(BOARD))
-    nets = [n for n in bus_nets(b) if re.search(a.nets, n[len(PREFIX):])]
+    if a.all_nets:      # every net with a dangling track end, not only the bus
+        b.BuildConnectivity()
+        conn = b.GetConnectivity()
+        nets = sorted({t.GetNetname() for t in b.GetTracks() if t.Type() != pcbnew.PCB_VIA_T
+                       and conn.TestTrackEndpointDangling(t, False, None)})
+    else:
+        nets = [n for n in bus_nets(b) if re.search(a.nets, n[len(PREFIX):])]
     log: list[str] = []
     before = unconnected(b)
     nd, ns = trim_stubs(b, nets, log)
     after = unconnected(b)
-    print(f"open bus track ends: {nd} pieces deleted, {ns} shortened")
+    print(f"open track ends on {len(nets)} nets: {nd} pieces deleted, {ns} shortened")
     for line in log:
         print("  " + line)
     print(f"unconnected (KiCad ratsnest): {before} -> {after}")
@@ -697,6 +705,7 @@ def trim_only(a) -> int:
     if out is None:
         print("board not written (give --out FILE or --write)")
         return 0
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     save(b, out)
     return 0
 
@@ -711,6 +720,8 @@ def main() -> int:
                          "whose dogbone via is boxed in on the inner layers (CTRL.MEM_C2)")
     ap.add_argument("--trim", action="store_true",
                     help="only cut the open bus track ends of the routed board (no routing)")
+    ap.add_argument("--all-nets", action="store_true",
+                    help="with --trim: every net with a dangling track, not only the bus")
     a = ap.parse_args()
     if a.trim:
         return trim_only(a)
