@@ -19,7 +19,7 @@
 | `references/` | upstream Antmicro designs, read-only, at recorded commits (`rdimm-ddr5-tester` is a submodule) |
 | `pcb-vendors/` | generated vendor order packages; regenerate with `scripts/build_vendor_packages.py` |
 | `scripts/` | vendor-package and LCSC-matching scripts |
-| `bin/` | `md_to_docx.py` (doc pipeline), `render_block_diagram.py` (diagrams), `check_task_ids.py` (tracker check) |
+| `bin/` | `md_to_docx.py` (doc pipeline), `render_block_diagram.py` (diagrams), `check_task_ids.py` (tracker check), `kicad_strip_fills.py` (git filter: board zone fills are not committed; `--install` once per clone) |
 | `docs/templates/` | the example document unit to copy for a new book |
 | `DramTester-KU5P/` | the DDR and LPDDR platform designs (created by DramTester-KU5P TASK-001) |
 

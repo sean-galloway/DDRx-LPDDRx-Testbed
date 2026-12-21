@@ -37,7 +37,7 @@ def compare(sparts: dict, snodes: dict, bparts: dict, bnodes: dict) -> list[str]
 def drc(board: Path) -> collections.Counter:
     with tempfile.TemporaryDirectory() as d:
         out = Path(d) / "drc.json"
-        subprocess.run(["kicad-cli", "pcb", "drc", "--format", "json", "--severity-all", "--schematic-parity",
+        subprocess.run(["kicad-cli", "pcb", "drc", "--refill-zones", "--format", "json", "--severity-all", "--schematic-parity",
                         "-o", str(out), str(board)], check=True, capture_output=True)
         r = json.loads(out.read_text())
     c = collections.Counter(v["type"] for v in r.get("violations", []))

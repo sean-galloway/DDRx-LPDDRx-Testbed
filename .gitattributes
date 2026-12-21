@@ -1,0 +1,2 @@
+# zone fills are derived data: stripped on commit, refilled in KiCad (bin/kicad_strip_fills.py)
+DramTester-KU5P/kicad/*.kicad_pcb filter=kicad-nofill

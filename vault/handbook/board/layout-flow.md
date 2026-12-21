@@ -128,6 +128,24 @@ Deleting dangling stubs can lower KiCad's unconnected count (230 to 224
 on 2026-12-20): a loose piece of copper on a net counts as an item still
 to connect.
 
+## Zone fills are not committed (2026-12-20)
+
+The board reached 89.4 MB, near GitHub's 100 MB limit. Git stores it
+without zone fills: `.gitattributes` runs `bin/kicad_strip_fills.py` as a
+clean filter on `DramTester-KU5P/kicad/*.kicad_pcb`. Fills were 22 MB;
+the stored board is 66.9 MB. The working copy keeps its fills.
+
+- Once per clone: `python3 bin/kicad_strip_fills.py --install` (git
+  config is not cloned; without it a commit stores the fills again).
+- A fresh checkout has no fills. Refill before any pcbnew script that
+  counts connections: `kicad-cli pcb drc --refill-zones --save-board
+  BOARD` (or B in pcbnew). `check_board.py` refills for its DRC itself.
+- Checked: DRC on the stripped board with `--refill-zones` gives the same
+  counts as on the filled one (217 unconnected, same violations).
+- The other 60 MB is mostly Antmicro's footprint drawings on User.9
+  (~680 lines per 0402 capacitor). They are library data, so they stay.
+  Routing adds little (23k segments are 4 MB).
+
 ## pcbnew traps (all hit 2026-12-17 writing `sync_board.py`)
 
 - `BOARD.Remove()` on many footprints breaks the SWIG bindings: about 200
