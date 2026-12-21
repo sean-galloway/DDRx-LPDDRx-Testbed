@@ -168,3 +168,12 @@
 	(constraint skew (max 1.1938mm)))
 
 # --- END TASK-005 UG583 length rules ---
+
+# --- BEGIN TASK-005 DIMM rail pours (dimm_rails.py) ---
+# The DIMM sockets' VDD pins sit in rows of other pins: on the rail pours
+# (In8, B.Cu) a pin may keep only one thermal spoke. Thermals stay, for
+# soldering the through-hole sockets.
+(rule "DIMM_rail_spokes"
+	(constraint min_resolved_spokes 1)
+	(condition "A.NetName == 'VDD_DDR2' || A.NetName == 'VDD_DDR3' || A.NetName == 'VDD_DDR4' || A.NetName == 'VDD_DIMM'"))
+# --- END TASK-005 DIMM rail pours ---

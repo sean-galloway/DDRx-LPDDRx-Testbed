@@ -56,10 +56,11 @@ BAD = ap.BAD + ("items_not_allowed", "via_dangling")
 
 SKIP = re.compile(
     r"^(GND|\+3V3|\+1V8|\+2V5_AUX|VDDQ|VDC)$"                 # plane nets
-    r"|^VDD_DDR\d$|^VDD_DIMM$|^VTT_DDR\d$|^VPP_DDR4$|^VDDSPD"   # DIMM rails
+    r"|^VDD_DDR\d$|^VDD_DIMM$|^VTT_DDR\d$|^VPP_DDR4$|^VDDSPD"   # DIMM rails (dimm_rails.py)
     r"|/DIMM VDD/(SW|BOOT|SNUB|VDD5|AVIN)$"                    # VDD stage power loop
     r"|VIN_BULK$|DDR4_12V$|^DDR5_EN_RTN$|^unconnected-")
-PLANE_NETS = ("GND", "+3V3", "+1V8", "VDDQ")
+# VDD_DIMM: U51's remote sense pin, a signal track into the dimm_rails.py pour
+PLANE_NETS = ("GND", "+3V3", "+1V8", "VDDQ", "VDD_DIMM")
 # --planes: a decoupling capacitor needs its own short via, not a long thin track
 DECOUPLING = {"C8", "C338", "C363", "C365"}
 ZONE_OK = (("VDC", "In9.Cu"),)   # zones a route may cross (refilled around it)

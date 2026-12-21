@@ -15,7 +15,7 @@ pcb-router flow, otherwise follow the recommended setup-then-route plan).
 | 1. Board follows the schematic | `analysis/task-005/sync_board.py` | `check_board.py`: parts, footprints, symbol paths and every pad net against the netlist, plus KiCad DRC with schematic parity |
 | 2. Outline, stackup, net classes, length rules | `set_netclasses.py` (patterns in `netclasses.py`), `grow_outline.py`, `gen_length_rules.py` | `check_netclasses.py`: KiCad's resolved class against the expected one, no unused pattern; KiCad DRC (the skew rules; a tightened copy must fire on every byte) |
 | 3. Placement | `place_sockets.py` (sockets), `place_parked.py` (the added parts: power stage to targets, the rest by net anchors on a free-space raster) | courtyard DRC; `check_board.py` |
-| 4. Routing drafts | `route_bus.py` (the shared bus, extending Antmicro's copper); pcb-router's planes stage (`route.json`) taken by `apply_planes.py`; `route_local.py` (the added parts' signals, open plane-net pads); `route_bus.py --trim --all-nets` (dead stubs); power by hand | KiCad DRC against the baseline; `check_board.py` |
+| 4. Routing drafts | `route_bus.py` (the shared bus, extending Antmicro's copper); pcb-router's planes stage (`route.json`) taken by `apply_planes.py`; `route_local.py` (the added parts' signals, open plane-net pads); `route_bus.py --trim --all-nets` (dead stubs); `dimm_rails.py` (rail pours), checked by `rail_drop.py`; the rest of power by hand | KiCad DRC against the baseline; `check_board.py` |
 | 5. Length matching | a length report (pcb-router does none) | the UG583 rules |
 
 : Layout steps
@@ -145,6 +145,27 @@ the stored board is 66.9 MB. The working copy keeps its fills.
 - The other 60 MB is mostly Antmicro's footprint drawings on User.9
   (~680 lines per 0402 capacitor). They are library data, so they stay.
   Routing adds little (23k segments are 4 MB).
+
+## Power pours: check the drop, not the picture (2026-12-20)
+
+`dimm_rails.py` drew the DIMM rails on In8 and B.Cu, and the fills looked
+solid. `rail_drop.py` (a resistor grid from the fills) found 167 mV at 8 A
+on DDR2 against +-100 mV:
+
+- **A second layer only helps where it meets the first.** B.Cu touched In8
+  only at the socket pins, at the far end, so it carried almost nothing.
+  Stitch the layers along the run (a via every ~2.5 mm where the raster
+  has room): DDR2 167 -> 74 mV.
+- **A through-hole socket's pin field is a sieve** on every layer. A band
+  through it is several times worse than its outline suggests. A solid
+  strip beside the field helps more than more stitching (DDR2 74 -> 55 mV
+  with 3.5 mm below J20).
+- A pour widened where no current flows does nothing (DDR4's In4 west of
+  its column sat at one voltage). The drop map shows where current goes.
+- pcbnew's Python has no stackup accessor: read the copper thicknesses
+  from the file's `(stackup` block.
+- A through-hole pad with a thermal relief is not inside its fill polygon;
+  model its spokes, or the pin looks unconnected.
 
 ## pcbnew traps (all hit 2026-12-17 writing `sync_board.py`)
 

@@ -443,3 +443,57 @@ Still open (217 unconnected, KiCad DRC on the repo board):
   so an inner pour reaches their VDD pins; J18's are SMD on F.Cu.
 - **Board file 89.4 MB**, under GitHub's 100 MB limit, which more
   routing and refills will reach.
+
+### 2026-12-20: step 4, board without fills; DIMM rail pours
+
+- **Micro Architect: "follow all recommendations and continue"** - DIMM
+  rails as pours on two or more layers in parallel, load switches where
+  they are; the board committed without zone fills.
+- **Board file** (7ffe766): a git clean filter strips the zone fills
+  ([[layout-flow]]); the stored board is 66.9 MB, the working copy keeps
+  its fills. The rest is Antmicro's User.9 footprint drawings (library
+  data, kept).
+- **`dimm_rails.py`**: pours for VDD_DDR2/3/4 and VDD_DIMM (priority 40).
+  The switches' outputs cross in the left column, so each rail has its own
+  layers there (DDR4 In2/In4/In6, DDR3 In6/In8, DDR2 In2/In4/In6/In8/In9);
+  each band is In8 + B.Cu (+3V3 gives up In8 in the socket band; nothing
+  else of +3V3 or VDDQ was there). VDD_DIMM is an F.Cu pour from L11 to
+  the switch inputs and C351-C355. Vias are picked from the obstacle
+  raster: 6-9 per switch output, 14 for DDR4's layer change, 329 In8-B.Cu
+  stitching vias along the bands, and one beside each F.Cu rail pad
+  (J18's 26 VDD pins are SMD). Moved: C369, C370, R281 (DDR3) from under
+  the DDR2 pour into the J19/J20 gap. A `.kicad_dru` rule lets a rail pin
+  keep one thermal spoke (J20 pin 175).
+- **`rail_drop.py`**: DC drop from the fills (sheet per layer from the
+  stackup, via barrels at 0.02 mm plating, 8.0 A spread over the socket's
+  VDD pins, switch output at 0 V). Without stitching, B.Cu met In8 only at
+  the pins and carried almost nothing. With it:
+
+  | Rail | Worst pin at 8 A | Tolerance | Where the drop is |
+  |---|---|---|---|
+  | VDD_DDR2 | 54.7 mV | +-100 mV (1.8 V) | J20's pin field; first try (no stitching, band through the pins only) 167 mV |
+  | VDD_DDR3 | 46.9 mV | +-75 mV (1.5 V) | J19's pin field and the In8 column |
+  | VDD_DDR4 | 38.8 mV | +-60 mV (1.2 V) | the band; J18 is SMD, so its band is solid |
+
+  : DC drop of the DIMM rails from the switch to the socket pins
+
+  The band runs through the through-hole socket's own pin field, which
+  perforates both layers. Under 8 A the drops take 55-65 % of the VDD
+  tolerance before the regulator's own accuracy and ripple. **For the
+  Micro Architect:** sensing at the socket (a sense per socket, or a sense
+  mux), or the load switches next to the VDD pins with VDD_DIMM sensed at
+  the switch common point (the drop up to the switches is then inside the
+  loop).
+- `route_local.py --planes` re-joined the +3V3 pads the pours cut off
+  (J19/J20 SPD supply pins, R274, U55.4, R290, R314, R315, U50.8) and
+  U51's sense pin to the VDD_DIMM pour; REFIN_DDR3 re-routed after R281's
+  move. U59.4 (+3V3) found no path.
+- Unconnected 217 -> 119; DIMM VDD rails 124 -> 5 (VLDOIN of the VTT
+  regulators U52-U54, TP29, R284); clearance 8, shorts 5, courtyards 16,
+  skew 111 unchanged; dangling tracks 1 (the A.CA0 arc);
+  `check_board.py` PASS.
+
+Still open: VDC (14) and +2V5_AUX (9) feeds; VTT_DDR3/4 (14) and VPP_DDR4
+(7), with the VTT regulators 40-60 mm from the sockets (placement review of
+2026-12-18); U51's power loop and the 12 V nets (20); 36 signal
+connections, 11 plane-net pads and U59.4 by hand.
