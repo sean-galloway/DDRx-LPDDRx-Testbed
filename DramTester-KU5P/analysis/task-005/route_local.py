@@ -51,7 +51,7 @@ REGION = (99.5, 69.0, 266.0, 203.5)
 LAYERS = ("F.Cu", "In2.Cu", "In4.Cu", "In6.Cu", "In9.Cu", "B.Cu")
 LAYER_COST = (2.0, 1.0, 1.0, 1.0, 3.0, 2.0)
 WIDTH = 0.1                      # every netclass's track width
-LIMIT = 1_000_000                # A* expansions per search (a hopeless one stops)
+LIMIT = 3_000_000                # A* expansions per search (a hopeless one stops)
 BAD = ap.BAD + ("items_not_allowed", "via_dangling")
 
 SKIP = re.compile(
@@ -245,7 +245,8 @@ def islands(B: rb.Board, net: str) -> list[tuple[list, set]]:
     return out
 
 
-def route_net(B: rb.Board, net: str, log: list[str], reaches=(8.0, 25.0, 80.0)):
+def route_net(B: rb.Board, net: str, log: list[str], reaches=(8.0, 25.0, 80.0),
+              k: int = rb.NARROW, width: float = WIDTH):
     code = B.b.GetNetcodeFromNetname(net)
     parts = islands(B, net)
     if len(parts) < 2:
@@ -273,7 +274,7 @@ def route_net(B: rb.Board, net: str, log: list[str], reaches=(8.0, 25.0, 80.0)):
                 continue
             for margin in (3.0, 10.0):
                 box = rb.box_around(src, dst, margin)
-                path = rb.astar(B, code, rb.NARROW, src, dst, box, (True,) * len(LAYERS), LIMIT)
+                path = rb.astar(B, code, k, src, dst, box, (True,) * len(LAYERS), LIMIT)
                 if path:
                     break
             if path:
@@ -284,13 +285,13 @@ def route_net(B: rb.Board, net: str, log: list[str], reaches=(8.0, 25.0, 80.0)):
             continue
         segs, vias = rb.path_to_copper(path)
         vias = list(dict.fromkeys(vias))
-        if net in PLANE_NETS:
+        if net in PLANE_NETS or width != WIDTH:
             ln = sum(math.hypot(bx - ax, by - ay) for _, ax, ay, bx, by in segs)
             who = ",".join(f"{p.GetParentFootprint().GetReference()}.{p.GetNumber()}" for p in pads)
             log.append(f"{net}: {who} joined, {ln:.1f} mm, {len(vias)} vias")
-        B.add_new_copper(code, segs, [], WIDTH / 2)
-        B.add_new_copper(code, [], vias, WIDTH / 2)
-        segs_all += [(s, WIDTH) for s in segs]
+        B.add_new_copper(code, segs, [], width / 2)
+        B.add_new_copper(code, [], vias, width / 2)
+        segs_all += [(s, width) for s in segs]
         vias_all += vias
         tree |= set(path) | dst
     return (segs_all, vias_all) if segs_all or vias_all else None
@@ -320,8 +321,22 @@ def main() -> int:
     a.add_argument("--planes", action="store_true",
                    help=f"join the open pads of {', '.join(PLANE_NETS)} to their plane copper "
                         "within 25 mm (decoupling capacitors excepted)")
+    a.add_argument("--power", action="store_true",
+                   help="feed the nets given by --nets (power ones too) with --width tracks, "
+                        "searching up to 160 mm")
+    a.add_argument("--width", type=float, default=0.6, help="--power track width, mm")
+    a.add_argument("--clearance", type=float, default=0.1,
+                   help="--power net's class clearance, mm (12V: 0.2)")
+    a.add_argument("--via-cost", type=float, default=None,
+                   help="--power: grid steps a via costs (route_bus default 30)")
     args = a.parse_args()
     setup()
+    if args.power:
+        # the wide raster keeps a track of this width and clearance off everything;
+        # it is painted with route_bus's 0.1 mm clearance plus HALF
+        rb.HALF = (rb.HALF[0], args.width / 2 + max(0.0, args.clearance - rb.CLR))
+        if args.via_cost is not None:
+            rb.VIA_COST = args.via_cost
     t0 = time.time()
     B = rb.Board(BOARD)
     print(f"zones and rule areas painted: {paint_areas(B)} outlines, "
@@ -330,14 +345,16 @@ def main() -> int:
     base = rb.unconnected(B.b)
     nets = sorted({p.GetNetname() for f in B.b.GetFootprints() for p in f.Pads()
                    if p.GetNetname() and re.search(args.nets, p.GetNetname())
-                   and ((p.GetNetname() in PLANE_NETS) if args.planes
-                        else not SKIP.search(p.GetNetname()))})
-    reaches = (8.0, 25.0) if args.planes else (8.0, 25.0, 80.0)
+                   and (args.power or ((p.GetNetname() in PLANE_NETS) if args.planes
+                                       else not SKIP.search(p.GetNetname())))})
+    reaches = (8.0, 25.0) if args.planes else (8.0, 25.0, 80.0, 160.0) if args.power \
+        else (8.0, 25.0, 80.0)
+    k, width = (rb.WIDE, args.width) if args.power else (rb.NARROW, WIDTH)
     log: list[str] = []
     done = {}
     for n in nets:
         t1 = time.time()
-        r = route_net(B, n, log, reaches)
+        r = route_net(B, n, log, reaches, k, width)
         if r:
             done[n] = r
         if time.time() - t1 > 5:

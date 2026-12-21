@@ -497,3 +497,19 @@ Still open: VDC (14) and +2V5_AUX (9) feeds; VTT_DDR3/4 (14) and VPP_DDR4
 (7), with the VTT regulators 40-60 mm from the sockets (placement review of
 2026-12-18); U51's power loop and the 12 V nets (20); 36 signal
 connections, 11 plane-net pads and U59.4 by hand.
+
+### 2026-12-20: step 4, VDC feed
+
+- **Micro Architect: "do the recommended"**. DIMM rails: kept as drawn
+  (sockets' VDD pins have no room beside them for the switches; sensing at
+  the socket is a schematic change, left for later). VDC and +2V5_AUX: feed
+  by track.
+- `route_local.py --power` (wide tracks, class clearance) joined only R322
+  for VDC in 23 min: the socket band (rail pours on In8/B.Cu, the bus on
+  the inner layers) leaves no 0.6 mm path. So VDC goes round the band as a
+  4.5 mm In9 strip (`dimm_rails.py`): up the right edge, along the top edge
+  under the DDR5 socket (SMD), down the left column to U51's input.
+  VDC 14 -> 1 (C344: no via room within 2.5 mm).
+- +2V5_AUX (9): no 0.25 mm path in 25 min; for hand routing.
+- Unconnected 119 -> 106; DRC otherwise as before (clearance 12, shorts 5,
+  courtyards 16); `check_board.py` PASS; rail drops unchanged.

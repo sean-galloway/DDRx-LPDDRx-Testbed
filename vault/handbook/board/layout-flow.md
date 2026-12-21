@@ -167,6 +167,13 @@ on DDR2 against +-100 mV:
 - A through-hole pad with a thermal relief is not inside its fill polygon;
   model its spokes, or the pin looks unconnected.
 
+- A long power feed across a routed board: the grid router takes tens of
+  minutes to say "no path". Look at the free layers first and draw a
+  strip round the obstacle (VDC: an In9 strip round the socket band).
+- New vias of a wide-clearance class (12V, 0.2 mm) need that clearance
+  checked against the 0.1 mm raster: sample two rings of 16 points;
+  one ring of 8 missed a diagonal track.
+
 ## pcbnew traps (all hit 2026-12-17 writing `sync_board.py`)
 
 - `BOARD.Remove()` on many footprints breaks the SWIG bindings: about 200

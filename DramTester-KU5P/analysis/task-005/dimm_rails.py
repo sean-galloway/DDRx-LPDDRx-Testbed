@@ -44,6 +44,18 @@ Made room for: U59's +3V3 via at (105.4, 109.95) cut DDR2's In8 neck
 R281 (VDD_DDR3 to REFIN_DDR3) sat below J20, under the DDR2 pour; moved to
 the J19/J20 gap, in DDR3's pour.
 
+VDC feed (Micro Architect, 2026-12-20: "do the recommended" - a track feed):
+U51's input (C339-C345, R267, U51.21-25, top left) is cut off from the VDC
+plane (In9, x >= 145, below the sockets) by the socket band: rail pours on
+In8/B.Cu, the bus on In2/In4/In6/In9, pin fields on F.Cu. route_local.py
+--power found no 0.6 mm path in 23 min (only R322). So the feed is a 4.5 mm
+strip on In9 instead, round the band: up the right edge (x 258.6-264.6) from
+the VDC plane, along the top edge (y 70-74.4, under the DDR5 socket, which is
+SMD) and down the left column to U51 (~1.3 A at 12 V; not yet checked with
+rail_drop.py). 12V class clearance 0.2 mm; the pads get vias as the rails'
+do, kept 0.2 mm off other nets. +2V5_AUX: route_local.py --power at 0.25 mm
+found no path in 25 min; left for hand routing.
+
 Run with KiCad's python: /usr/bin/python3 dimm_rails.py [--write]
 Without --write the result goes to route-out/rails.kicad_pcb. Re-running
 replaces the zones and all copper on the four rail nets, U51's sense track
@@ -57,6 +69,7 @@ import sys
 from pathlib import Path
 
 import pcbnew
+from matplotlib.path import Path as MPath
 
 import apply_planes as ap
 import route_bus as rb
@@ -75,6 +88,8 @@ def rect(x0: float, y0: float, x1: float, y1: float) -> list[tuple[float, float]
 
 
 # (net, layers, outline in mm, priority)
+VDC_STRIP = [(258.6, 101.0), (264.6, 101.0), (264.6, 70.0), (100.6, 70.0), (100.6, 84.3),
+             (112.6, 84.3), (112.6, 74.4), (258.6, 74.4)]
 DDR2_STRIP = [(104.6, 107.25), (106.2, 107.25), (106.2, 109.7), (113.5, 109.7), (113.5, 113.0),
               (104.6, 113.0)]
 ZONES = [
@@ -107,7 +122,10 @@ ZONES = [
                                (113.6, 109.7), (113.6, 104.75), (200.0, 104.75),
                                (200.0, 116.5), (113.6, 116.5), (113.6, 113.0), (104.6, 113.0)], PRIO),
     ("VDD_DDR2", ("B.Cu",), rect(113.7, 104.75, 200.0, 116.5), PRIO),
+    # VDC to U51 round the socket band, on In9 (over Antmicro's VDC pour, 27)
+    ("VDC", ("In9.Cu",), VDC_STRIP, 28),
 ]
+ZONE_CLR = {"VDC": 0.2}          # mm: the 12V class (default 0.15)
 
 
 # (net, region x0, y0, x1, y1, vias, min pitch mm): picked from route_bus.py's
@@ -146,6 +164,14 @@ def clear_old(b) -> tuple[int, int]:
     for z in zs:
         b.Delete(z)
     ts = [t for t in b.GetTracks() if t.GetNetname() in RAILS]
+    # VDC copper this script put in its strip (no VDC there before it, above y 99.5)
+    strip = MPath(VDC_STRIP)
+    for t in b.GetTracks():
+        if t.GetNetname() != "VDC":
+            continue
+        ends = [t.GetPosition()] if t.Type() == pcbnew.PCB_VIA_T else [t.GetStart(), t.GetEnd()]
+        if all(rb.mm(q.y) < 99.5 and strip.contains_point((rb.mm(q.x), rb.mm(q.y))) for q in ends):
+            ts.append(t)
     for t in ts:
         b.Delete(t)
     return len(zs), len(ts)
@@ -197,7 +223,7 @@ def add_zone(b, net: str, layers, pts, prio: int, k: int) -> None:
     z.SetAssignedPriority(prio)
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)   # SMD solid, through-hole thermal
     z.SetMinThickness(pcbnew.FromMM(0.25))
-    z.SetLocalClearance(pcbnew.FromMM(0.15))
+    z.SetLocalClearance(pcbnew.FromMM(ZONE_CLR.get(net, 0.15)))
     z.SetThermalReliefGap(pcbnew.FromMM(0.3))
     z.SetThermalReliefSpokeWidth(pcbnew.FromMM(0.5))
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
@@ -247,10 +273,19 @@ def in_fill(b, net: str, x: float, y: float) -> bool:
     return False
 
 
-def via_free(B: rb.Board, code: int, x: float, y: float) -> bool:
-    i, j = rb.cell(x, y)
-    v = B.via.o[0, j, i]
-    return v == 0 or v == code
+def via_free(B: rb.Board, code: int, x: float, y: float, extra: float = 0.0) -> bool:
+    """A via fits at (x, y); extra mm of clearance past route_bus's (the 12V class's 0.2)."""
+    pts = [(x, y)]
+    if extra > 0:
+        pts += [(x + r * math.cos(a), y + r * math.sin(a))
+                for r in (extra / 2, extra + rb.MARGIN)
+                for a in (k * math.pi / 8 for k in range(16))]
+    for px, py in pts:
+        i, j = rb.cell(px, py)
+        v = B.via.o[0, j, i]
+        if v not in (0, code):
+            return False
+    return True
 
 
 def path_free(B: rb.Board, code: int, ax: float, ay: float, bx: float, by: float) -> bool:
@@ -312,7 +347,7 @@ def join_pads(b, B: rb.Board, log: list[str]) -> None:
     """A via beside each F.Cu rail pad the pours missed, in the rail's fill."""
     b.BuildConnectivity()
     conn = b.GetConnectivity()
-    for net in RAILS[1:]:
+    for net in RAILS[1:] + ("VDC",):
         code = b.GetNetcodeFromNetname(net)
         pads = [p for f in b.GetFootprints() for p in f.Pads() if p.GetNetname() == net]
         groups: list[list] = []
@@ -331,7 +366,7 @@ def join_pads(b, B: rb.Board, log: list[str]) -> None:
                 continue
             cx, cy = rb.mm(p.GetPosition().x), rb.mm(p.GetPosition().y)
             for x, y in spots(snap(cx), snap(cy), JOIN_REACH):
-                if via_free(B, code, x, y) and path_free(B, code, cx, cy, x, y) and in_fill(b, net, x, y):
+                if via_free(B, code, x, y, ZONE_CLR.get(net, rb.CLR) - rb.CLR) and path_free(B, code, cx, cy, x, y) and in_fill(b, net, x, y):
                     add_via(b, net, x, y)
                     add_track(b, net, cx, cy, x, y, JOIN_W)
                     B.add_new_copper(code, [], [(x, y)], VIA_D / 2)
