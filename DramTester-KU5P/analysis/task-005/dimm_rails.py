@@ -47,7 +47,9 @@ the J19/J20 gap, in DDR3's pour.
 Power strip (stretch_board.py, place_strip.py; 2026-12-20): pours for U51's
 switch node, VPP_DDR4 (U58 to J18's left-end pins), VTT_DDR3 (U53 to J19's
 left-end pins), the +2V5_AUX feed up the strip on In4, and VDD_DDR3 on In8 to
-U53's VLDOIN; then a GND via beside each GND pad the pours cut off.
+U53's VLDOIN; then a GND via beside each GND pad the pours cut off. U52
+(VTT_DDR4) on B.Cu under J18 (2026-12-21): a VTT_DDR4 B.Cu pour over its
+output pins, capacitors and the vias in J18.77, and FIXED (its VLDOIN via).
 
 VDC feed (Micro Architect, 2026-12-20: "do the recommended" - a track feed):
 U51's input (C339-C345, R267, U51.21-25, top left) is cut off from the VDC
@@ -146,6 +148,11 @@ ZONES = [
                              (120.5, 96.25), (105.6, 96.25)], PRIO + 2),
     # VDD_DDR3 on In8 west to U53's VLDOIN and R281
     ("VDD_DDR3", ("In8.Cu",), rect(103.0, 96.9, 109.5, 102.2), PRIO - 2),
+    # U52 (B.Cu under J18, place_strip.py): its VO and VOSNS pins, the three VTT
+    # capacitors and the two vias in J18.77, cut out of VDD_DDR4's B.Cu pour
+    ("VTT_DDR4", ("B.Cu",), [(181.5, 84.1), (185.0, 84.1), (185.0, 85.2), (183.9, 85.2),
+                             (183.9, 86.7), (182.0, 86.7), (182.0, 85.2), (181.5, 85.2)],
+     PRIO + 2),
 ]
 ZONE_CLR = {"VDC": 0.2}          # mm: the 12V class (default 0.15)
 
@@ -177,6 +184,10 @@ JOIN_REACH = 2.5                 # mm, pad to its via
 JOIN_W = 0.15                    # mm, within route_bus's WIDE raster (half 0.074 + margin)
 # (net, x, y): a via to take away, with the track that only fed it
 REMOVE = [("+3V3", 105.4, 109.95)]
+# rail copper this script keeps putting back after clear_old: U52's VLDOIN (U52.2, B.Cu
+# under J18), boxed in by its REFIN track and the VTT_DDR4 pour, to In8 by a via
+# (net, via x, y, track end x, y, width)
+FIXED = [("VDD_DDR4", 181.7, 85.65, 181.7, 86.4, 0.2)]
 # ref: (x, y, degrees), from below J20 (DDR2's pour) to the J19/J20 gap (DDR3's)
 MOVES = {"C370": (174.5, 103.3, 0.0), "C369": (177.0, 103.3, 0.0)}   # R281: place_strip.py
 
@@ -477,6 +488,9 @@ def build(out: Path) -> dict[str, int]:
     if nz or nv:
         print(f"replaced {nz} zones and {nv} rail tracks and vias of an earlier run")
     log = make_room(b)
+    for net, vx, vy, tx, ty, w in FIXED:
+        add_via(b, net, vx, vy)
+        add_track(b, net, vx, vy, tx, ty, w, pcbnew.B_Cu)
     for k, (net, layers, pts, prio) in enumerate(ZONES):
         add_zone(b, net, layers, pts, prio, k)
     nets = sorted({p.GetNetname() for r in MOVES for p in b.FindFootprintByReference(r).Pads()})

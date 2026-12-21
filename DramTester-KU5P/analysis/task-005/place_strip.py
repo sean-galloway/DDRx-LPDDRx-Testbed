@@ -11,7 +11,11 @@ the parts that were parked far from what they serve (first-pass placement,
 - U58 (the VPP_DDR4 switch, at x 162) and C385 beside J18's VPP pins (its
   left end); R274 out of the VPP pour's way;
 - U53 (VTT_DDR3) and its REFIN divider, pull-ups and VTT capacitors beside
-  J19's left-end VTT pins (U53 was 15 mm below the sockets, R281 54 mm off).
+  J19's left-end VTT pins (U53 was 15 mm below the sockets, R281 54 mm off);
+- U52 (VTT_DDR4) and its parts on B.Cu under J18, between its two VTT pins
+  (x 183.65, mid-socket; U52 was 65 mm west, 33-37 mm below). Micro Architect, 2026-12-21:
+  "accept a via in the socket pad" - two vias in J18.77, and an F.Cu link
+  under the socket body to J18.221 (LINKS).
 
 Copper on a moved part's pads is deleted (route_bus.trim_stubs cleans up);
 route_local.py re-routes the signals, dimm_rails.py draws the pours (VPP,
@@ -60,10 +64,45 @@ PLACE = {
     "C366": (110.8, 98.7, 0.0, "F"),    # REFIN
     "R283": (101.2, 95.4, 0.0, "F"),    # PG pull-up
     "R299": (101.2, 96.8, 0.0, "F"),    # EN pull-up
+    # VTT_DDR4, B.Cu under J18 (rot 270: pins 1-5 REFIN, VLDOIN, VO, PGND, VOSNS
+    # along the top row y 86.4, x 181.2-183.2; 6-10 REFOUT, EN, GND, PGOOD, VIN at y 89.2).
+    # The footprint's four thermal vias clear CK_N's In2 escape (x + y = 271.7) by 0.25 mm
+    # at this spot; at x 182.9 two of them landed on it. They are inside J18's courtyard
+    # (DRC pth_inside_courtyard x4, accepted: J18 is SMD, its own VDD vias are there too).
+    "U52": (182.2, 87.8, 270.0, "B"),
+    "C363": (181.85, 84.0, 90.0, "B"),  # VTT pads at y 84.48, in the VTT_DDR4 B.Cu pour
+    "C364": (182.9, 84.0, 90.0, "B"),
+    "C365": (184.4, 84.0, 90.0, "B"),
+    "R278": (179.4, 83.5, 0.0, "B"),    # VDD_DDR4 - REFIN (REFIN pads all at x 179.88)
+    "R279": (179.4, 84.6, 180.0, "B"),  # REFIN - GND
+    "C358": (179.4, 85.7, 180.0, "B"),  # REFIN
+    "C359": (183.2, 90.8, 270.0, "B"),  # REFOUT (VREF_DDR4) at y 90.32
+    "R280": (181.7, 90.8, 90.0, "B"),   # PGOOD pull-up (PGOOD at y 90.32, +3V3 at 91.28)
+    "C360": (180.6, 90.8, 270.0, "B"),  # VIN (+3V3 at y 90.32)
 }
 # the TPS51200's VTTGND pin sits between its two VTT pins, inside the VTT pour:
 # a stub to the exposed pad (pin 11)
-GND_STUBS = [("U53", "4")]
+GND_STUBS = [("U53", "4"), ("U52", "4"), ("U52", "8")]
+# fixed copper for U52 (net, layer, points or a via, width): J18.77/221 and U52's
+# local joins and escape vias; route_local.py routes REFOUT, EN and VIN on from them. U52's VLDOIN via is a
+# rail net's: dimm_rails.py (FIXED) puts it in, since it re-makes all VDD_DDR4 copper
+LINKS = [
+    ("VTT_DDR4", "via", [(183.65, 85.05)], 0.0),           # in J18.77 (y 84.8-86.6)
+    ("VTT_DDR4", "via", [(183.65, 85.6)], 0.0),
+    ("VTT_DDR4", "F.Cu", [(183.65, 85.6), (183.65, 90.3)], 0.3),   # J18.77 - J18.221
+    ("/Supply/DIMM VTT VREF/REFIN_DDR4", "B.Cu",
+     [(179.88, 83.5), (179.88, 85.7), (181.2, 85.7), (181.2, 86.4)], 0.15),
+    ("VREF_DDR4", "B.Cu", [(183.2, 89.2), (183.2, 90.32)], 0.15),
+    # escape vias (route_local.py cannot drop a via inside VDD_DDR4's B.Cu/In8 outline):
+    # clear of every inner-layer track, the J18 pads and the F.Cu link
+    ("VREF_DDR4", "via", [(183.0, 90.32)], 0.0),
+    ("VREF_DDR4", "B.Cu", [(183.2, 90.32), (183.0, 90.32)], 0.15),
+    ("VTT_DDR4_EN", "B.Cu", [(182.7, 89.2), (182.7, 89.7), (182.5, 89.9), (182.5, 90.65)], 0.1),
+    ("VTT_DDR4_EN", "via", [(182.5, 90.65)], 0.0),
+    ("VTT_DDR4_PG", "B.Cu", [(181.7, 89.2), (181.7, 90.32)], 0.15),
+    ("+3V3", "B.Cu", [(181.2, 89.2), (181.2, 91.28), (181.7, 91.28)], 0.15),
+    ("+3V3", "B.Cu", [(181.2, 90.32), (180.6, 90.32)], 0.15),
+]
 
 
 def v(x: float, y: float) -> pcbnew.VECTOR2I:
@@ -104,7 +143,7 @@ def place(b, log: list[str]) -> set[str]:
 CONFLICT = {"shorting_items", "clearance", "hole_clearance", "hole_to_hole", "tracks_crossing"}
 
 
-def clear_conflicts(b, log: list[str]) -> set[str]:
+def clear_conflicts(b, log: list[str], fixed: set[str]) -> set[str]:
     """Other nets' tracks and vias that KiCad's DRC finds against a placed part's pads
     are deleted, for re-routing round the part."""
     tmp = OUT.with_name("strip_check.kicad_pcb")
@@ -112,6 +151,7 @@ def clear_conflicts(b, log: list[str]) -> set[str]:
     ap.with_rules(tmp)
     rep = ap.drc(tmp)
     placed = {p.m_Uuid.AsString() for ref in PLACE for p in b.FindFootprintByReference(ref).Pads()}
+    placed |= fixed
     bad: set[str] = set()
     for v in rep.get("violations", []):
         if v["type"] not in CONFLICT:
@@ -137,14 +177,104 @@ def gnd_stubs(b, log: list[str]) -> None:
             continue                  # an earlier run's stub
         ep = min((p for p in f.Pads() if p.GetNumber() == "11"),
                  key=lambda p: (p.GetPosition() - pin.GetPosition()).EuclideanNorm())
+        P, E = pin.GetPosition(), ep.GetPosition()
         t = pcbnew.PCB_TRACK(b)
-        t.SetStart(pin.GetPosition())
-        t.SetEnd(pcbnew.VECTOR2I(ep.GetPosition().x, pin.GetPosition().y))
+        t.SetStart(P)                 # straight in, along the pin's own axis
+        t.SetEnd(pcbnew.VECTOR2I(E.x, P.y) if abs(E.x - P.x) > abs(E.y - P.y)
+                 else pcbnew.VECTOR2I(P.x, E.y))
         t.SetWidth(pcbnew.FromMM(0.2))
-        t.SetLayer(pcbnew.F_Cu)
+        t.SetLayer(pcbnew.B_Cu if f.IsFlipped() else pcbnew.F_Cu)
         t.SetNet(pin.GetNet())
         b.Add(t)
         log.append(f"{ref}.{num}: GND stub to the exposed pad")
+
+
+def links(b, log: list[str]) -> set[str]:
+    """LINKS, each unless an earlier run put it there (same net, same spot). Returns the
+    ids of all LINKS copper on the board, for clear_conflicts."""
+    ids: set[str] = set()
+    n = 0
+    for net, kind, pts, w in LINKS:
+        code = b.GetNetcodeFromNetname(net)
+        if kind == "via":
+            q = v(*pts[0])
+            if any(t.Type() == pcbnew.PCB_VIA_T and t.GetNetCode() == code and
+                   t.GetPosition() == q for t in b.GetTracks()):
+                ids |= {t.m_Uuid.AsString() for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T
+                        and t.GetNetCode() == code and t.GetPosition() == q}
+                continue
+            t = pcbnew.PCB_VIA(b)
+            t.SetPosition(q)
+            t.SetWidth(pcbnew.FromMM(rb.VIA_D))
+            t.SetDrill(pcbnew.FromMM(rb.VIA_DRILL))
+            t.SetViaType(pcbnew.VIATYPE_THROUGH)
+            t.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+            t.SetNet(b.FindNet(net))
+            b.Add(t)
+            n += 1
+            ids.add(t.m_Uuid.AsString())
+            continue
+        layer = b.GetLayerID(kind)
+        for a, c in zip(pts, pts[1:]):
+            A, C = v(*a), v(*c)
+            old = [t for t in b.GetTracks() if t.Type() != pcbnew.PCB_VIA_T and
+                   t.GetNetCode() == code and t.GetLayer() == layer and
+                   {(t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y)} ==
+                   {(A.x, A.y), (C.x, C.y)}]
+            if old:
+                ids |= {t.m_Uuid.AsString() for t in old}
+                continue
+            t = pcbnew.PCB_TRACK(b)
+            t.SetStart(A)
+            t.SetEnd(C)
+            t.SetWidth(pcbnew.FromMM(w))
+            t.SetLayer(layer)
+            t.SetNet(b.FindNet(net))
+            b.Add(t)
+            n += 1
+            ids.add(t.m_Uuid.AsString())
+    log.append(f"U52 links: {n} tracks and vias added")
+    return ids
+
+
+U52_BOX = (178.3, 82.9, 185.1, 92.5)   # the group under J18
+
+
+def dead_copper(b, nets: set[str], fixed: set[str], log: list[str]) -> None:
+    """Copper of a moved part's net that reaches no pad (an old route between vias, which
+    trim_stubs leaves: its ends are on vias), and vias of those nets in U52_BOX that no
+    track of the net ends on (an old route's via under a new track's body)."""
+    b.BuildConnectivity()
+    conn = b.GetConnectivity()
+    x0, y0, x1, y1 = U52_BOX
+    ends: dict[int, set] = {}
+    for t in b.GetTracks():
+        if t.Type() != pcbnew.PCB_VIA_T:
+            ends.setdefault(t.GetNetCode(), set()).update(
+                {(t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y)})
+    padded: dict[str, bool] = {}      # item id -> its connected group holds a pad
+    dead = []
+    for t in b.GetTracks():
+        if t.GetNetname() not in nets or t.m_Uuid.AsString() in fixed:
+            continue
+        q = t.GetPosition()
+        if t.Type() == pcbnew.PCB_VIA_T and x0 < rb.mm(q.x) < x1 and y0 < rb.mm(q.y) < y1 and \
+                (q.x, q.y) not in ends.get(t.GetNetCode(), set()):
+            dead.append(t)            # no track of its net ends on it: not a route's via
+            continue
+        tid = t.m_Uuid.AsString()
+        if tid not in padded:
+            group = conn.GetConnectedItems(t)
+            has = any(i.Type() == pcbnew.PCB_PAD_T for i in group)
+            for i in group:
+                padded[i.m_Uuid.AsString()] = has
+            padded[tid] = has
+        if not padded[tid]:
+            dead.append(t)
+    gone = len(dead)
+    for t in dead:
+        b.Delete(t)
+    log.append(f"dead copper on the moved parts' nets: {gone} tracks and vias deleted")
 
 
 def main() -> int:
@@ -155,10 +285,13 @@ def main() -> int:
     before = rb.unconnected(b)
     log: list[str] = []
     nets = place(b, log)
-    nets |= clear_conflicts(b, log)
+    fixed = links(b, log)
+    nets |= clear_conflicts(b, log, fixed)
     gnd_stubs(b, log)
     nd, ns = rb.trim_stubs(b, sorted(nets), log)
     log.append(f"stubs on the moved parts' nets: {nd} deleted, {ns} shortened")
+    dead_copper(b, {p.GetNetname() for r in PLACE for p in b.FindFootprintByReference(r).Pads()}
+                - {"", "GND", "+3V3", "VDD_DIMM", "VDD_DDR2", "VDD_DDR3", "VDD_DDR4"}, fixed, log)
     log.append(f"unconnected (KiCad ratsnest): {before} -> {rb.unconnected(b)}")
     for line in log:
         print("  " + line)

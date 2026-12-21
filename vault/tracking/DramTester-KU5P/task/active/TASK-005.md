@@ -554,3 +554,34 @@ Still open (80): +2V5_AUX to the I2C buffer U50 and J18.284 (8), VTT_DDR4
 (6), +3V3 (7, the switches' pin 4 among them), the U51 pins VDD5 and EN3
 and REFIN_DDR3/CT_DDR2 (boxed in), DDR5 VIN_BULK and DDR4_12V (6),
 the I2C/SPD and interlock signals.
+
+### 2026-12-21: step 4, U52 (VTT_DDR4) under J18
+
+- **Micro Architect: "accept a via in the socket pad".** `place_strip.py`
+  puts U52 and its parts on B.Cu under J18, between its two VTT pins
+  (J18.77/221, x 183.65): U52 at (182.2, 87.8), the three VTT capacitors
+  (C363-C365), the REFIN divider and capacitor (R278, R279, C358), the
+  VREF capacitor C359, the PGOOD pull-up R280 and the VIN capacitor C360
+  (U52 was 65 mm west of the pins and 33-37 mm below them). Two vias in J18.77 and an F.Cu link under
+  the socket body to J18.221; `dimm_rails.py` adds a VTT_DDR4 B.Cu pour over
+  U52's VO/VOSNS pins, the capacitors and the vias, and U52's VLDOIN via.
+- U52's footprint has four thermal vias. At x 182.9 two landed on CK_N's
+  In2 escape and the conflict clearing deleted CK_P/CK_N copper; at x 182.2
+  they clear it by 0.25 mm and no signal copper was touched (skew 111
+  unchanged). They are inside J18's courtyard: DRC `pth_inside_courtyard`
+  x4, accepted (J18 is SMD; its VDD vias are there too).
+- VREF_DDR4 and VTT_DDR4_EN start from escape vias the script places
+  (`route_local.py` cannot drop a via inside the VDD_DDR4 outline), then
+  `route_local.py` routes them; +3V3 to U52.10 by `--planes` (21.2 mm).
+  The old REFIN_DDR4/VREF routes (vias at both ends, so not dangling) are
+  deleted as copper with no pad in its group (207 items).
+- Unconnected 80 -> 71; U52's nets complete. DRC otherwise as before
+  (clearance 8, shorts 5, courtyards 16, skew 111, dangling 1: the A.CA0
+  arc); `check_board.py` PASS. Rail drops at 8 A: DDR2 51.0 mV, DDR3
+  50.7 mV, DDR4 36.0 mV (34.3 before: U52 takes part of the B.Cu pour;
+  60 % of +-60 mV).
+
+Still open (71): +2V5_AUX to U50 and J18.284 (8), +3V3 (7, the switches'
+pin 4 among them), LSPD_SCL/SDA and LSPD_2V5_SCL (8), VIN_BULK and
+DDR4_12V (6), VDDQ (3), DDR4_PRESENCE (3), the interlock nets, the U51
+pins VDD5 and EN3, REFIN_DDR3 and CT_DDR2 (boxed in).

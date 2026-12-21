@@ -194,6 +194,23 @@ zone and Edge.Cuts vertices move, and the copper stays valid.
 - A placement script must skip parts already in place, or a re-run strips
   the copper routed to them since.
 
+## A part under an SMD socket (U52, 2026-12-21)
+
+- Check the footprint for through-holes before choosing the spot: U52's
+  exposed pad carries four thermal vias, and the inner-layer escapes of the
+  socket's pins (CK_N on In2 here) run under the socket body. The first spot
+  put two holes on CK_N; DRC-based conflict clearing then deleted CK copper.
+  Fit the holes between the escapes instead (here a 0.7 mm move).
+- `route_local.py` paints other nets' zone outlines as obstacles, so a pin
+  inside a rail pour's outline (B.Cu and In8 under J18) gets "no path": give
+  it an escape via by script, at a spot clear of every layer's copper, and
+  route on from the via.
+- An old route whose two ends are vias is not dangling, so `trim_stubs`
+  leaves it after its part moves. Delete copper whose connected group holds
+  no pad (`GetConnectedItems`, not `GetConnectedPads`: the latter is only
+  what the item touches). A via that no track of its net ends on, under a
+  new track's body, is an old route's via too.
+
 ## pcbnew traps (all hit 2026-12-17 writing `sync_board.py`)
 
 - `BOARD.Remove()` on many footprints breaks the SWIG bindings: about 200
