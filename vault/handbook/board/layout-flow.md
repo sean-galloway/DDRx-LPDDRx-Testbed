@@ -211,6 +211,23 @@ zone and Edge.Cuts vertices move, and the copper stays valid.
   what the item touches). A via that no track of its net ends on, under a
   new track's body, is an old route's via too.
 
+## When the grid router says "no path" (+2V5_AUX, 2026-12-21)
+
+- Before a long `--power` search, ask why. `route_local.py --power` tries
+  reaches up to 160 mm for every island and printed nothing for 20 min;
+  `--reach 8` answers in 2 min when the islands are near the net.
+- A pour's fill can be in pieces. A signal track or a row of vias across a
+  narrow rail strip cuts it (MASTER_n on In4 cut 4.6 mm off the top of the
+  +2V5_AUX strip): a link into the cut piece is copper on the net and still
+  unconnected. Check `GetFilledPolysList(layer).OutlineCount()` and which
+  piece the link lands in; land on a pad the main piece feeds instead.
+- Read the raster, not the picture: print the via raster and each layer's
+  track raster around the pad (free = 0 or the net's code). Over the DDR5
+  bus fanout (In2/In6/In9/B.Cu all used) almost no cell takes a via, and
+  thin local tracks routed earlier (WA_VCCO_DDR2, VDDQ, GND stubs) can wall
+  a pad group off on F.Cu. The grid A* does not shove; KiCad's interactive
+  router does, so that is hand work, or a rip-up of the walling nets.
+
 ## pcbnew traps (all hit 2026-12-17 writing `sync_board.py`)
 
 - `BOARD.Remove()` on many footprints breaks the SWIG bindings: about 200

@@ -329,6 +329,8 @@ def main() -> int:
                    help="--power net's class clearance, mm (12V: 0.2)")
     a.add_argument("--via-cost", type=float, default=None,
                    help="--power: grid steps a via costs (route_bus default 30)")
+    a.add_argument("--reach", type=float, nargs="+", default=None,
+                   help="search reaches, mm (default 8 25 80; 8 25 with --planes; 8 25 80 160 with --power)")
     args = a.parse_args()
     setup()
     if args.power:
@@ -341,7 +343,7 @@ def main() -> int:
     B = rb.Board(BOARD)
     print(f"zones and rule areas painted: {paint_areas(B)} outlines, "
           f"edge shapes: {paint_edges(B)}, wide-clearance items: {paint_wide_clearance(B)} "
-          f"({time.time() - t0:.0f} s)")
+          f"({time.time() - t0:.0f} s)", flush=True)
     base = rb.unconnected(B.b)
     nets = sorted({p.GetNetname() for f in B.b.GetFootprints() for p in f.Pads()
                    if p.GetNetname() and re.search(args.nets, p.GetNetname())
@@ -349,6 +351,8 @@ def main() -> int:
                                        else not SKIP.search(p.GetNetname())))})
     reaches = (8.0, 25.0) if args.planes else (8.0, 25.0, 80.0, 160.0) if args.power \
         else (8.0, 25.0, 80.0)
+    if args.reach:
+        reaches = tuple(args.reach)
     k, width = (rb.WIDE, args.width) if args.power else (rb.NARROW, WIDTH)
     log: list[str] = []
     done = {}

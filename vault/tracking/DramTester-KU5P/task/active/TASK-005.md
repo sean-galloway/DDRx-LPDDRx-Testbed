@@ -585,3 +585,28 @@ Still open (71): +2V5_AUX to U50 and J18.284 (8), +3V3 (7, the switches'
 pin 4 among them), LSPD_SCL/SDA and LSPD_2V5_SCL (8), VIN_BULK and
 DDR4_12V (6), VDDQ (3), DDR4_PRESENCE (3), the interlock nets, the U51
 pins VDD5 and EN3, REFIN_DDR3 and CT_DDR2 (boxed in).
+
+### 2026-12-21: step 4, the +2V5_AUX feeds
+
+- **Micro Architect: "try the +2V5_AUX feed to U50 by script".**
+- J18.284 (DDR4 VDDSPD) joined by `feed_2v5.py`: a 0.25 mm F.Cu stub off
+  the pad to a via at (125.0, 91.75), In4 north to y 87.0, west between
+  J18's VDD_DDR4 via rows and round its MP3 peg (which flashes on In4) at
+  y 84.7, a via at (102.6, 84.7) and F.Cu into U58.1. Not into the In4
+  strip: MASTER_n crosses it on In4 at y 87.8, and the fill north of it is
+  a separate piece (the first trial landed there and stayed unconnected).
+  Re-runs replace its own 9 items.
+- The U50 group (U50.1, U50.5, R263.1, R264.1, R265.1, C337.1, C384.1) is
+  not routable by the grid router (`route_local.py --power --reach 8`, new
+  option, at 0.2 and 0.15 mm: only C337.1, by a 26 mm detour, not kept).
+  The pads sit 1-3 mm north of Antmicro's 2 mm +2V5_AUX trunk (F.Cu,
+  y 124.9) but are walled off on F.Cu by earlier local routes (VDDQ at
+  y 122.85/123.25, WA_VCCO_DDR2 at y 123.05-123.2, a GND stub, MASTER_n),
+  and the DDR5 bus fanout under them (In2, In6, In9, B.Cu) leaves almost
+  no via spot. For hand work with KiCad's push-and-shove router: seven
+  short F.Cu stubs south to the trunk, nudging those tracks.
+- Unconnected 71 -> 70; DRC otherwise unchanged; `check_board.py` PASS.
+
+Still open (70): +2V5_AUX to the U50 group (7, above), +3V3 (7), LSPD_SCL/SDA
+and LSPD_2V5_SCL (8), VIN_BULK and DDR4_12V (6), VDDQ (3), DDR4_PRESENCE (3),
+the interlock nets, the U51 pins VDD5 and EN3, REFIN_DDR3 and CT_DDR2.

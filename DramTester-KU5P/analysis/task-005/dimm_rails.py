@@ -61,7 +61,8 @@ the VDC plane, along the top edge (y 70-74.4, under the DDR5 socket, which is
 SMD) and down the left column to U51 (~1.3 A at 12 V; not yet checked with
 rail_drop.py). 12V class clearance 0.2 mm; the pads get vias as the rails'
 do, kept 0.2 mm off other nets. +2V5_AUX: route_local.py --power at 0.25 mm
-found no path in 25 min; left for hand routing.
+found no path in 25 min; J18.284 is fed by feed_2v5.py, the U50 group is
+left for hand routing (TASK-005).
 
 Run with KiCad's python: /usr/bin/python3 dimm_rails.py [--write]
 Without --write the result goes to route-out/rails.kicad_pcb. Re-running
