@@ -35,7 +35,7 @@ H = 0.1                          # mm, cell
 PLATING = 0.02                   # mm, barrel wall
 BOARD_T = 1.6                    # mm (stackup record: ISSUE-003)
 CURRENT = 8.0                    # A
-REGION = (100.0, 82.0, 201.0, 128.0)
+REGION = (85.0, 82.0, 201.0, 128.0)
 PLOT = None                      # a folder: write a drop map per rail there
 VIA_RING = 0.35                  # mm: a via's cell, or the fill just round it
 # rail: (switch, socket, VDD tolerance in mV for the memory type)

@@ -175,5 +175,5 @@
 # soldering the through-hole sockets.
 (rule "DIMM_rail_spokes"
 	(constraint min_resolved_spokes 1)
-	(condition "A.NetName == 'VDD_DDR2' || A.NetName == 'VDD_DDR3' || A.NetName == 'VDD_DDR4' || A.NetName == 'VDD_DIMM'"))
+	(condition "A.NetName == 'VDD_DDR2' || A.NetName == 'VDD_DDR3' || A.NetName == 'VDD_DDR4' || A.NetName == 'VDD_DIMM' || A.NetName == 'VTT_DDR3'"))
 # --- END TASK-005 DIMM rail pours ---

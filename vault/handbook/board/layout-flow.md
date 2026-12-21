@@ -15,7 +15,7 @@ pcb-router flow, otherwise follow the recommended setup-then-route plan).
 | 1. Board follows the schematic | `analysis/task-005/sync_board.py` | `check_board.py`: parts, footprints, symbol paths and every pad net against the netlist, plus KiCad DRC with schematic parity |
 | 2. Outline, stackup, net classes, length rules | `set_netclasses.py` (patterns in `netclasses.py`), `grow_outline.py`, `gen_length_rules.py` | `check_netclasses.py`: KiCad's resolved class against the expected one, no unused pattern; KiCad DRC (the skew rules; a tightened copy must fire on every byte) |
 | 3. Placement | `place_sockets.py` (sockets), `place_parked.py` (the added parts: power stage to targets, the rest by net anchors on a free-space raster) | courtyard DRC; `check_board.py` |
-| 4. Routing drafts | `route_bus.py` (the shared bus, extending Antmicro's copper); pcb-router's planes stage (`route.json`) taken by `apply_planes.py`; `route_local.py` (the added parts' signals, open plane-net pads); `route_bus.py --trim --all-nets` (dead stubs); `dimm_rails.py` (rail pours), checked by `rail_drop.py`; the rest of power by hand | KiCad DRC against the baseline; `check_board.py` |
+| 4. Routing drafts | `route_bus.py` (the shared bus, extending Antmicro's copper); pcb-router's planes stage (`route.json`) taken by `apply_planes.py`; `route_local.py` (the added parts' signals, open plane-net pads); `route_bus.py --trim --all-nets` (dead stubs); `stretch_board.py` and `place_strip.py` (room for the supply parts); `dimm_rails.py` (rail and strip pours), checked by `rail_drop.py`; the rest of power by hand | KiCad DRC against the baseline; `check_board.py` |
 | 5. Length matching | a length report (pcb-router does none) | the UG583 rules |
 
 : Layout steps
@@ -173,6 +173,26 @@ on DDR2 against +-100 mV:
 - New vias of a wide-clearance class (12V, 0.2 mm) need that clearance
   checked against the 0.1 mm raster: sample two rings of 16 points;
   one ring of 8 missed a diagonal track.
+
+## Making room: stretch, do not push an edge (2026-12-21)
+
+When an edge carries mechanics (a bracket's connector and LEDs, an edge
+connector), grow the board at an internal cut instead (`stretch_board.py`):
+everything on one side moves, tracks across the cut get a straight bridge,
+zone and Edge.Cuts vertices move, and the copper stays valid.
+
+- Assign parts by courtyard centre, then name the exceptions (parts whose
+  copper must not stretch, a row that must stay together).
+- A track end or via inside a part's courtyard goes with that part, not
+  with its side of the cut.
+- No bridge through parts that stay: delete those crossings and re-route.
+- `ZONE.SetOutline` keeps the pointer it is given; Python frees it and the
+  next fill crashes. Edit `zone.Outline()` in place.
+- Placing a part on routed copper: let KiCad's DRC name the conflicts
+  (shorting, clearance, hole clearance against the placed pads) and delete
+  only those. A pad-size distance rule deletes good copper too.
+- A placement script must skip parts already in place, or a re-run strips
+  the copper routed to them since.
 
 ## pcbnew traps (all hit 2026-12-17 writing `sync_board.py`)
 

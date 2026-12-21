@@ -22,7 +22,7 @@ the rightmost), so each rail takes its own layers there:
 | VDD_DDR4 | In2 + In4 (x 100.6-115.2) and In6 (x 110.6-115.2), y 88.6-107 | In8 + B.Cu, y 83.3-94.35 (J18 is SMD: solid beneath) |
 | VDD_DDR3 | In6 + In8 up x 108.85-112, In8 east y 101.6-104.45 | In8 + B.Cu, y 94.6-104.45 (J19's pin field) |
 | VDD_DDR2 | In2, In4, In6, In8, In9 east y 109.7-113 | In8 + B.Cu, y 104.75-116.5 (J20's pin field, and a solid strip below it) |
-| VDD_DIMM | F.Cu, the whole column y 98-127 | - |
+| VDD_DIMM | F.Cu x 85.6-113.5, y 98-127 (L11 moved 15 mm west by stretch_board.py), and In9 below DDR2's strip, stitched | - |
 
 In8 and B.Cu are stitched along each band (a via every ~2.5 mm where there is
 room): without it B.Cu met In8 only at the socket pins and carried almost
@@ -43,6 +43,11 @@ Made room for: U59's +3V3 via at (105.4, 109.95) cut DDR2's In8 neck
 (U59.4 is to re-join by hand: route_local.py --planes found no path). C369, C370 (DDR3 decoupling) and
 R281 (VDD_DDR3 to REFIN_DDR3) sat below J20, under the DDR2 pour; moved to
 the J19/J20 gap, in DDR3's pour.
+
+Power strip (stretch_board.py, place_strip.py; 2026-12-20): pours for U51's
+switch node, VPP_DDR4 (U58 to J18's left-end pins), VTT_DDR3 (U53 to J19's
+left-end pins), the +2V5_AUX feed up the strip on In4, and VDD_DDR3 on In8 to
+U53's VLDOIN; then a GND via beside each GND pad the pours cut off.
 
 VDC feed (Micro Architect, 2026-12-20: "do the recommended" - a track feed):
 U51's input (C339-C345, R267, U51.21-25, top left) is cut off from the VDC
@@ -88,14 +93,16 @@ def rect(x0: float, y0: float, x1: float, y1: float) -> list[tuple[float, float]
 
 
 # (net, layers, outline in mm, priority)
-VDC_STRIP = [(258.6, 101.0), (264.6, 101.0), (264.6, 70.0), (100.6, 70.0), (100.6, 84.3),
-             (112.6, 84.3), (112.6, 74.4), (258.6, 74.4)]
+VDC_STRIP = [(258.6, 101.0), (264.6, 101.0), (264.6, 70.0), (85.6, 70.0), (85.6, 84.3),
+             (97.6, 84.3), (97.6, 74.4), (258.6, 74.4)]
 DDR2_STRIP = [(104.6, 107.25), (106.2, 107.25), (106.2, 109.7), (113.5, 109.7), (113.5, 113.0),
               (104.6, 113.0)]
 ZONES = [
     # VDD_DIMM: L11, C350, C356/C357, C351-C355, C380/C392 and the switches' inputs (8 mm
     # of F.Cu from L11; In9 went to DDR2)
-    ("VDD_DIMM", ("F.Cu",), rect(100.6, 98.0, 113.5, 127.0), PRIO - 1),
+    ("VDD_DIMM", ("F.Cu",), rect(85.6, 98.0, 113.5, 127.0), PRIO - 1),
+    # (stretch_board.py moved L11 15 mm left of the switches: the strip below DDR2's)
+    ("VDD_DIMM", ("In9.Cu",), rect(85.6, 113.4, 113.5, 127.0), PRIO - 1),
     # switch outputs to their vias, on F.Cu
     ("VDD_DDR2", ("F.Cu",), rect(103.98, 107.3, 106.05, 109.1), PRIO + 1),
     ("VDD_DDR3", ("F.Cu",), rect(108.18, 107.3, 110.25, 109.1), PRIO + 1),
@@ -124,6 +131,21 @@ ZONES = [
     ("VDD_DDR2", ("B.Cu",), rect(113.7, 104.75, 200.0, 116.5), PRIO),
     # VDC to U51 round the socket band, on In9 (over Antmicro's VDC pour, 27)
     ("VDC", ("In9.Cu",), VDC_STRIP, 28),
+    # power strip (stretch_board.py, place_strip.py), 2026-12-20:
+    # U51's switch node to L11 and the snubber
+    ("/Supply/DIMM VDD/SW", ("F.Cu",), [(91.1, 88.55), (94.3, 88.55), (94.3, 92.2), (97.6, 92.2),
+                                        (97.6, 94.0), (91.1, 94.0)], PRIO + 2),
+    # U58's output to J18's VPP pins (its left end) and C385
+    ("VPP_DDR4", ("F.Cu",), [(104.0, 88.5), (121.1, 88.5), (121.1, 83.9), (123.75, 83.9),
+                             (123.75, 91.0), (104.0, 91.0)], PRIO + 2),
+    # +2V5_AUX up the strip on In4, from Antmicro's In4 area to U58's input
+    ("+2V5_AUX", ("In4.Cu",), [(97.6, 83.6), (100.3, 83.6), (100.3, 136.4), (114.5, 136.4),
+                               (114.5, 139.3), (97.6, 139.3)], PRIO),
+    # U53's VTT output to J19's left-end VTT pins (120, 240)
+    ("VTT_DDR3", ("F.Cu",), [(105.6, 94.6), (123.6, 94.6), (123.6, 99.7), (120.5, 99.7),
+                             (120.5, 96.25), (105.6, 96.25)], PRIO + 2),
+    # VDD_DDR3 on In8 west to U53's VLDOIN and R281
+    ("VDD_DDR3", ("In8.Cu",), rect(103.0, 96.9, 109.5, 102.2), PRIO - 2),
 ]
 ZONE_CLR = {"VDC": 0.2}          # mm: the 12V class (default 0.15)
 
@@ -146,6 +168,7 @@ VIAS = [
     ("VDD_DDR4", (113.9, 83.6, 199.5, 94.1), 200, 2.5, "spread"),
     ("VDD_DDR3", (113.9, 94.75, 199.5, 104.3), 200, 2.5, "spread"),
     ("VDD_DDR2", (113.9, 104.9, 199.5, 116.35), 200, 2.5, "spread"),
+    ("VDD_DIMM", (86.0, 113.7, 100.5, 126.7), 40, 2.5, "spread"),    # F.Cu to In9 (strip)
 ]
 
 
@@ -155,7 +178,7 @@ JOIN_W = 0.15                    # mm, within route_bus's WIDE raster (half 0.07
 # (net, x, y): a via to take away, with the track that only fed it
 REMOVE = [("+3V3", 105.4, 109.95)]
 # ref: (x, y, degrees), from below J20 (DDR2's pour) to the J19/J20 gap (DDR3's)
-MOVES = {"C370": (174.5, 103.3, 0.0), "C369": (177.0, 103.3, 0.0), "R281": (180.0, 103.3, 0.0)}
+MOVES = {"C370": (174.5, 103.3, 0.0), "C369": (177.0, 103.3, 0.0)}   # R281: place_strip.py
 
 
 def clear_old(b) -> tuple[int, int]:
@@ -230,12 +253,13 @@ def add_zone(b, net: str, layers, pts, prio: int, k: int) -> None:
     b.Add(z)
 
 
-def add_track(b, net: str, ax: float, ay: float, bx: float, by: float, w: float) -> None:
+def add_track(b, net: str, ax: float, ay: float, bx: float, by: float, w: float,
+              layer: int = pcbnew.F_Cu) -> None:
     t = pcbnew.PCB_TRACK(b)
     t.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(ax), pcbnew.FromMM(ay)))
     t.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(bx), pcbnew.FromMM(by)))
     t.SetWidth(pcbnew.FromMM(w))
-    t.SetLayer(pcbnew.F_Cu)
+    t.SetLayer(layer)
     t.SetNet(b.FindNet(net))
     b.Add(t)
 
@@ -288,8 +312,9 @@ def via_free(B: rb.Board, code: int, x: float, y: float, extra: float = 0.0) -> 
     return True
 
 
-def path_free(B: rb.Board, code: int, ax: float, ay: float, bx: float, by: float) -> bool:
-    l = rl.LAYERS.index("F.Cu")
+def path_free(B: rb.Board, code: int, ax: float, ay: float, bx: float, by: float,
+              layer: str = "F.Cu") -> bool:
+    l = rl.LAYERS.index(layer)
     for i, j in rb.cells_of_seg(ax, ay, bx, by):
         v = B.tr[rb.WIDE].o[l, j, i]
         if v not in (0, code):
@@ -347,7 +372,7 @@ def join_pads(b, B: rb.Board, log: list[str]) -> None:
     """A via beside each F.Cu rail pad the pours missed, in the rail's fill."""
     b.BuildConnectivity()
     conn = b.GetConnectivity()
-    for net in RAILS[1:] + ("VDC",):
+    for net in RAILS[1:] + ("VDC", "+2V5_AUX"):
         code = b.GetNetcodeFromNetname(net)
         pads = [p for f in b.GetFootprints() for p in f.Pads() if p.GetNetname() == net]
         groups: list[list] = []
@@ -375,6 +400,53 @@ def join_pads(b, B: rb.Board, log: list[str]) -> None:
             else:
                 ref = p.GetParentFootprint().GetReference()
                 log.append(f"{net}: no via spot within {JOIN_REACH} mm of {ref}.{p.GetNumber()}")
+
+
+GND_REACH = 1.5                  # mm, a GND pad to its via
+
+
+def gnd_vias(b, log: list[str]) -> None:
+    """A via beside each GND pad the pours cut off (the VTT and VPP capacitors, parts
+    beside the switches). A GND via may sit in another net's pour (the fill clears
+    round it), so the raster here has copper and edges only, no zone outlines."""
+    tmp = OUT.with_name("rails_stage2.kicad_pcb")
+    rb.save(b, tmp)
+    rl.setup()
+    B = rb.Board(tmp)
+    rl.paint_edges(B)
+    rl.paint_wide_clearance(B)
+    code = b.GetNetcodeFromNetname("GND")
+    b.BuildConnectivity()
+    conn = b.GetConnectivity()
+    pads = [p for f in b.GetFootprints() for p in f.Pads()
+            if p.GetNetCode() == code and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
+    seen: set[str] = set()
+    n = 0
+    for p in pads:
+        if p.m_Uuid.AsString() in seen:
+            continue
+        items = conn.GetConnectedItems(p)
+        seen |= {i.m_Uuid.AsString() for i in items}
+        if any(i.Type() in (pcbnew.PCB_VIA_T, pcbnew.PCB_ZONE_T) or
+               (i.Type() == pcbnew.PCB_PAD_T and i.GetAttribute() == pcbnew.PAD_ATTRIB_PTH)
+               for i in items):
+            continue                  # reaches a plane already
+        layer = pcbnew.B_Cu if p.IsOnLayer(pcbnew.B_Cu) else pcbnew.F_Cu
+        lname = "B.Cu" if layer == pcbnew.B_Cu else "F.Cu"
+        cx, cy = rb.mm(p.GetPosition().x), rb.mm(p.GetPosition().y)
+        ref = p.GetParentFootprint().GetReference()
+        for x, y in spots(snap(cx), snap(cy), GND_REACH):
+            if via_free(B, code, x, y) and path_free(B, code, cx, cy, x, y, lname):
+                add_via(b, "GND", x, y)
+                add_track(b, "GND", cx, cy, x, y, JOIN_W, layer)
+                B.add_new_copper(code, [], [(x, y)], VIA_D / 2)
+                B.add_new_copper(code, [(rl.LAYERS.index(lname), cx, cy, x, y)], [], JOIN_W / 2)
+                n += 1
+                break
+        else:
+            log.append(f"GND: no via spot within {GND_REACH} mm of {ref}.{p.GetNumber()}")
+    log.append(f"GND vias beside cut-off pads: {n}")
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 
 
 def rail_report(b) -> dict[str, int]:
@@ -411,12 +483,13 @@ def build(out: Path) -> dict[str, int]:
     nd, ns = rb.trim_stubs(b, nets)
     log.append(f"stubs on the moved parts' nets: {nd} deleted, {ns} shortened")
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-    tmp = out.with_name("rails_stage1.kicad_pcb")
+    tmp = OUT.with_name("rails_stage1.kicad_pcb")   # route-out, also with --write
     rb.save(b, tmp)
     B = raster(tmp)
     place_vias(b, B, log)
     join_pads(b, B, log)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    gnd_vias(b, log)
     for line in log:
         print("  " + line)
     rep = rail_report(b)

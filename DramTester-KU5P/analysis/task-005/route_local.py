@@ -47,7 +47,7 @@ BOARD = rb.BOARD
 OUT = HERE / "route-out"
 
 # the whole board (edges x 100-265.1, y 69.5-202.8)
-REGION = (99.5, 69.0, 266.0, 203.5)
+REGION = (84.5, 69.0, 266.0, 203.5)
 LAYERS = ("F.Cu", "In2.Cu", "In4.Cu", "In6.Cu", "In9.Cu", "B.Cu")
 LAYER_COST = (2.0, 1.0, 1.0, 1.0, 3.0, 2.0)
 WIDTH = 0.1                      # every netclass's track width

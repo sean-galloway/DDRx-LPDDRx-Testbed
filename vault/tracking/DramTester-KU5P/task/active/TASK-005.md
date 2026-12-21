@@ -513,3 +513,44 @@ connections, 11 plane-net pads and U59.4 by hand.
 - +2V5_AUX (9): no 0.25 mm path in 25 min; for hand routing.
 - Unconnected 119 -> 106; DRC otherwise as before (clearance 12, shorts 5,
   courtyards 16); `check_board.py` PASS; rail drops unchanged.
+
+### 2026-12-21: step 4, the power strip
+
+- **Micro Architect: "grow it, add the power strip"** (beyond the 30 %
+  ceiling). Why it was crowded: the 30 % went to the three added sockets
+  (three 10.16 mm pitches); the 162 added parts went into Antmicro's area,
+  19.4 % of it clear on all layers. The left edge is the bracket edge (USB-C
+  J3, light pipe H2, LED row) and the bottom has the PCIe fingers, so the
+  board is stretched instead: `stretch_board.py` moves everything left of
+  x = 112 (between the supply column and the sockets' left ends) 15 mm west,
+  edge and planes included. The load switches, their VDD_DIMM input
+  capacitors and dividers stay, so their copper to the sockets is unchanged;
+  VDD_DIMM takes the 15 mm (F.Cu + In9, stitched). Tracks across the cut
+  were bridged; those beside the parts that stay (y 105.5-127.5) were
+  deleted and re-routed (unconnected 106 -> 149 after the stretch). The bracket edge stays straight;
+  the bracket-to-finger offset grows by 15 mm (the card was already a bench
+  or riser card).
+- Board outline 180.1 x 133.3 mm, 22,635 mm2 (Edge.Cuts polygon): +39.6 %
+  on Antmicro's 16,211 mm2 (20,704 mm2, +27.7 %, before; the 2026-12-18
+  "+31 %" was the 165 x 128.73 mm rectangle, larger than the polygon).
+- **`place_strip.py`**: U51's mode resistors, VDD5, BOOT and BP1V5
+  capacitors from 25-36 mm away to B.Cu under U51; U58 (VPP) and C385 to
+  J18's left end; U53 (VTT_DDR3) with its REFIN divider, pull-ups and VTT
+  capacitors to J19's left end. Other nets' copper KiCad's DRC finds
+  against a placed pad is deleted and re-routed.
+- **`dimm_rails.py`** adds pours: U51's switch node, VPP_DDR4, VTT_DDR3, a
+  +2V5_AUX feed up the strip on In4 (from Antmicro's In4 area to U58), and
+  a GND via beside each GND pad a pour cut off.
+- Unconnected 106 -> 80; DRC otherwise as before (clearance 12, shorts 5,
+  courtyards 16); `check_board.py` PASS. Rail drops at 8 A: DDR2 51.6 mV,
+  DDR3 51.1 mV (68 % of +-75 mV; was 46.9), DDR4 34.3 mV.
+- **Not moved, for the Micro Architect: U52 (VTT_DDR4).** J18's VTT pins
+  are mid-socket (x 183.7). The only free B.Cu under J18 is beside the key
+  peg, and a via from there lands in J18's SMD VTT pads (or a VTT link
+  boxes in the VLDOIN pin). Options: a via in the socket pad, or VTT_DDR4
+  by hand from U52 where it is.
+
+Still open (80): +2V5_AUX to the I2C buffer U50 and J18.284 (8), VTT_DDR4
+(6), +3V3 (7, the switches' pin 4 among them), the U51 pins VDD5 and EN3
+and REFIN_DDR3/CT_DDR2 (boxed in), DDR5 VIN_BULK and DDR4_12V (6),
+the I2C/SPD and interlock signals.
