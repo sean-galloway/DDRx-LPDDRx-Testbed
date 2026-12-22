@@ -98,6 +98,26 @@ the 26 x 26 BGA, 15 buses including Antmicro's DDR5 routing.
   via against the refilled plane, not the new copper. Check for it
   separately.
 
+## pcb-router to unwall a pad group (U50, 2026-12-21: not kept)
+
+A compiled-form config (`stages`) to rip the tracks walling U50's +2V5_AUX
+pads in a band and route them again, every other net protected:
+
+- `rip_existing: {nets: [...]}` on nets the stage also routes rips **all**
+  their board copper, not only the `rip` region's: 3932 tracks of GND,
+  VDDQ and two interlock nets went (unconnected 499 on its copy).
+- Its cleanup deleted Antmicro's 2 mm +2V5_AUX trunk and the J18.284 feed
+  as dangling.
+- A stage routes a selected net as a whole between all its terminals, so a
+  net spanning the board (+2V5_AUX: TP11 to J18) failed as "walled in".
+- The courtyard step moved R142 again (0.40, -1.30 mm), past
+  `movable_refs: "^$"` and `move_max: 0.01`.
+- Compiled form: `window` must be `[x0, y0, x1, y1]` ("board" crashes the
+  model), `seeds` a list (an int passes `check` and crashes `explain`).
+
+Nothing was taken; the repo board is never written by it. Use it on a copy
+of a board region only through an importer like `apply_planes.py`.
+
 ## A grid router over the whole board (2026-12-20)
 
 `route_local.py` reuses `route_bus.py`'s A* over the whole board. Its

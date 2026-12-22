@@ -606,6 +606,11 @@ pins VDD5 and EN3, REFIN_DDR3 and CT_DDR2 (boxed in).
   no via spot. For hand work with KiCad's push-and-shove router: seven
   short F.Cu stubs south to the trunk, nudging those tracks.
 - Unconnected 71 -> 70; DRC otherwise unchanged; `check_board.py` PASS.
+- **Micro Architect: "try the pcb-router trial on the U50 area".** Not
+  kept: ripping the walling nets in a band took all their copper
+  board-wide, its cleanup deleted the +2V5_AUX trunk, and +2V5_AUX still
+  failed (routed as a whole net). Details in layout-flow, "pcb-router to
+  unwall a pad group". The U50 group stays for hand routing.
 
 Still open (70): +2V5_AUX to the U50 group (7, above), +3V3 (7), LSPD_SCL/SDA
 and LSPD_2V5_SCL (8), VIN_BULK and DDR4_12V (6), VDDQ (3), DDR4_PRESENCE (3),
